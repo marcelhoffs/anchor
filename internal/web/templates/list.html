@@ -30,12 +30,13 @@
   {{/* The search box spans the sidebar and the list. Without room for the
      sidebar, the views sit above it. */}}
   <nav class="view-bar" aria-label="{{t "Views"}}">
-    <a href="/"{{if eq .View "all"}} aria-current="page"{{end}} data-swap>{{icon "list" "sm"}}{{t "All bookmarks"}}</a>
-    <a href="/?q=%21fav"{{if eq .View "fav"}} aria-current="page"{{end}} data-swap>{{icon "star" "sm"}}{{t "Favourites"}}</a>
-    <a href="/?q=%21archived"{{if eq .View "archive"}} aria-current="page"{{end}} data-swap>{{icon "archive" "sm"}}{{t "Archive"}}</a>
+    <a href="{{.Nav.ListURL ""}}"{{if eq .View "all"}} aria-current="page"{{end}} data-swap>{{icon "list" "sm"}}{{t "All bookmarks"}}</a>
+    <a href="{{.Nav.ListURL "!fav"}}"{{if eq .View "fav"}} aria-current="page"{{end}} data-swap>{{icon "star" "sm"}}{{t "Favourites"}}</a>
+    <a href="{{.Nav.ListURL "!archived"}}"{{if eq .View "archive"}} aria-current="page"{{end}} data-swap>{{icon "archive" "sm"}}{{t "Archive"}}</a>
   </nav>
   <div class="search-row">
     <form class="search" method="get" action="/" role="search" data-swap>
+      <input type="hidden" name="space" value="{{.Space}}">
       {{with .WebSearch}}
       {{/* What to search: the bookmarks or the web. search.js swaps the
          placeholder and goes to the engine; the help is for bookmarks only. */}}
@@ -75,16 +76,16 @@
   </div>
 <aside class="sidebar">
   <nav class="side-views" aria-label="{{t "Views"}}">
-    <a class="side-link" href="/" data-swap{{if eq .View "all"}} aria-current="page"{{end}}>{{icon "list"}}<span class="label">{{t "All bookmarks"}}</span><span class="count">{{.Counts.All}}</span></a>
-    <a class="side-link" href="/?q=%21fav" data-swap{{if eq .View "fav"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="favourite"{{end}}>{{icon "star"}}<span class="label">{{t "Favourites"}}</span><span class="count">{{.Counts.Favourites}}</span></a>
-    <a class="side-link" href="/?q=%21archived" data-swap{{if eq .View "archive"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="archived"{{end}}>{{icon "archive"}}<span class="label">{{t "Archive"}}</span><span class="count">{{.Counts.Archived}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL ""}}" data-swap{{if eq .View "all"}} aria-current="page"{{end}}>{{icon "list"}}<span class="label">{{t "All bookmarks"}}</span><span class="count">{{.Counts.All}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL "!fav"}}" data-swap{{if eq .View "fav"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="favourite"{{end}}>{{icon "star"}}<span class="label">{{t "Favourites"}}</span><span class="count">{{.Counts.Favourites}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL "!archived"}}" data-swap{{if eq .View "archive"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="archived"{{end}}>{{icon "archive"}}<span class="label">{{t "Archive"}}</span><span class="count">{{.Counts.Archived}}</span></a>
   </nav>
   {{if .SavedSearches}}
   <div class="side-searches">
   <h2 class="side-heading side-heading-row">{{t "Saved searches"}}<a href="/saved-searches" class="side-manage" title="{{t "Manage saved searches"}}" aria-label="{{t "Manage saved searches"}}">{{icon "pencil" "sm"}}</a></h2>
   <nav aria-label="{{t "Saved searches"}}">
     {{range .SavedSearches}}
-    <a class="side-link" href="{{savedSearchURL .}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "layers"}}<span class="label">{{.Name}}</span></a>
+    <a class="side-link" href="{{$.Nav.ListURL .Query}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "layers"}}<span class="label">{{.Name}}</span></a>
     {{end}}
   </nav>
   </div>
@@ -114,7 +115,7 @@
   <div id="save-search" class="confirm" popover role="dialog" aria-labelledby="save-search-title">
     <p class="confirm-title" id="save-search-title">{{t "Save this search"}}</p>
     <p class="confirm-text">{{t "It's listed in the sidebar under saved searches and stays up to date as you add bookmarks."}}</p>
-    <form method="post" action="/saved-searches">
+    <form method="post" action="{{$.Nav.In "/saved-searches"}}">
       <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="query" value="{{.Query}}">
       <label>{{t "Name"}} <input name="name" required maxlength="100" autofocus></label>
       <div class="confirm-actions">
@@ -166,12 +167,12 @@
       <button type="button" class="icon-btn hide-sm" popovertarget="bulk-copy" title="{{t "Copy to a space"}}" aria-label="{{t "Copy to a space"}}">{{icon "copy"}}</button>
       <div id="bulk-copy" class="menu row-menu" popover>
         <p class="menu-title">{{t "Copy to"}}</p>
-        {{range .}}<button form="bulk-form" name="action" value="copy" formaction="/bookmarks/bulk?space={{.ID}}">{{template "space-target" .}}</button>{{end}}
+        {{range .}}<button form="bulk-form" name="action" value="copy" formaction="/bookmarks/bulk?to={{.ID}}">{{template "space-target" .}}</button>{{end}}
       </div>
       <button type="button" class="icon-btn hide-sm" popovertarget="bulk-move" title="{{t "Move to a space"}}" aria-label="{{t "Move to a space"}}">{{icon "move"}}</button>
       <div id="bulk-move" class="menu row-menu" popover>
         <p class="menu-title">{{t "Move to"}}</p>
-        {{range .}}<button form="bulk-form" name="action" value="move" formaction="/bookmarks/bulk?space={{.ID}}">{{template "space-target" .}}</button>{{end}}
+        {{range .}}<button form="bulk-form" name="action" value="move" formaction="/bookmarks/bulk?to={{.ID}}">{{template "space-target" .}}</button>{{end}}
       </div>
       {{end}}
       <button type="button" class="icon-btn danger" popovertarget="confirm-delete" title="{{t "Delete"}}" aria-label="{{t "Delete"}}">{{icon "trash"}}</button>
@@ -206,7 +207,7 @@
       <div class="bm-body">
         <div class="bm-head">
           <a class="bm-title" href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{display .}}</a>
-          {{if .Tags}}<span class="bm-tags">{{range .Tags}}<a class="tag" href="{{tagURL .}}" data-color="{{index $.TagColors .}}" data-tag-name="{{.}}" data-swap>{{.}}</a>{{end}}</span>{{end}}
+          {{if .Tags}}<span class="bm-tags">{{range .Tags}}<a class="tag" href="{{$.Nav.TagURL .}}" data-color="{{index $.TagColors .}}" data-tag-name="{{.}}" data-swap>{{.}}</a>{{end}}</span>{{end}}
         </div>
         {{if ne $.Prefs.Descriptions "hide"}}<p class="bm-desc">{{.Description}}</p>{{end}}
         <div class="bm-meta">
@@ -235,7 +236,7 @@
     <span class="badge-icon">{{icon "search"}}</span>
     <p class="title">{{t "Nothing matches"}}</p>
     <p>{{t "No bookmarks match %s. Try another search, or clear the filters to see everything." (strong .Query)}}</p>
-    <a class="btn btn-primary" href="/" data-swap>{{t "Clear filters"}}</a>
+    <a class="btn btn-primary" href="{{.Nav.ListURL ""}}" data-swap>{{t "Clear filters"}}</a>
   </div>
   {{else}}
   <div class="empty-state">
@@ -258,7 +259,7 @@
 {{define "tag-links"}}
 <nav aria-label="{{t "Tags"}}">
   {{range .Tags}}
-  <a class="side-link" href="{{tagURL .Name}}" data-swap{{if eq $.View (print "#" .Name)}} aria-current="page"{{end}}{{if $.CanWrite}} data-tag-drop="{{.ID}}"{{end}}><span class="tag-dot" data-color="{{.Color}}" aria-hidden="true"></span><span class="label">{{.Name}}</span><span class="count">{{.Count}}</span></a>
+  <a class="side-link" href="{{$.Nav.TagURL .Name}}" data-swap{{if eq $.View (print "#" .Name)}} aria-current="page"{{end}}{{if $.CanWrite}} data-tag-drop="{{.ID}}"{{end}}><span class="tag-dot" data-color="{{.Color}}" aria-hidden="true"></span><span class="label">{{.Name}}</span><span class="count">{{.Count}}</span></a>
   {{else}}
   <p class="side-empty">{{t "No tags yet"}}</p>
   {{end}}

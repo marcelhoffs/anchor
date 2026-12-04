@@ -81,7 +81,8 @@ func (s *Server) selectSpace(w http.ResponseWriter, r *http.Request) {
 	if !s.storeError(w, r, err) || !s.storeError(w, r, s.store.SelectSpace(ctx, currentSession(r).TokenHash, sc)) {
 		return
 	}
-	to := "/"
+	// The list's URL names the space, so it can be bookmarked.
+	to := "/?space=" + strconv.FormatInt(sc.SpaceID(), 10)
 	if r.PostFormValue("next") == "/settings/data" {
 		to = "/settings/data"
 	}

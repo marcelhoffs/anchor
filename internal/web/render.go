@@ -65,8 +65,6 @@ var funcs = template.FuncMap{
 	"licenseLink": func() template.HTML {
 		return template.HTML(`<a href="` + sourceURL + `/blob/main/LICENSE" target="_blank" rel="license noopener">AGPL-3.0</a>`)
 	},
-	"tagURL":            tagURL,
-	"savedSearchURL":    savedSearchURL,
 	"dict":              dict,
 	"brandMark":         brandMark,
 	"appIconURL":        appIconURL,

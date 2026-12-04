@@ -2,10 +2,8 @@ package web
 
 import (
 	"net/http"
-	"net/url"
 
 	"github.com/marcelhoffs/anchor/internal/i18n"
-	"github.com/marcelhoffs/anchor/internal/store"
 )
 
 func (s *Server) savedSearches(w http.ResponseWriter, r *http.Request) {
@@ -32,7 +30,7 @@ func (s *Server) createSavedSearch(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	http.Redirect(w, r, savedSearchURL(b), http.StatusSeeOther)
+	http.Redirect(w, r, listURL(currentScope(r).SpaceID(), b.Query), http.StatusSeeOther)
 }
 
 func (s *Server) renameSavedSearch(w http.ResponseWriter, r *http.Request) {
@@ -62,8 +60,4 @@ func (s *Server) deleteSavedSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	http.Redirect(w, r, "/saved-searches", http.StatusSeeOther)
-}
-
-func savedSearchURL(b store.SavedSearch) string {
-	return "/?q=" + url.QueryEscape(b.Query)
 }

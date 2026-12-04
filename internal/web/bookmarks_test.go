@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -147,7 +148,7 @@ func TestSavedSearchesFlow(t *testing.T) {
 		t.Fatal("no Save search on a search")
 	}
 	code, _, loc := c.post("/saved-searches", url.Values{"name": {"Go sites"}, "query": {q}})
-	if code != http.StatusSeeOther || loc != "/?q="+url.QueryEscape(q) {
+	if code != http.StatusSeeOther || loc != listURL(personal(e.store, e.userID("alice")).SpaceID(), q) {
 		t.Fatalf("save: %d %q", code, loc)
 	}
 	_, body, _ := c.get(loc)
@@ -266,7 +267,8 @@ func TestDragToTag(t *testing.T) {
 		return res.StatusCode, string(b)
 	}
 	code, out := tagJSON(c, "1", "2") // "home lab"
-	if code != http.StatusOK || out != `{"tags":[{"name":"home lab","url":"/?q=%23%22home+lab%22","color":"`+store.TagColor("home lab", "")+`"}],"count":1}`+"\n" {
+	link, _ := json.Marshal(listURL(personal(e.store, e.userID("root")).SpaceID(), `#"home lab"`))
+	if code != http.StatusOK || out != `{"tags":[{"name":"home lab","url":`+string(link)+`,"color":"`+store.TagColor("home lab", "")+`"}],"count":1}`+"\n" {
 		t.Fatalf("tag: %d %s", code, out)
 	}
 	if _, body, _ := c.get("/?q=%21untagged"); strings.Contains(body, ">Go</a>") || !strings.Contains(body, "Untagged bookmarks") {

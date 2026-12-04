@@ -173,21 +173,21 @@ func TestBulkActions(t *testing.T) {
 		for _, id := range ids {
 			form.Add("id", itoa(id))
 		}
-		code, _, loc := c.post("/bookmarks/bulk?space="+itoa(space), form)
+		code, _, loc := c.post("/bookmarks/bulk?to="+itoa(space), form)
 		return code, loc
 	}
 
 	// Edit takes exactly one.
-	if _, loc := bulk("edit", 0, 2); loc != "/bookmarks/2/edit?next=%2F" {
+	if _, loc := bulk("edit", 0, 2); loc != "/bookmarks/2/edit?next="+url.QueryEscape(listURL(own.SpaceID(), "")) {
 		t.Fatalf("edit one: %q", loc)
 	}
-	if _, loc := bulk("edit", 0, 1, 2); loc != "/?done=edit-one" {
+	if _, loc := bulk("edit", 0, 1, 2); loc != "/?done=edit-one&space="+itoa(own.SpaceID()) {
 		t.Fatalf("edit two: %q", loc)
 	}
 	if _, body, _ := c.get("/?done=edit-one"); !strings.Contains(body, "Select one bookmark to edit.") {
 		t.Fatal("no notice for editing two")
 	}
-	if _, loc := bulk("archive", 0); loc != "/?done=none" {
+	if _, loc := bulk("archive", 0); loc != "/?done=none&space="+itoa(own.SpaceID()) {
 		t.Fatalf("nothing ticked: %q", loc)
 	}
 	if code, _ := bulk("explode", 0, 1); code != http.StatusBadRequest {
@@ -220,7 +220,7 @@ func TestBulkActions(t *testing.T) {
 	_, body, _ := c.get("/")
 	for _, action := range []string{"copy", "move"} {
 		if !strings.Contains(body, `popovertarget="bulk-`+action+`"`) ||
-			!strings.Contains(body, `value="`+action+`" formaction="/bookmarks/bulk?space=`+itoa(teamID)+`"`) {
+			!strings.Contains(body, `value="`+action+`" formaction="/bookmarks/bulk?to=`+itoa(teamID)+`"`) {
 			t.Fatalf("no %s to the team space", action)
 		}
 	}
@@ -228,7 +228,7 @@ func TestBulkActions(t *testing.T) {
 		t.Fatalf("copy into bob's space: %d", code)
 	}
 	_, loc := bulk("copy", teamID, 1, 2)
-	if loc != "/?copied=2&skipped=0&to="+itoa(teamID) {
+	if loc != "/?copied=2&skipped=0&space="+itoa(own.SpaceID())+"&to="+itoa(teamID) {
 		t.Fatalf("copy: %q", loc)
 	}
 	if _, body, _ := c.get(loc); !strings.Contains(body, "2 bookmarks copied to <strong>Team</strong>.") {
