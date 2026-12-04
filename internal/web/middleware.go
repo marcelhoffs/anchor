@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/netip"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -18,6 +19,7 @@ import (
 
 	"github.com/marcelhoffs/anchor/internal/auth"
 	"github.com/marcelhoffs/anchor/internal/i18n"
+	"github.com/marcelhoffs/anchor/internal/search"
 	"github.com/marcelhoffs/anchor/internal/store"
 	"github.com/marcelhoffs/anchor/internal/websearch"
 )
@@ -59,6 +61,18 @@ func (n *spaceNav) label() i18n.Msg {
 	return i18n.Raw(n.Name)
 }
 
+// ListURL is the list of this space's bookmarks matching q ("" for all);
+// "/" on signed-out pages, which have no space.
+func (n *spaceNav) ListURL(q string) string {
+	if n == nil {
+		return "/"
+	}
+	return listURL(n.Scope.SpaceID(), q)
+}
+
+// TagURL is this space's list filtered to one tag.
+func (n *spaceNav) TagURL(name string) string { return n.ListURL(search.TagQuery(name)) }
+
 func currentNav(r *http.Request) *spaceNav {
 	n, _ := r.Context().Value(scopeKey).(*spaceNav)
 	return n
@@ -76,17 +90,34 @@ func currentScope(r *http.Request) store.Scope {
 
 // loadScope puts the user's current space on the request, after
 // requireUser: the one the session selected while they're still a member,
-// else their personal space.
+// else their personal space. A page asked for with ?space=<id> selects that
+// space first, as the switcher does, so a bookmarked link opens it; a space
+// the user isn't in is ignored.
 func (s *Server) loadScope(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		ctx, u := r.Context(), currentUser(r)
+		ctx, u, ss := r.Context(), currentUser(r), currentSession(r)
 		spaces, err := s.store.SpaceMenu(ctx, u.ID)
 		if err != nil {
 			s.serverError(w, r, err)
 			return
 		}
+		if want, perr := strconv.ParseInt(r.URL.Query().Get("space"), 10, 64); perr == nil && r.Method == http.MethodGet {
+			if sc, err := s.store.Access(ctx, u.ID, want); err == nil {
+				id := want
+				if sc.IsPersonal() {
+					id = 0
+				}
+				if id != ss.SpaceID {
+					if err := s.store.SelectSpace(ctx, ss.TokenHash, sc); err != nil {
+						s.serverError(w, r, err)
+						return
+					}
+					ss.SpaceID = id
+				}
+			}
+		}
 		nav := &spaceNav{Spaces: spaces}
-		if id := currentSession(r).SpaceID; id != 0 {
+		if id := ss.SpaceID; id != 0 {
 			if sc, err := s.store.Access(ctx, u.ID, id); err == nil {
 				for _, sp := range spaces {
 					if sp.ID == id {

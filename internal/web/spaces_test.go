@@ -145,7 +145,7 @@ func TestSpaceSwitcher(t *testing.T) {
 	}
 
 	// Switching shows the space; new bookmarks go into it.
-	if code, _, loc := alice.post("/space", url.Values{"space": {teamID}}); code != http.StatusSeeOther || loc != "/" {
+	if code, _, loc := alice.post("/space", url.Values{"space": {teamID}}); code != http.StatusSeeOther || loc != "/?space="+teamID {
 		t.Fatalf("switch: %d %q", code, loc)
 	}
 	if _, body, _ := alice.get("/bookmarks/new"); !strings.Contains(body, "Saving to <strong>Team</strong>") {
@@ -161,6 +161,25 @@ func TestSpaceSwitcher(t *testing.T) {
 	if _, body, _ := alice.get("/"); strings.Contains(body, "go.dev") {
 		t.Fatal("space's bookmark listed in the personal space")
 	}
+
+	// A link names the space it shows, so it can be bookmarked; the session
+	// then stays in it. A space you aren't in is ignored.
+	own, _ := e.store.PersonalScope(ctx, e.userID("alice"))
+	if _, body, _ := alice.get("/?space=" + teamID); !strings.Contains(body, "go.dev") {
+		t.Fatal("?space= doesn't show the space")
+	}
+	if _, body, _ := alice.get("/"); !strings.Contains(body, "go.dev") {
+		t.Fatal("?space= not remembered")
+	}
+	if _, body, _ := alice.get("/?space=" + itoa(own.SpaceID())); strings.Contains(body, "go.dev") {
+		t.Fatal("?space= doesn't switch back to the personal space")
+	}
+	other, _ := e.store.CreateSpace(ctx, e.userID("bob"), "Other")
+	if code, body, _ := alice.get("/?space=" + itoa(other.SpaceID())); code != http.StatusOK || strings.Contains(body, ">Other<") {
+		t.Fatalf("?space= opened a space alice isn't in: %d", code)
+	}
+	e.store.DeleteSpace(ctx, other)
+
 	b, _ := e.store.FindBookmarkByURL(ctx, team, "https://go.dev")
 	bid := itoa(b.ID)
 
@@ -397,7 +416,7 @@ func TestManagePagesTopBar(t *testing.T) {
 		t.Fatal("picker doesn't show the space switched to")
 	}
 	// Only that page: anything else goes back to the list.
-	if _, _, loc := alice.post("/space", url.Values{"next": {"https://evil.example/"}}); loc != "/" {
+	if _, _, loc := alice.post("/space", url.Values{"next": {"https://evil.example/"}}); !strings.HasPrefix(loc, "/?space=") {
 		t.Fatalf("next followed to %q", loc)
 	}
 }

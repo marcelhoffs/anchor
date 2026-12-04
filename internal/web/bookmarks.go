@@ -49,17 +49,10 @@ func (s *Server) list(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	pageURL := func(p int) string {
-		v := url.Values{}
-		if q != "" {
-			v.Set("q", q)
-		}
 		if p > 1 {
-			v.Set("page", strconv.Itoa(p))
+			return listURL(sc.SpaceID(), q) + "&page=" + strconv.Itoa(p)
 		}
-		if len(v) == 0 {
-			return "/"
-		}
-		return "/?" + v.Encode()
+		return listURL(sc.SpaceID(), q)
 	}
 	pages := (total + pageSize - 1) / pageSize
 	if page > pages && pages > 0 {
@@ -72,6 +65,7 @@ func (s *Server) list(w http.ResponseWriter, r *http.Request) {
 	for _, p := range listParams {
 		query.Del(p)
 	}
+	query.Set("space", strconv.FormatInt(sc.SpaceID(), 10)) // actions come back to this space
 	here.RawQuery = query.Encode()
 	d := data{
 		"Query": q, "Bookmarks": list, "Tags": tags, "Counts": counts, "SavedSearches": searches, "Here": here.RequestURI(),
@@ -257,7 +251,7 @@ func (s *Server) newBookmark(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	d := formData(store.BookmarkInput{URL: raw, Title: q.Get("title"), Description: description})
-	d["Next"] = safeNext(q.Get("next"))
+	d["Next"] = listNext(r, q.Get("next"))
 	d["Target"], d["TargetName"] = sc.SpaceID(), name
 	s.renderEdit(w, r, sc, http.StatusOK, d)
 }
@@ -272,7 +266,7 @@ func (s *Server) createBookmark(w http.ResponseWriter, r *http.Request) {
 	if isValidation(err) {
 		d := formData(in)
 		d["Error"] = errMsg(err)
-		d["Next"] = safeNext(r.PostFormValue("next"))
+		d["Next"] = listNext(r, r.PostFormValue("next"))
 		d["Target"], d["TargetName"] = sc.SpaceID(), name
 		s.renderEdit(w, r, sc, http.StatusUnprocessableEntity, d)
 		return
@@ -285,7 +279,7 @@ func (s *Server) createBookmark(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.fetcher.Notify()
-	http.Redirect(w, r, safeNext(r.PostFormValue("next")), http.StatusSeeOther)
+	http.Redirect(w, r, listNext(r, r.PostFormValue("next")), http.StatusSeeOther)
 }
 
 func (s *Server) editBookmark(w http.ResponseWriter, r *http.Request) {
@@ -311,7 +305,7 @@ func (s *Server) editBookmark(w http.ResponseWriter, r *http.Request) {
 		Tags: b.Tags, IsFavourite: b.IsFavourite,
 	})
 	d["Bookmark"] = b
-	d["Next"] = safeNext(r.URL.Query().Get("next"))
+	d["Next"] = listNext(r, r.URL.Query().Get("next"))
 	if b.IsShared {
 		d["ShareURL"] = s.shareURL(b)
 	}
@@ -342,7 +336,7 @@ func (s *Server) updateBookmark(w http.ResponseWriter, r *http.Request) {
 		}
 		d := formData(in)
 		d["Bookmark"] = b
-		d["Next"] = safeNext(r.PostFormValue("next"))
+		d["Next"] = listNext(r, r.PostFormValue("next"))
 		if errors.Is(err, store.ErrConflict) {
 			d["Error"] = i18n.M("Another bookmark already has this URL.")
 		} else {
@@ -355,7 +349,7 @@ func (s *Server) updateBookmark(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.fetcher.Notify() // in case the URL changed
-	http.Redirect(w, r, safeNext(r.PostFormValue("next")), http.StatusSeeOther)
+	http.Redirect(w, r, listNext(r, r.PostFormValue("next")), http.StatusSeeOther)
 }
 
 var bookmarkNotices = map[string]i18n.Msg{
@@ -387,7 +381,7 @@ func (s *Server) shareBookmark(w http.ResponseWriter, r *http.Request) {
 	if on {
 		done = "shared"
 	}
-	http.Redirect(w, r, "/bookmarks/"+strconv.FormatInt(id, 10)+"/edit?done="+done+"&next="+url.QueryEscape(safeNext(r.PostFormValue("next"))), http.StatusSeeOther)
+	http.Redirect(w, r, "/bookmarks/"+strconv.FormatInt(id, 10)+"/edit?done="+done+"&next="+url.QueryEscape(listNext(r, r.PostFormValue("next"))), http.StatusSeeOther)
 }
 
 func (s *Server) refetchBookmark(w http.ResponseWriter, r *http.Request) {
@@ -404,7 +398,7 @@ func (s *Server) refetchBookmark(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.fetcher.Notify()
-	http.Redirect(w, r, "/bookmarks/"+strconv.FormatInt(id, 10)+"/edit?done=refetched&next="+url.QueryEscape(safeNext(r.PostFormValue("next"))), http.StatusSeeOther)
+	http.Redirect(w, r, "/bookmarks/"+strconv.FormatInt(id, 10)+"/edit?done=refetched&next="+url.QueryEscape(listNext(r, r.PostFormValue("next"))), http.StatusSeeOther)
 }
 
 // sharedBookmark is the public page behind a share link.
@@ -458,7 +452,7 @@ func (s *Server) deleteBookmark(w http.ResponseWriter, r *http.Request) {
 	if !s.storeError(w, r, s.store.DeleteBookmark(r.Context(), sc, id)) {
 		return
 	}
-	http.Redirect(w, r, safeNext(r.PostFormValue("next")), http.StatusSeeOther)
+	http.Redirect(w, r, listNext(r, r.PostFormValue("next")), http.StatusSeeOther)
 }
 
 // bulkFlags are the toolbar's flag actions: the flag and its new value.
@@ -497,9 +491,9 @@ func (s *Server) bulkBookmarks(w http.ResponseWriter, r *http.Request) {
 			ids = append(ids, id)
 		}
 	}
-	next := safeNext(r.PostFormValue("next"))
+	next := listNext(r, r.PostFormValue("next"))
 	back := func(params url.Values) {
-		u, _ := url.Parse(next) // safeNext parsed it already
+		u, _ := url.Parse(next) // listNext parsed it already
 		v := u.Query()
 		for k := range params {
 			v.Set(k, params.Get(k))
@@ -666,8 +660,19 @@ func (s *Server) listNotice(r *http.Request, sc store.Scope, d data) {
 	}
 }
 
+// listURL is the list of a space's bookmarks that match q ("" for all).
+// Every link to the list names its space, so the address bar always shows
+// it and any view can be bookmarked (see loadScope).
+func listURL(space int64, q string) string {
+	u := "/?space=" + strconv.FormatInt(space, 10)
+	if q != "" {
+		u += "&q=" + url.QueryEscape(q)
+	}
+	return u
+}
+
 // tagURL is the list filtered to one tag.
-func tagURL(name string) string { return "/?q=" + url.QueryEscape(search.TagQuery(name)) }
+func tagURL(space int64, name string) string { return listURL(space, search.TagQuery(name)) }
 
 // tagBookmark adds a tag to a bookmark: the list page calls it when a
 // bookmark's icon is dropped on a tag. It answers with the bookmark's tags,
@@ -707,7 +712,7 @@ func (s *Server) tagBookmark(w http.ResponseWriter, r *http.Request) {
 	}{Tags: []tagLink{}}
 	colors := tagColors(tags)
 	for _, name := range b.Tags {
-		out.Tags = append(out.Tags, tagLink{name, tagURL(name), colors[name]})
+		out.Tags = append(out.Tags, tagLink{name, tagURL(sc.SpaceID(), name), colors[name]})
 	}
 	for _, t := range tags {
 		if t.ID == tagID {
@@ -799,4 +804,13 @@ func (s *Server) deleteTag(w http.ResponseWriter, r *http.Request) {
 func isValidation(err error) bool {
 	var v store.ValidationError
 	return errors.As(err, &v)
+}
+
+// listNext is where a bookmark's pages go back to: next when it is a path on
+// this site, else the list of the space being looked at.
+func listNext(r *http.Request, next string) string {
+	if n := safeNext(next); n != "/" {
+		return n
+	}
+	return currentNav(r).ListURL("")
 }

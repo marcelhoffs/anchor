@@ -253,7 +253,7 @@ func TestBookmarkFlow(t *testing.T) {
 	if code, body, _ := c.post("/bookmarks", url.Values{"url": {"javascript:alert(1)"}}); code != http.StatusUnprocessableEntity || !strings.Contains(body, "valid http") {
 		t.Fatalf("javascript: URL accepted: %d", code)
 	}
-	if code, _, loc := c.post("/bookmarks", url.Values{"url": {"https://go.dev/doc"}, "title": {"Go docs <script>"}, "tags": {"go, reading"}}); code != http.StatusSeeOther || loc != "/" {
+	if code, _, loc := c.post("/bookmarks", url.Values{"url": {"https://go.dev/doc"}, "title": {"Go docs <script>"}, "tags": {"go, reading"}}); code != http.StatusSeeOther || loc != listURL(personal(e.store, e.userID("alice")).SpaceID(), "") {
 		t.Fatalf("create: %d %q", code, loc)
 	}
 	_, body, _ := c.get("/")
@@ -311,11 +311,11 @@ func TestCrossUserIsolation(t *testing.T) {
 	tags, _ := e.store.ListTags(ctx, personal(e.store, a.ID))
 	bid, tid := itoa(bm.ID), itoa(tags[0].ID)
 
-	if _, body, _ := alice.get("/tags"); !strings.Contains(body, `href="/?q=%23alicetag"`) {
+	if _, body, _ := alice.get("/tags"); !strings.Contains(body, `href="`+e.listLink("alice", "#alicetag")+`"`) {
 		t.Fatal("leak check below would be vacuous: alice's own tag link not rendered as expected")
 	}
 	for _, path := range []string{"/", "/?q=secret", "/?q=%23alicetag", "/?q=site%3Aalice.example", "/tags"} {
-		if _, body, _ := bob.get(path); strings.Contains(body, "Alice secret") || strings.Contains(body, `href="/?q=%23alicetag"`) {
+		if _, body, _ := bob.get(path); strings.Contains(body, "Alice secret") || strings.Contains(body, `&amp;q=%23alicetag"`) {
 			t.Errorf("GET %s leaks alice's data to bob", path)
 		}
 	}
@@ -337,7 +337,7 @@ func TestCrossUserIsolation(t *testing.T) {
 		}
 	}
 	// Bob saving the same URL creates his own bookmark rather than touching alice's.
-	if code, _, loc := bob.post("/bookmarks", url.Values{"url": {"https://alice.example/secret"}, "title": {"Bob copy"}}); code != http.StatusSeeOther || loc != "/" {
+	if code, _, loc := bob.post("/bookmarks", url.Values{"url": {"https://alice.example/secret"}, "title": {"Bob copy"}}); code != http.StatusSeeOther || loc != listURL(personal(e.store, e.userID("bob")).SpaceID(), "") {
 		t.Errorf("bob create same URL: %d %q", code, loc)
 	}
 	// Bob can't revoke alice's sessions either.
@@ -671,14 +671,14 @@ func TestPagination(t *testing.T) {
 	if n := strings.Count(body, `class="pager"`); n != 2 {
 		t.Fatalf("%d pagers, want one above and one below the list", n)
 	}
-	if !strings.Contains(body, "1–50 of 120") || !strings.Contains(body, `href="/?page=2" rel="next"`) || strings.Contains(body, `rel="prev"`) {
+	if !strings.Contains(body, "1–50 of 120") || !strings.Contains(body, `href="`+e.listLink("alice", "")+`&amp;page=2" rel="next"`) || strings.Contains(body, `rel="prev"`) {
 		t.Fatal("first page controls")
 	}
 	_, body, _ = c.get("/?page=3")
-	if !strings.Contains(body, "101–120 of 120") || strings.Contains(body, `rel="next"`) || !strings.Contains(body, `href="/?page=2" rel="prev"`) {
+	if !strings.Contains(body, "101–120 of 120") || strings.Contains(body, `rel="next"`) || !strings.Contains(body, `href="`+e.listLink("alice", "")+`&amp;page=2" rel="prev"`) {
 		t.Fatal("last page controls")
 	}
-	if code, _, loc := c.get("/?page=9"); code != http.StatusSeeOther || loc != "/?page=3" {
+	if code, _, loc := c.get("/?page=9"); code != http.StatusSeeOther || loc != listURL(personal(e.store, e.userID("alice")).SpaceID(), "")+"&page=3" {
 		t.Fatalf("past the last page: %d %q", code, loc)
 	}
 	// Few enough for one page: no controls.
@@ -723,7 +723,7 @@ func TestTagsDrawerOnPhones(t *testing.T) {
 	if !strings.Contains(side, `<div id="tag-drawer" class="side-tags drawer" popover>`) {
 		t.Fatal("the sidebar's tags aren't the drawer")
 	}
-	if n := strings.Count(body, `class="side-link" href="/?q=%23homelab"`); n != 1 {
+	if n := strings.Count(body, `class="side-link" href="`+e.listLink("alice", "#homelab")+`"`); n != 1 {
 		t.Fatalf("tag listed %d times in the sidebar, want once", n)
 	}
 	css, _ := assets.ReadFile("static/style.css")
@@ -887,7 +887,7 @@ func TestTagColorsOnPages(t *testing.T) {
 		t.Fatalf("unknown colour: %d", code)
 	}
 	_, body, _ = c.get("/")
-	if !strings.Contains(body, `class="tag" href="/?q=%23go" data-color="rose"`) || !strings.Contains(body, `<span class="tag-dot" data-color="rose"`) {
+	if !strings.Contains(body, `class="tag" href="`+e.listLink("alice", "#go")+`" data-color="rose"`) || !strings.Contains(body, `<span class="tag-dot" data-color="rose"`) {
 		t.Fatal("list: the tag's colour isn't on its chip or in the sidebar")
 	}
 }
@@ -926,7 +926,7 @@ func TestTagsMustBeCreatedFirst(t *testing.T) {
 	// A tag with spaces links to a quoted search, which shows as its view.
 	link := "/?q=" + url.QueryEscape(`#"home lab"`)
 	_, body, _ = c.get("/")
-	if !strings.Contains(body, `href="/?q=%23%22home&#43;lab%22"`) { // html/template writes + as &#43;
+	if !strings.Contains(body, `href="`+e.listLink("alice", `#"home lab"`)+`"`) {
 		t.Fatal("tag link isn't a quoted search")
 	}
 	_, body, _ = c.get(link)
@@ -1015,13 +1015,14 @@ func TestIconsDrawFromThePage(t *testing.T) {
 }
 
 func TestViewBarAboveSearch(t *testing.T) {
-	c := newEnv(t).admin()
+	e := newEnv(t)
+	c := e.admin()
 	_, body, _ := c.get("/?q=" + url.QueryEscape("!fav"))
 	bar := strings.Index(body, `<nav class="view-bar"`)
 	if bar < strings.Index(body, `class="columns"`) || bar > strings.Index(body, `role="search"`) {
 		t.Fatal("no view bar above the search box")
 	}
-	if !strings.Contains(body[bar:], `<a href="/?q=%21fav" aria-current="page" data-swap>`) {
+	if !strings.Contains(body[bar:], `<a href="`+e.listLink("root", "!fav")+`" aria-current="page" data-swap>`) {
 		t.Fatal("view bar doesn't mark Favourites")
 	}
 }
@@ -1060,6 +1061,12 @@ func find(t *testing.T, body, pattern string) string {
 		t.Fatalf("pattern %q not found in page", pattern)
 	}
 	return m[1]
+}
+
+// listLink is how a page links to the list of a user's personal space,
+// searching q: html/template escapes & and +.
+func (e *env) listLink(name, q string) string {
+	return strings.NewReplacer("&", "&amp;", "+", "&#43;").Replace(listURL(personal(e.store, e.userID(name)).SpaceID(), q))
 }
 
 func (e *env) admin() *client {

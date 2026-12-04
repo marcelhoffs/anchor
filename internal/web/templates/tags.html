@@ -20,7 +20,7 @@
     <tbody>
     {{range .Tags}}{{$tag := .}}
       <tr>
-        <td><a class="tag" href="{{tagURL .Name}}" data-color="{{.Color}}">{{.Name}}</a></td>
+        <td><a class="tag" href="{{$.Nav.TagURL .Name}}" data-color="{{.Color}}">{{.Name}}</a></td>
         <td class="num hide-sm">{{.Count}}</td>
         {{if $.CanWrite}}
         <td class="actions">

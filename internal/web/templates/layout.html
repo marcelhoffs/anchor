@@ -28,9 +28,9 @@
      the name gives way to the space, the slash stays. Settings, admin and
      spaces pages (.Manage) have a way back to the bookmarks instead. */}}
   <div class="top-left">
-    <a class="brand" href="/">{{brandMark}}<span class="brand-name">Anchor</span></a>
+    <a class="brand" href="{{.Nav.ListURL ""}}">{{brandMark}}<span class="brand-name">Anchor</span></a>
     {{if and .User .Manage}}
-    <a class="space-ctl top-back" href="/">{{icon "chevron-left" "sm"}}{{t "Back"}}</a>
+    <a class="space-ctl top-back" href="{{.Nav.ListURL ""}}">{{icon "chevron-left" "sm"}}{{t "Back"}}</a>
     {{else if .User}}{{with .Nav}}{{if .Spaces}}
     <span class="top-slash" aria-hidden="true">/</span>
     <details class="top-menu space-menu">
