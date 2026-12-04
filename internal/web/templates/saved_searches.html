@@ -16,7 +16,7 @@
           <button type="button" class="icon-btn" popovertarget="rename-search-{{.ID}}" title="{{t "Rename"}}" aria-label="{{t "Rename saved search %s" .Name}}">{{icon "pencil"}}</button>
           <div id="rename-search-{{.ID}}" class="confirm" popover role="dialog" aria-labelledby="rename-search-{{.ID}}-title">
             <p class="confirm-title" id="rename-search-{{.ID}}-title">{{t "Rename saved search"}}</p>
-            <form method="post" action="/saved-searches/{{.ID}}/rename">
+            <form method="post" action="{{$.Nav.In (print "/saved-searches/" .ID "/rename")}}">
               <input type="hidden" name="csrf" value="{{$.CSRF}}">
               <label>{{t "New name for %s" .Name}} <input name="name" value="{{.Name}}" required maxlength="100"></label>
               <div class="confirm-actions">
@@ -27,7 +27,7 @@
           </div>
           <button type="button" class="icon-btn danger" popovertarget="delete-search-{{.ID}}" aria-label="{{t "Delete saved search %s" .Name}}">{{icon "trash"}}</button>
           {{template "confirm" dict "ID" (print "delete-search-" .ID) "Title" (t "Delete this saved search?")
-            "Text" (t "%s is removed from the sidebar. Your bookmarks aren't affected." (strong .Name)) "Action" (print "/saved-searches/" .ID "/delete") "Button" (t "Delete saved search") "CSRF" $.CSRF}}
+            "Text" (t "%s is removed from the sidebar. Your bookmarks aren't affected." (strong .Name)) "Action" ($.Nav.In (print "/saved-searches/" .ID "/delete")) "Button" (t "Delete saved search") "CSRF" $.CSRF}}
         </td>
       </tr>
     {{end}}

@@ -173,7 +173,7 @@ func TestBulkActions(t *testing.T) {
 		for _, id := range ids {
 			form.Add("id", itoa(id))
 		}
-		code, _, loc := c.post("/bookmarks/bulk?space="+itoa(space), form)
+		code, _, loc := c.post("/bookmarks/bulk?to="+itoa(space), form)
 		return code, loc
 	}
 
@@ -220,7 +220,7 @@ func TestBulkActions(t *testing.T) {
 	_, body, _ := c.get("/")
 	for _, action := range []string{"copy", "move"} {
 		if !strings.Contains(body, `popovertarget="bulk-`+action+`"`) ||
-			!strings.Contains(body, `value="`+action+`" formaction="/bookmarks/bulk?space=`+itoa(teamID)+`"`) {
+			!strings.Contains(body, `value="`+action+`" formaction="/bookmarks/bulk?to=`+itoa(teamID)+`"`) {
 			t.Fatalf("no %s to the team space", action)
 		}
 	}

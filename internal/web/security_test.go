@@ -155,9 +155,10 @@ func TestDestructiveActionsAreConfirmed(t *testing.T) {
 			strings.Count(body, `action="`+action+`"`) == 1
 	}
 	invites, _ := e.store.ListInvites(ctx)
+	in := "?space=" + itoa(personal(e.store, e.userID("root")).SpaceID()) // forms act on their page's space
 	for _, c := range []struct{ page, id, action string }{
-		{"/tags", "delete-tag-" + itoa(tag.ID), "/tags/" + itoa(tag.ID) + "/delete"},
-		{"/saved-searches", "delete-search-" + itoa(saved.ID), "/saved-searches/" + itoa(saved.ID) + "/delete"},
+		{"/tags", "delete-tag-" + itoa(tag.ID), "/tags/" + itoa(tag.ID) + "/delete" + in},
+		{"/saved-searches", "delete-search-" + itoa(saved.ID), "/saved-searches/" + itoa(saved.ID) + "/delete" + in},
 		{"/settings/tokens", "revoke-token-" + itoa(tok.ID), "/settings/tokens/" + itoa(tok.ID) + "/delete"},
 		{"/admin/invites", "revoke-invite-" + itoa(invites[0].ID), "/admin/invites/" + itoa(invites[0].ID) + "/delete"},
 		{"/admin/users", "disable-" + alice, "/admin/users/" + alice + "/disable"},

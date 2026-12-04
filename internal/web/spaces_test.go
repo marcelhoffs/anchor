@@ -2,8 +2,10 @@ package web
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -178,10 +180,43 @@ func TestSpaceSwitcher(t *testing.T) {
 	if code, body, _ := alice.get("/?space=" + itoa(other.SpaceID())); code != http.StatusOK || strings.Contains(body, ">Other<") {
 		t.Fatalf("?space= opened a space alice isn't in: %d", code)
 	}
+
+	// Another site can't move the session: the page shows the space it's in.
+	req, _ := http.NewRequest("GET", e.srv.URL+"/?space="+teamID, nil)
+	req.Header.Set("Sec-Fetch-Site", "cross-site")
+	if res, err := alice.http.Do(req); err != nil {
+		t.Fatal(err)
+	} else {
+		b, _ := io.ReadAll(res.Body)
+		res.Body.Close()
+		if strings.Contains(string(b), "go.dev") {
+			t.Fatal("a link from another site switched the space")
+		}
+	}
+
+	// A form acts on its page's space without moving the session, so tabs
+	// on different spaces stay apart; it can't name a space alice isn't in.
+	if code, _, _ := alice.post("/tags?space="+teamID, url.Values{"name": {"release"}}); code != http.StatusSeeOther {
+		t.Fatalf("tag in the team space: %d", code)
+	}
+	if tags, _ := e.store.ListTags(ctx, team); !slices.ContainsFunc(tags, func(t store.Tag) bool { return t.Name == "release" }) {
+		t.Fatal("form's space ignored")
+	}
+	if _, body, _ := alice.get("/"); strings.Contains(body, "go.dev") {
+		t.Fatal("a form moved the session")
+	}
+	if code, _, _ := alice.post("/tags?space="+itoa(other.SpaceID()), url.Values{"name": {"x"}}); code != http.StatusNotFound {
+		t.Fatalf("form in a space alice isn't in: %d", code)
+	}
 	e.store.DeleteSpace(ctx, other)
 
 	b, _ := e.store.FindBookmarkByURL(ctx, team, "https://go.dev")
 	bid := itoa(b.ID)
+
+	// A bookmark's pages go back to the list of its own space.
+	if code, _, loc := alice.post("/bookmarks/"+bid, url.Values{"url": {b.URL}, "title": {b.Title}}); code != http.StatusSeeOther || loc != listURL(team.SpaceID(), "") {
+		t.Fatalf("save from another space: %d %q", code, loc)
+	}
 
 	// A reader sees the space's bookmarks without the controls to change them.
 	bob.post("/space", url.Values{"space": {teamID}})

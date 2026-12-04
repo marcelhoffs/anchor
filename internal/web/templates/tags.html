@@ -4,7 +4,7 @@
   <h1>{{t "Tags"}}</h1>
   {{if .CanWrite}}
   <p class="muted intro">{{if .Nav.Spaces}}{{t "Create a tag here before you add it to bookmarks in %s. Names can have spaces, but not commas." (strong (or .Nav.Name (t "Personal")))}}{{else}}{{t "Create a tag here before you add it to bookmarks. Names can have spaces, but not commas."}}{{end}}</p>
-  <form method="post" action="/tags" class="row-wrap new-tag">
+  <form method="post" action="{{$.Nav.In "/tags"}}" class="row-wrap new-tag">
     <input type="hidden" name="csrf" value="{{.CSRF}}">
     <label class="visually-hidden" for="new-tag">{{t "New tag name"}}</label>
     <input id="new-tag" name="name" required maxlength="64" placeholder="{{t "New tag, e.g. home lab"}}" autocapitalize="none" spellcheck="false">
@@ -26,7 +26,7 @@
         <td class="actions">
           {{/* Each colour is a button of its own: one click picks it. */}}
           <button type="button" class="icon-btn" popovertarget="color-tag-{{.ID}}" title="{{t "Colour"}}" aria-label="{{t "Colour of tag %s" .Name}}"><span class="tag-dot" data-color="{{.Color}}"></span></button>
-          <form id="color-tag-{{.ID}}" class="menu row-menu" popover method="post" action="/tags/{{.ID}}/color">
+          <form id="color-tag-{{.ID}}" class="menu row-menu" popover method="post" action="{{$.Nav.In (print "/tags/" .ID "/color")}}">
             <input type="hidden" name="csrf" value="{{$.CSRF}}">
             {{range $.Colors}}
             <button name="color" value="{{.Value}}"{{if eq .Value $tag.Color}} aria-current="true"{{end}}><span class="tag-dot" data-color="{{.Value}}" aria-hidden="true"></span><span class="menu-label">{{.Label}}</span>{{if eq .Value $tag.Color}}{{icon "check" "sm"}}{{end}}</button>
@@ -36,7 +36,7 @@
           <div id="rename-tag-{{.ID}}" class="confirm" popover role="dialog" aria-labelledby="rename-tag-{{.ID}}-title">
             <p class="confirm-title" id="rename-tag-{{.ID}}-title">{{t "Rename tag"}}</p>
             <p class="confirm-text">{{t "Renaming a tag to one you already have merges the two."}}</p>
-            <form method="post" action="/tags/{{.ID}}/rename">
+            <form method="post" action="{{$.Nav.In (print "/tags/" .ID "/rename")}}">
               <input type="hidden" name="csrf" value="{{$.CSRF}}">
               <label>{{t "New name for %s" .Name}} <input name="name" value="{{.Name}}" required maxlength="64" autocapitalize="none" spellcheck="false"></label>
               <div class="confirm-actions">
@@ -47,7 +47,7 @@
           </div>
           <button type="button" class="icon-btn danger" popovertarget="delete-tag-{{.ID}}" aria-label="{{t "Delete tag %s" .Name}}">{{icon "trash"}}</button>
           {{template "confirm" dict "ID" (print "delete-tag-" .ID) "Title" (t "Delete this tag?")
-            "Text" (tn .Count "%[2]s is removed from %[1]d bookmark. The bookmarks themselves stay." "%[2]s is removed from %[1]d bookmarks. The bookmarks themselves stay." .Count (strong .Name)) "Action" (print "/tags/" .ID "/delete") "Button" (t "Delete tag") "CSRF" $.CSRF}}
+            "Text" (tn .Count "%[2]s is removed from %[1]d bookmark. The bookmarks themselves stay." "%[2]s is removed from %[1]d bookmarks. The bookmarks themselves stay." .Count (strong .Name)) "Action" ($.Nav.In (print "/tags/" .ID "/delete")) "Button" (t "Delete tag") "CSRF" $.CSRF}}
         </td>
         {{end}}
       </tr>

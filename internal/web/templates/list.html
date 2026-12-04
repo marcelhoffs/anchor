@@ -115,7 +115,7 @@
   <div id="save-search" class="confirm" popover role="dialog" aria-labelledby="save-search-title">
     <p class="confirm-title" id="save-search-title">{{t "Save this search"}}</p>
     <p class="confirm-text">{{t "It's listed in the sidebar under saved searches and stays up to date as you add bookmarks."}}</p>
-    <form method="post" action="/saved-searches">
+    <form method="post" action="{{$.Nav.In "/saved-searches"}}">
       <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="query" value="{{.Query}}">
       <label>{{t "Name"}} <input name="name" required maxlength="100" autofocus></label>
       <div class="confirm-actions">
@@ -167,12 +167,12 @@
       <button type="button" class="icon-btn hide-sm" popovertarget="bulk-copy" title="{{t "Copy to a space"}}" aria-label="{{t "Copy to a space"}}">{{icon "copy"}}</button>
       <div id="bulk-copy" class="menu row-menu" popover>
         <p class="menu-title">{{t "Copy to"}}</p>
-        {{range .}}<button form="bulk-form" name="action" value="copy" formaction="/bookmarks/bulk?space={{.ID}}">{{template "space-target" .}}</button>{{end}}
+        {{range .}}<button form="bulk-form" name="action" value="copy" formaction="/bookmarks/bulk?to={{.ID}}">{{template "space-target" .}}</button>{{end}}
       </div>
       <button type="button" class="icon-btn hide-sm" popovertarget="bulk-move" title="{{t "Move to a space"}}" aria-label="{{t "Move to a space"}}">{{icon "move"}}</button>
       <div id="bulk-move" class="menu row-menu" popover>
         <p class="menu-title">{{t "Move to"}}</p>
-        {{range .}}<button form="bulk-form" name="action" value="move" formaction="/bookmarks/bulk?space={{.ID}}">{{template "space-target" .}}</button>{{end}}
+        {{range .}}<button form="bulk-form" name="action" value="move" formaction="/bookmarks/bulk?to={{.ID}}">{{template "space-target" .}}</button>{{end}}
       </div>
       {{end}}
       <button type="button" class="icon-btn danger" popovertarget="confirm-delete" title="{{t "Delete"}}" aria-label="{{t "Delete"}}">{{icon "trash"}}</button>

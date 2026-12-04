@@ -72,7 +72,7 @@
     <p class="confirm-text">{{t "%s will be deleted permanently. This can't be undone." (strong (display .))}}</p>
     <form method="post" action="/bookmarks/{{.ID}}/delete" class="confirm-actions">
       <input type="hidden" name="csrf" value="{{$.CSRF}}">
-      <input type="hidden" name="next" value="{{$.Nav.ListURL ""}}">
+      <input type="hidden" name="next" value="{{$.Next}}">
       <button type="button" class="btn" popovertarget="delete-bookmark" popovertargetaction="hide">{{t "Cancel"}}</button>
       <button class="btn btn-danger-solid">{{icon "trash" "sm"}}{{t "Delete"}}</button>
     </form>

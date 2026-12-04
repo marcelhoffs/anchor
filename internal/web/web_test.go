@@ -876,7 +876,7 @@ func TestTagColorsOnPages(t *testing.T) {
 	id := itoa(tags[0].ID)
 
 	_, body, _ := c.get("/tags")
-	if !strings.Contains(body, `action="/tags/`+id+`/color"`) || strings.Count(body, `name="color"`) != len(store.TagColors) ||
+	if !strings.Contains(body, `action="/tags/`+id+`/color?space=`) || strings.Count(body, `name="color"`) != len(store.TagColors) ||
 		!strings.Contains(body, `value="`+tags[0].Color+`" aria-current="true"`) {
 		t.Fatal("tags page: no colour menu, or the current colour isn't marked")
 	}

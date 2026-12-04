@@ -70,6 +70,12 @@ func (n *spaceNav) ListURL(q string) string {
 	return listURL(n.Scope.SpaceID(), q)
 }
 
+// In is a form's or download's path in this space, so it acts on the space
+// its page showed (see loadScope).
+func (n *spaceNav) In(path string) string {
+	return path + "?space=" + strconv.FormatInt(n.Scope.SpaceID(), 10)
+}
+
 // TagURL is this space's list filtered to one tag.
 func (n *spaceNav) TagURL(name string) string { return n.ListURL(search.TagQuery(name)) }
 
@@ -90,9 +96,15 @@ func currentScope(r *http.Request) store.Scope {
 
 // loadScope puts the user's current space on the request, after
 // requireUser: the one the session selected while they're still a member,
-// else their personal space. A page asked for with ?space=<id> selects that
-// space first, as the switcher does, so a bookmarked link opens it; a space
-// the user isn't in is ignored.
+// else their personal space.
+//
+// ?space=<id> names the space a page or form is about. A page remembers it
+// for the session, as the switcher does, so a bookmarked link opens it, but
+// not when another site sent the browser here: any site could otherwise
+// move the user into another of their spaces. A form acts on it without
+// moving the session, so tabs on different spaces don't change each other's
+// space. A space the user isn't in is ignored on a page and refused for a
+// form.
 func (s *Server) loadScope(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx, u, ss := r.Context(), currentUser(r), currentSession(r)
@@ -101,23 +113,33 @@ func (s *Server) loadScope(next http.Handler) http.Handler {
 			s.serverError(w, r, err)
 			return
 		}
-		if want, perr := strconv.ParseInt(r.URL.Query().Get("space"), 10, 64); perr == nil && r.Method == http.MethodGet {
-			if sc, err := s.store.Access(ctx, u.ID, want); err == nil {
-				id := want
-				if sc.IsPersonal() {
-					id = 0
-				}
-				if id != ss.SpaceID {
+		id := ss.SpaceID
+		if raw := r.URL.Query().Get("space"); raw != "" {
+			want, _ := strconv.ParseInt(raw, 10, 64)
+			sc, err := s.store.Access(ctx, u.ID, want)
+			if sc.IsPersonal() {
+				want = 0
+			}
+			switch site := r.Header.Get("Sec-Fetch-Site"); {
+			case err != nil && (r.Method != http.MethodGet || !errors.Is(err, store.ErrNotFound)):
+				s.storeError(w, r, err)
+				return
+			case err != nil:
+			case r.Method != http.MethodGet:
+				id = want
+			case site == "" || site == "same-origin" || site == "none": // "none": typed, or a browser bookmark
+				if want != ss.SpaceID {
 					if err := s.store.SelectSpace(ctx, ss.TokenHash, sc); err != nil {
 						s.serverError(w, r, err)
 						return
 					}
-					ss.SpaceID = id
+					ss.SpaceID = want
 				}
+				id = want
 			}
 		}
 		nav := &spaceNav{Spaces: spaces}
-		if id := ss.SpaceID; id != 0 {
+		if id != 0 {
 			if sc, err := s.store.Access(ctx, u.ID, id); err == nil {
 				for _, sp := range spaces {
 					if sp.ID == id {

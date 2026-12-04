@@ -8,13 +8,15 @@
 (function () {
   "use strict";
 
-  // The address always names the space, so any view can be bookmarked: the
-  // list's own links do, and this covers arriving at a bare "/".
+  // The address always names the space shown, so any view can be
+  // bookmarked: the list's own links do, and this covers arriving at a bare
+  // "/", or with a space the server didn't switch to.
   var space = document.querySelector("form.search input[name=space]");
-  if (space && !new URLSearchParams(location.search).has("space")) {
-    var bare = new URL(location.href);
-    bare.search = "?space=" + space.value + (bare.search ? "&" + bare.search.slice(1) : "");
-    history.replaceState(history.state, "", bare.href);
+  var shown = new URL(location.href);
+  if (space && shown.searchParams.get("space") !== space.value) {
+    shown.searchParams.delete("space");
+    shown.search = "?space=" + space.value + (shown.search ? "&" + shown.search.slice(1) : "");
+    history.replaceState(history.state, "", shown.href);
   }
 
   // It closes popovers, and an older browser can't even ask about them:
