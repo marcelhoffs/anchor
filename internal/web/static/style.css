@@ -504,7 +504,7 @@ label.bm-icon .avatar { transition: background 120ms, filter 120ms; }
 /* The toolbar for the ticked rows sits on top of the list, as its header,
    and stays under the page header while the list scrolls by. */
 .bulk-bar {
-  position: sticky; top: var(--top-h); z-index: 5; background: inherit;
+  position: sticky; top: calc(var(--top-h) - 1px); z-index: 5; background: inherit; /* 1px under the header: no gap when its height rounds down */
   display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 8px 4px 11px;
   border-bottom: 1px solid var(--border);
 }
