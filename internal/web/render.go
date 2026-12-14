@@ -105,9 +105,8 @@ func humanBytes(n int64) string {
 }
 
 // signedOutPrefs are the look of pages for no one signed in, such as the
-// login screen: the wave style in sapphire. New accounts still start from
-// the store's defaults.
-var signedOutPrefs = store.Settings{Accent: "sapphire", Style: "wave"}.Normalized()
+// login screen: sapphire. New accounts still start from the store's defaults.
+var signedOutPrefs = store.Settings{Accent: "sapphire"}.Normalized()
 
 // assetVersion changes whenever any embedded static file does, so asset URLs
 // can be cached forever and still update on deploy.

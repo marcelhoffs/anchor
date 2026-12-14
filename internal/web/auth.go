@@ -418,7 +418,6 @@ func (s *Server) saveAppearance(w http.ResponseWriter, r *http.Request) {
 	st := u.Settings
 	st.Accent = keep("accent", st.Accent)
 	st.Theme = keep("theme", st.Theme)
-	st.Style = keep("style", st.Style)
 	st.Font = keep("font", st.Font)
 	st.Language = keep("language", st.Language)
 	st.Sidebar = keep("sidebar", st.Sidebar)
