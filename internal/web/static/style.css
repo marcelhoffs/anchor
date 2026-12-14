@@ -608,10 +608,9 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
 .auth { min-height: calc(100vh - 140px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .bare .auth { min-height: calc(100dvh - 110px); } /* no top bar */
 .auth .card { width: 100%; max-width: 400px; }
-.auth-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
+.auth-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 40px; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
 .auth-brand .brand-mark { width: 64px; height: 64px; }
 .auth-brand .brand-mark.brand-logo { width: auto; height: 48px; max-width: 320px; }
-.auth-brand:has(.brand-logo) { margin-bottom: 40px; }
 .auth h1 { text-align: center; margin-bottom: 6px; }
 .auth .lead { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: var(--fs-md); }
 .auth .btn-primary { width: 100%; margin-top: 8px; }
