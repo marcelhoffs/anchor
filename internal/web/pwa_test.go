@@ -61,12 +61,12 @@ func TestManifest(t *testing.T) {
 		}
 	}
 	// The dark theme gets the dark background for Android's system bars.
-	if _, body, _ := anon.get("/app.webmanifest?accent=terracotta&theme=dark"); !strings.Contains(body, `"theme_color":"#1b0a03"`) ||
-		!strings.Contains(body, `"background_color":"#1b0a03"`) {
+	if _, body, _ := anon.get("/app.webmanifest?accent=terracotta&theme=dark"); !strings.Contains(body, `"theme_color":"#140b08"`) ||
+		!strings.Contains(body, `"background_color":"#140b08"`) {
 		t.Fatalf("dark manifest:\n%s", body)
 	}
 	// System gets the dark background too: the bar can't follow the phone.
-	if _, body, _ := anon.get("/app.webmanifest?accent=ocean&theme=system"); !strings.Contains(body, `"theme_color":"#010f1a"`) {
+	if _, body, _ := anon.get("/app.webmanifest?accent=ocean&theme=system"); !strings.Contains(body, `"theme_color":"#040f16"`) {
 		t.Fatalf("system manifest isn't dark:\n%s", body)
 	}
 	// It's built in Go, so a deploy can change it without a new asset version.
@@ -135,10 +135,10 @@ func TestHeadTags(t *testing.T) {
 	c := e.admin()
 	_, body, _ := c.get("/")
 	for _, want := range []string{
-		`<link rel="manifest" href="/app.webmanifest?accent=ocean&amp;lang=en&amp;style=classic&amp;theme=system">`,
+		`<link rel="manifest" href="/app.webmanifest?accent=ocean&amp;lang=en&amp;theme=system">`,
 		`<link rel="apple-touch-icon" href="/static/icons/apple-touch-ocean.png?v=`,
-		`<meta name="theme-color" content="#f3fbff" media="(prefers-color-scheme: light)">`,
-		`<meta name="theme-color" content="#010f1a" media="(prefers-color-scheme: dark)">`,
+		`<meta name="theme-color" content="#f0f5f7" media="(prefers-color-scheme: light)">`,
+		`<meta name="theme-color" content="#040f16" media="(prefers-color-scheme: dark)">`,
 		`viewport-fit=cover`,
 	} {
 		if !strings.Contains(body, want) {
@@ -146,13 +146,8 @@ func TestHeadTags(t *testing.T) {
 		}
 	}
 	c.post("/settings/appearance", url.Values{"accent": {"rose"}, "theme": {"dark"}})
-	if _, body, _ := c.get("/"); !strings.Contains(body, `<meta name="theme-color" content="#19070c">`) {
+	if _, body, _ := c.get("/"); !strings.Contains(body, `<meta name="theme-color" content="#14090c">`) {
 		t.Error("dark theme should have one dark theme colour")
-	}
-	c.post("/settings/appearance", url.Values{"style": {"wave"}})
-	if _, body, _ := c.get("/"); !strings.Contains(body, `<meta name="theme-color" content="`+waveBackgrounds["rose"][1]+`">`) ||
-		!strings.Contains(body, `data-style="wave"`) {
-		t.Error("wave style should use its own dark theme colour")
 	}
 }
 

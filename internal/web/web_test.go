@@ -385,12 +385,12 @@ func TestAppearancePreference(t *testing.T) {
 	e := newEnv(t)
 	e.user("alice")
 	anon := e.client()
-	if _, body, _ := anon.get("/login"); !strings.Contains(body, `data-accent="sapphire" data-theme="system" data-style="wave"`) ||
+	if _, body, _ := anon.get("/login"); !strings.Contains(body, `data-accent="sapphire" data-theme="system" data-font=`) ||
 		!strings.Contains(body, `<link rel="icon" href="/icon/sapphire.svg?v=`) {
-		t.Fatal("logged-out pages should use wave sapphire")
+		t.Fatal("logged-out pages should use sapphire")
 	}
 	c := e.login("alice")
-	if _, body, _ := c.get("/"); !strings.Contains(body, `data-accent="ocean" data-theme="system" data-style="classic"`) {
+	if _, body, _ := c.get("/"); !strings.Contains(body, `data-accent="ocean" data-theme="system" data-font=`) {
 		t.Fatal("new users should get the defaults")
 	}
 	if code, _, loc := c.post("/settings/appearance", url.Values{"accent": {"terracotta"}, "theme": {"dark"}}); code != http.StatusSeeOther || loc != "/settings?done=appearance" {
@@ -544,7 +544,7 @@ func TestEveryAccentIsStyled(t *testing.T) {
 			t.Errorf("accent %q has no colour tokens", a)
 		}
 		// The first accent's tile takes the defaults.
-		if a != store.Accents[0] && (!strings.Contains(string(css), ".accent-preview."+a+" {") || !strings.Contains(string(css), `[data-style="wave"] .accent-preview.`+a+" {")) {
+		if a != store.Accents[0] && !strings.Contains(string(css), ".accent-preview."+a+" {") {
 			t.Errorf("accent %q has no preview tile", a)
 		}
 		// The favicon uses the accent's light-mode colour.
@@ -554,10 +554,6 @@ func TestEveryAccentIsStyled(t *testing.T) {
 		// Android's system bars use the accent's page background.
 		if c, ok := pageBackgrounds[a]; !ok || !strings.Contains(string(css), "--bg: light-dark("+c[0]+", "+c[1]+")") {
 			t.Errorf("accent %q has no page background matching its CSS", a)
-		}
-		if c, ok := waveBackgrounds[a]; !ok || (a != store.Accents[0] && !strings.Contains(string(css), `:root[data-style="wave"][data-accent="`+a+`"]`)) ||
-			!strings.Contains(string(css), "--bg: light-dark("+c[0]+", "+c[1]+")") {
-			t.Errorf("accent %q has no wave background matching its CSS", a)
 		}
 	}
 	e := newEnv(t)
