@@ -1,0 +1,173 @@
+{
+  "name": {
+    "message": "Anchor"
+  },
+  "description": {
+    "message": "Save the page you're on to your Anchor bookmarks."
+  },
+  "actionTitle": {
+    "message": "Save to Anchor"
+  },
+  "menuSavePage": {
+    "message": "Save page to Anchor"
+  },
+  "menuSaveLink": {
+    "message": "Save link to Anchor"
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "savedLink": {
+    "message": "Link saved."
+  },
+  "errNotSavable": {
+    "message": "Only web pages (http and https) can be saved."
+  },
+  "errNotConnected": {
+    "message": "Connect to your Anchor server first."
+  },
+  "notConnected": {
+    "message": "Not connected to an Anchor server yet."
+  },
+  "errNetwork": {
+    "message": "Couldn't reach $1."
+  },
+  "errPermission": {
+    "message": "The extension isn't allowed to reach $1. Connect again in the settings."
+  },
+  "errPermissionDenied": {
+    "message": "Without access to the server the extension can't save anything."
+  },
+  "errToken": {
+    "message": "The API token is invalid, expired or revoked."
+  },
+  "errNoWritableSpace": {
+    "message": "You can't add bookmarks to any space."
+  },
+  "errBadAddress": {
+    "message": "That isn't a valid address."
+  },
+  "warnHttp": {
+    "message": "This address uses plain http, so the token crosses the network unencrypted."
+  },
+  "personal": {
+    "message": "Personal"
+  },
+  "readOnly": {
+    "message": "read only"
+  },
+  "space": {
+    "message": "Space"
+  },
+  "title": {
+    "message": "Title"
+  },
+  "tags": {
+    "message": "Tags"
+  },
+  "addTag": {
+    "message": "Add a tag"
+  },
+  "newTag": {
+    "message": "New tag: created when you save"
+  },
+  "removeTag": {
+    "message": "Remove $1"
+  },
+  "notes": {
+    "message": "Notes"
+  },
+  "favourite": {
+    "message": "Favourite"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveChanges": {
+    "message": "Save changes"
+  },
+  "alreadySaved": {
+    "message": "Saved"
+  },
+  "archived": {
+    "message": "Archived"
+  },
+  "archive": {
+    "message": "Archive"
+  },
+  "unarchive": {
+    "message": "Unarchive"
+  },
+  "archivedDone": {
+    "message": "Archived."
+  },
+  "unarchivedDone": {
+    "message": "Back from the archive."
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "deleteConfirm": {
+    "message": "Click again to delete"
+  },
+  "deleted": {
+    "message": "Deleted."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "disconnected": {
+    "message": "Disconnected. The token is removed from this browser."
+  },
+  "connectedAs": {
+    "message": "Connected to $2 as $1."
+  },
+  "connectedReadOnly": {
+    "message": "Connected as $1, but this token is read only: create a read & write token to save bookmarks."
+  },
+  "optionsTitle": {
+    "message": "Anchor extension"
+  },
+  "optionsIntro": {
+    "message": "Connect the extension to your Anchor server to save pages with one click."
+  },
+  "serverAddress": {
+    "message": "Anchor address"
+  },
+  "apiToken": {
+    "message": "API token"
+  },
+  "apiTokenHint": {
+    "message": "Create a read & write token in Anchor under Settings → API tokens. It's kept in this browser only."
+  },
+  "openTokens": {
+    "message": "Open API tokens"
+  },
+  "usingTitle": {
+    "message": "Using it"
+  },
+  "usingPopup": {
+    "message": "Click the Anchor button in the toolbar to save the page, with tags, notes and a space. On a page you've saved you can edit, archive or delete it."
+  },
+  "usingMenu": {
+    "message": "Right-click a page or a link and choose Save to Anchor to save it straight away, in the space you used last."
+  },
+  "usingShortcut": {
+    "message": "Keyboard shortcut: $1 opens the popup."
+  },
+  "usingNoShortcut": {
+    "message": "No keyboard shortcut is set; you can choose one in the browser's extension shortcuts."
+  },
+  "actionTitleSaved": {
+    "message": "Anchor: this page is saved"
+  },
+  "usingBadge": {
+    "message": "A green check mark on the toolbar button shows that the page you're on is already saved, in the space you used last. To know, the extension asks your Anchor server about each page you open; the addresses go nowhere else."
+  }
+}

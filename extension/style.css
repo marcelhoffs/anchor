@@ -1,0 +1,120 @@
+/* The popup and the options page, in Anchor's look: the ocean accent, light
+   or dark as the browser is. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f0f5f7, #040f16);
+  --surface: light-dark(#ffffff, #0b1a24);
+  --raised: light-dark(#eef3f6, #10222e);
+  --text: light-dark(#0b1720, #e8f1f6);
+  --muted: light-dark(#5b6b75, #93a4ae);
+  --border: light-dark(#dbe4ea, #1c3040);
+  --accent: light-dark(#0369a1, #38bdf8);
+  --accent-hover: light-dark(#075985, #7dd3fc);
+  --on-accent: light-dark(#ffffff, #0c0d11);
+  --soft: light-dark(#e6f1f7, #0f2a3a);
+  --soft-text: light-dark(#075985, #bae6fd);
+  --danger: light-dark(#dc2626, #f87171);
+  --radius: 10px;
+}
+/* On body, not :root: Chrome and Edge give extension pages a stylesheet of
+   their own that sets body to 75%. */
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar .state { padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--soft-text); font-size: 12px; font-weight: 600; }
+.bar .icon-btn { margin-left: auto; }
+
+.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
+.field > span, .field > label { color: var(--muted); font-size: 0.86em; font-weight: 600; }
+input, select, textarea {
+  box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit;
+}
+textarea { resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; }
+.check input { width: auto; accent-color: var(--accent); }
+.hint { color: var(--muted); font-size: 0.86em; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--raised); }
+.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.icon-btn:hover { background: var(--raised); color: var(--text); }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* Archive and delete as icons, beside the Save button. */
+.btn-icon { width: 34px; height: 34px; border: 1px solid var(--border); background: var(--surface); }
+.btn-icon.danger { color: var(--danger); }
+.btn-icon.danger:hover { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); color: var(--danger); }
+.btn-icon.armed, .btn-icon.armed:hover { border-color: var(--danger); background: var(--danger); color: var(--on-accent); }
+.btn-icon .i-unarchive, .btn-icon.is-archived .i-archive { display: none; }
+.btn-icon.is-archived .i-unarchive { display: block; }
+.btn-icon:disabled { opacity: 0.6; cursor: default; }
+.buttons .spacer { flex: 1; }
+
+.message { margin: 0 0 12px; padding: 8px 10px; border-radius: var(--radius); background: var(--soft); color: var(--soft-text); }
+.message.error { background: light-dark(#fef2f2, #3b1418); color: light-dark(#991b1b, #fecaca); }
+.message.ok { background: light-dark(#ecfdf5, #0f2a1f); color: light-dark(#065f46, #a7f3d0); }
+.center { text-align: center; }
+
+/* Tags: chips in a box that looks like an input, the input last. */
+.tags {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.tags:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tags input { flex: 1; min-width: 90px; width: auto; padding: 3px 6px; border: 0; outline: none; background: none; }
+.chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 9px; border-radius: 999px; background: var(--soft); color: var(--soft-text); font-size: 13px; }
+.chip[title] { outline: 1px dashed var(--soft-text); outline-offset: -1px; } /* new: created on save */
+.chip button { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.chip button:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
+/* The suggestion list under the tag box. */
+.tag-box { position: relative; }
+.suggest {
+  position: absolute; z-index: 1; top: calc(100% + 4px); left: 0; right: 0; max-height: 150px; overflow-y: auto;
+  margin: 0; padding: 4px; list-style: none; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.suggest li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.suggest li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--muted)); }
+.suggest li:hover, .suggest li[aria-selected="true"] { background: var(--raised); }
+/* Anchor's tag colours (web style.css), text on tint. */
+.chip[data-color="blue"] { background: light-dark(#dbeafe, rgb(59 130 246 / 0.18)); color: light-dark(#1e40af, #bfdbfe); }
+.chip[data-color="teal"] { background: light-dark(#ccfbf1, rgb(20 184 166 / 0.18)); color: light-dark(#115e59, #99f6e4); }
+.chip[data-color="green"] { background: light-dark(#dcfce7, rgb(34 197 94 / 0.18)); color: light-dark(#166534, #bbf7d0); }
+.chip[data-color="amber"] { background: light-dark(#fef3c7, rgb(245 158 11 / 0.18)); color: light-dark(#854d0e, #fde68a); }
+.chip[data-color="orange"] { background: light-dark(#ffedd5, rgb(249 115 22 / 0.18)); color: light-dark(#9a3412, #fed7aa); }
+.chip[data-color="rose"] { background: light-dark(#ffe4e6, rgb(244 63 94 / 0.18)); color: light-dark(#9f1239, #fecdd3); }
+.chip[data-color="purple"] { background: light-dark(#f3e8ff, rgb(168 85 247 / 0.2)); color: light-dark(#6b21a8, #e9d5ff); }
+.chip[data-color="slate"] { background: light-dark(#e2e8f0, rgb(148 163 184 / 0.2)); color: light-dark(#334155, #cbd5e1); }
+
+.suggest li[data-color="blue"] { --dot: light-dark(#2563eb, #60a5fa); }
+.suggest li[data-color="teal"] { --dot: light-dark(#0d9488, #2dd4bf); }
+.suggest li[data-color="green"] { --dot: light-dark(#16a34a, #4ade80); }
+.suggest li[data-color="amber"] { --dot: light-dark(#d97706, #fbbf24); }
+.suggest li[data-color="orange"] { --dot: light-dark(#ea580c, #fb923c); }
+.suggest li[data-color="rose"] { --dot: light-dark(#e11d48, #fb7185); }
+.suggest li[data-color="purple"] { --dot: light-dark(#9333ea, #c084fc); }
+.suggest li[data-color="slate"] { --dot: light-dark(#64748b, #94a3b8); }
+
+/* Popup */
+body.popup { width: 360px; padding: 12px 14px 14px; }
+body.popup .bar { margin-bottom: 12px; }
+.url { margin: -6px 0 12px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+body[aria-busy] { cursor: progress; }
+
+/* Options page */
+body.options { padding: 32px 16px; font-size: 15px; }
+.card { max-width: 560px; margin: 0 auto; padding: 24px 28px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.card h1 { margin: 0; font-size: 22px; }
+.card h2 { margin: 24px 0 8px; font-size: 17px; }
+.card .bar { margin-bottom: 8px; }
+.help ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.help li + li { margin-top: 4px; }

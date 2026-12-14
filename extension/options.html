@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor</title>
+<link rel="stylesheet" href="style.css">
+<script src="api.js" defer></script>
+<script src="options.js" defer></script>
+</head>
+<body class="options">
+<main class="card">
+  <header class="bar">
+    <img src="icons/icon-48.png" width="32" height="32" alt="">
+    <h1 data-i18n="optionsTitle"></h1>
+  </header>
+  <p data-i18n="optionsIntro"></p>
+
+  <form id="form">
+    <label class="field">
+      <span data-i18n="serverAddress"></span>
+      <input id="server" type="text" inputmode="url" autocomplete="url" spellcheck="false" required placeholder="https://anchor.example.com">
+    </label>
+    <label class="field">
+      <span data-i18n="apiToken"></span>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+      <small class="hint"><span data-i18n="apiTokenHint"></span> <a id="tokens-link" target="_blank" rel="noopener" hidden data-i18n="openTokens"></a></small>
+    </label>
+    <p id="message" class="message" role="status" hidden></p>
+    <div class="buttons">
+      <button type="submit" id="save" class="btn btn-primary" data-i18n="connect"></button>
+      <button type="button" id="disconnect" class="btn" data-i18n="disconnect" hidden></button>
+    </div>
+  </form>
+
+  <section class="help">
+    <h2 data-i18n="usingTitle"></h2>
+    <ul>
+      <li data-i18n="usingPopup"></li>
+      <li data-i18n="usingMenu"></li>
+      <li data-i18n="usingBadge"></li>
+      <li id="shortcut"></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

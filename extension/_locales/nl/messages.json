@@ -1,0 +1,173 @@
+{
+  "name": {
+    "message": "Anchor"
+  },
+  "description": {
+    "message": "Bewaar de pagina waarop je bent in je Anchor-bladwijzers."
+  },
+  "actionTitle": {
+    "message": "Bewaren in Anchor"
+  },
+  "menuSavePage": {
+    "message": "Pagina bewaren in Anchor"
+  },
+  "menuSaveLink": {
+    "message": "Link bewaren in Anchor"
+  },
+  "saved": {
+    "message": "Bewaard."
+  },
+  "savedLink": {
+    "message": "Link bewaard."
+  },
+  "errNotSavable": {
+    "message": "Alleen webpagina's (http en https) kunnen bewaard worden."
+  },
+  "errNotConnected": {
+    "message": "Maak eerst verbinding met je Anchor-server."
+  },
+  "notConnected": {
+    "message": "Nog niet verbonden met een Anchor-server."
+  },
+  "errNetwork": {
+    "message": "$1 is niet bereikbaar."
+  },
+  "errPermission": {
+    "message": "De extensie mag $1 niet bereiken. Maak opnieuw verbinding in de instellingen."
+  },
+  "errPermissionDenied": {
+    "message": "Zonder toegang tot de server kan de extensie niets bewaren."
+  },
+  "errToken": {
+    "message": "Het API-token is ongeldig, verlopen of ingetrokken."
+  },
+  "errNoWritableSpace": {
+    "message": "Je kunt aan geen enkele ruimte bladwijzers toevoegen."
+  },
+  "errBadAddress": {
+    "message": "Dat is geen geldig adres."
+  },
+  "warnHttp": {
+    "message": "Dit adres gebruikt gewoon http, dus het token gaat onversleuteld over het netwerk."
+  },
+  "personal": {
+    "message": "Persoonlijk"
+  },
+  "readOnly": {
+    "message": "alleen lezen"
+  },
+  "space": {
+    "message": "Ruimte"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "tags": {
+    "message": "Tags"
+  },
+  "addTag": {
+    "message": "Tag toevoegen"
+  },
+  "newTag": {
+    "message": "Nieuwe tag: wordt aangemaakt bij het bewaren"
+  },
+  "removeTag": {
+    "message": "$1 verwijderen"
+  },
+  "notes": {
+    "message": "Notities"
+  },
+  "favourite": {
+    "message": "Favoriet"
+  },
+  "save": {
+    "message": "Bewaren"
+  },
+  "saveChanges": {
+    "message": "Wijzigingen bewaren"
+  },
+  "alreadySaved": {
+    "message": "Bewaard"
+  },
+  "archived": {
+    "message": "Gearchiveerd"
+  },
+  "archive": {
+    "message": "Archiveren"
+  },
+  "unarchive": {
+    "message": "Dearchiveren"
+  },
+  "archivedDone": {
+    "message": "Gearchiveerd."
+  },
+  "unarchivedDone": {
+    "message": "Terug uit het archief."
+  },
+  "delete": {
+    "message": "Verwijderen"
+  },
+  "deleteConfirm": {
+    "message": "Klik nogmaals om te verwijderen"
+  },
+  "deleted": {
+    "message": "Verwijderd."
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "connect": {
+    "message": "Verbinden"
+  },
+  "disconnect": {
+    "message": "Verbinding verbreken"
+  },
+  "disconnected": {
+    "message": "Verbinding verbroken. Het token is uit deze browser verwijderd."
+  },
+  "connectedAs": {
+    "message": "Verbonden met $2 als $1."
+  },
+  "connectedReadOnly": {
+    "message": "Verbonden als $1, maar dit token kan alleen lezen: maak een token voor lezen en schrijven om bladwijzers te bewaren."
+  },
+  "optionsTitle": {
+    "message": "Anchor-extensie"
+  },
+  "optionsIntro": {
+    "message": "Verbind de extensie met je Anchor-server om pagina's met één klik te bewaren."
+  },
+  "serverAddress": {
+    "message": "Adres van Anchor"
+  },
+  "apiToken": {
+    "message": "API-token"
+  },
+  "apiTokenHint": {
+    "message": "Maak in Anchor een token voor lezen en schrijven aan onder Instellingen → API-tokens. Het blijft alleen in deze browser."
+  },
+  "openTokens": {
+    "message": "API-tokens openen"
+  },
+  "usingTitle": {
+    "message": "Gebruiken"
+  },
+  "usingPopup": {
+    "message": "Klik op de Anchor-knop in de werkbalk om de pagina te bewaren, met tags, notities en een ruimte. Op een bewaarde pagina kun je de bladwijzer bewerken, archiveren of verwijderen."
+  },
+  "usingMenu": {
+    "message": "Klik met rechts op een pagina of link en kies Bewaren in Anchor om hem meteen te bewaren, in de ruimte die je het laatst gebruikte."
+  },
+  "usingShortcut": {
+    "message": "Sneltoets: $1 opent het venster."
+  },
+  "usingNoShortcut": {
+    "message": "Er is geen sneltoets ingesteld; je kunt er een kiezen bij de sneltoetsen voor extensies van je browser."
+  },
+  "actionTitleSaved": {
+    "message": "Anchor: deze pagina is bewaard"
+  },
+  "usingBadge": {
+    "message": "Een groen vinkje op de knop in de werkbalk laat zien dat de pagina waarop je bent al bewaard is, in de ruimte die je het laatst gebruikte. Daarvoor vraagt de extensie je Anchor-server naar elke pagina die je opent; de adressen gaan nergens anders heen."
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "name": {
+    "message": "Anchor"
+  },
+  "description": {
+    "message": "Enregistrez la page que vous consultez dans vos favoris Anchor."
+  },
+  "actionTitle": {
+    "message": "Enregistrer dans Anchor"
+  },
+  "menuSavePage": {
+    "message": "Enregistrer la page dans Anchor"
+  },
+  "menuSaveLink": {
+    "message": "Enregistrer le lien dans Anchor"
+  },
+  "saved": {
+    "message": "Enregistré."
+  },
+  "savedLink": {
+    "message": "Lien enregistré."
+  },
+  "errNotSavable": {
+    "message": "Seules les pages web (http et https) peuvent être enregistrées."
+  },
+  "errNotConnected": {
+    "message": "Connectez-vous d'abord à votre serveur Anchor."
+  },
+  "notConnected": {
+    "message": "Pas encore connecté à un serveur Anchor."
+  },
+  "errNetwork": {
+    "message": "Impossible de joindre $1."
+  },
+  "errPermission": {
+    "message": "L'extension n'est pas autorisée à joindre $1. Reconnectez-vous dans les paramètres."
+  },
+  "errPermissionDenied": {
+    "message": "Sans accès au serveur, l'extension ne peut rien enregistrer."
+  },
+  "errToken": {
+    "message": "Le jeton d'API est invalide, expiré ou révoqué."
+  },
+  "errNoWritableSpace": {
+    "message": "Vous ne pouvez ajouter de favoris à aucun espace."
+  },
+  "errBadAddress": {
+    "message": "Cette adresse n'est pas valide."
+  },
+  "warnHttp": {
+    "message": "Cette adresse utilise http sans chiffrement : le jeton circule en clair sur le réseau."
+  },
+  "personal": {
+    "message": "Personnel"
+  },
+  "readOnly": {
+    "message": "lecture seule"
+  },
+  "space": {
+    "message": "Espace"
+  },
+  "title": {
+    "message": "Titre"
+  },
+  "tags": {
+    "message": "Tags"
+  },
+  "addTag": {
+    "message": "Ajouter un tag"
+  },
+  "newTag": {
+    "message": "Nouveau tag : créé à l'enregistrement"
+  },
+  "removeTag": {
+    "message": "Retirer $1"
+  },
+  "notes": {
+    "message": "Notes"
+  },
+  "favourite": {
+    "message": "Favori"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saveChanges": {
+    "message": "Enregistrer les modifications"
+  },
+  "alreadySaved": {
+    "message": "Enregistré"
+  },
+  "archived": {
+    "message": "Archivé"
+  },
+  "archive": {
+    "message": "Archiver"
+  },
+  "unarchive": {
+    "message": "Désarchiver"
+  },
+  "archivedDone": {
+    "message": "Archivé."
+  },
+  "unarchivedDone": {
+    "message": "Sorti des archives."
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "deleteConfirm": {
+    "message": "Cliquez à nouveau pour supprimer"
+  },
+  "deleted": {
+    "message": "Supprimé."
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "connect": {
+    "message": "Connecter"
+  },
+  "disconnect": {
+    "message": "Déconnecter"
+  },
+  "disconnected": {
+    "message": "Déconnecté. Le jeton est supprimé de ce navigateur."
+  },
+  "connectedAs": {
+    "message": "Connecté à $2 en tant que $1."
+  },
+  "connectedReadOnly": {
+    "message": "Connecté en tant que $1, mais ce jeton est en lecture seule : créez un jeton en lecture et écriture pour enregistrer des favoris."
+  },
+  "optionsTitle": {
+    "message": "Extension Anchor"
+  },
+  "optionsIntro": {
+    "message": "Connectez l'extension à votre serveur Anchor pour enregistrer des pages en un clic."
+  },
+  "serverAddress": {
+    "message": "Adresse d'Anchor"
+  },
+  "apiToken": {
+    "message": "Jeton d'API"
+  },
+  "apiTokenHint": {
+    "message": "Créez un jeton en lecture et écriture dans Anchor, sous Paramètres → Jetons d'API. Il reste uniquement dans ce navigateur."
+  },
+  "openTokens": {
+    "message": "Ouvrir les jetons d'API"
+  },
+  "usingTitle": {
+    "message": "Utilisation"
+  },
+  "usingPopup": {
+    "message": "Cliquez sur le bouton Anchor de la barre d'outils pour enregistrer la page, avec des tags, des notes et un espace. Sur une page déjà enregistrée, vous pouvez la modifier, l'archiver ou la supprimer."
+  },
+  "usingMenu": {
+    "message": "Faites un clic droit sur une page ou un lien et choisissez Enregistrer dans Anchor pour l'enregistrer tout de suite, dans le dernier espace utilisé."
+  },
+  "usingShortcut": {
+    "message": "Raccourci clavier : $1 ouvre la fenêtre."
+  },
+  "usingNoShortcut": {
+    "message": "Aucun raccourci clavier n'est défini ; vous pouvez en choisir un dans les raccourcis d'extensions du navigateur."
+  },
+  "actionTitleSaved": {
+    "message": "Anchor : cette page est enregistrée"
+  },
+  "usingBadge": {
+    "message": "Une coche verte sur le bouton de la barre d'outils indique que la page consultée est déjà enregistrée, dans le dernier espace utilisé. Pour le savoir, l'extension interroge votre serveur Anchor sur chaque page ouverte ; les adresses ne vont nulle part ailleurs."
+  }
+}
