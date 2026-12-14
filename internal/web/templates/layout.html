@@ -133,6 +133,20 @@
 </div>
 {{end}}
 
+{{/* A themed dropdown in place of a <select>: a button that opens a menu of
+   radios; picker.js shows the choice on the button. Keys: ID, Name (the
+   field's), Label (its accessible name, translated), Options ([]choice),
+   Selected (a value; the first option if none matches), and Submit to send
+   the form on a choice (menus.js). The page loads picker.js. */}}
+{{define "dropdown"}}{{$sel := picked .Options .Selected}}<button type="button" class="btn picker" popovertarget="{{.ID}}-menu" aria-labelledby="{{.ID}}-label {{.ID}}-current">
+  <span class="visually-hidden" id="{{.ID}}-label">{{.Label}}</span>
+  <span class="picker-current" id="{{.ID}}-current">{{range .Options}}{{if eq .Value $sel}}{{.Label}}{{end}}{{end}}</span>{{icon "chevron-down" "sm"}}
+</button>
+<div id="{{.ID}}-menu" class="menu row-menu picker-menu" popover{{if .Submit}} data-submit{{end}}>
+  {{range .Options}}<label class="picker-option"><input type="radio" name="{{$.Name}}" value="{{.Value}}"{{if eq .Value $sel}} checked{{end}}>{{.Label}}</label>
+  {{end}}
+</div>{{end}}
+
 {{/* The error box for passkeys.js, with its messages in the page's language. */}}
 {{define "passkey-status"}}<p class="error" data-passkey-status hidden
   data-msg-unsupported="{{t "This browser doesn't support passkeys."}}"

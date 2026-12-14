@@ -272,7 +272,7 @@ func TestBookmarkFlow(t *testing.T) {
 		t.Fatalf("duplicate create redirected to %q", loc)
 	}
 	if code, _, loc := c.get("/bookmarks/new?url=" + url.QueryEscape("https://go.dev/doc")); code != http.StatusSeeOther || !strings.HasSuffix(loc, "?dup=1") {
-		t.Fatalf("bookmarklet on saved URL: %d %q", code, loc)
+		t.Fatalf("add form for a saved URL: %d %q", code, loc)
 	}
 
 	if code, _, _ := c.post("/bookmarks/"+id[1], url.Values{"url": {"https://go.dev/doc"}, "title": {"Renamed"}, "tags": {"golang"}}); code != http.StatusSeeOther {
@@ -804,7 +804,7 @@ func TestWebSearch(t *testing.T) {
 		t.Fatalf("unknown engine: %d", code)
 	}
 	_, body, _ = c.get("/settings/search")
-	if !strings.Contains(body, `<input type="radio" name="engine" value="google" checked>`) || !strings.Contains(body, `<option value="fr-BE" selected>Français (Belgique)</option>`) {
+	if !strings.Contains(body, `<input type="radio" name="engine" value="google" checked>`) || !strings.Contains(body, `<input type="radio" name="search_locale" value="fr-BE" checked>Français (Belgique)</label>`) {
 		t.Fatal("settings don't show the saved choices")
 	}
 	res, err := c.http.Get(c.e.srv.URL + "/")

@@ -1,10 +1,8 @@
 package web
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
-	"html/template"
 	"net/http"
 	"strings"
 	"time"
@@ -369,7 +367,6 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, status i
 	d["Accents"] = choices(l, store.Accents, accentLabels)
 	d["Fonts"] = choices(l, store.Fonts, fontLabels)
 	d["Languages"] = languageChoices(l)
-	d["Bookmarklet"] = s.bookmarklet()
 	d["Tab"] = "appearance"
 	s.render(w, r, status, "settings", d)
 }
@@ -441,7 +438,11 @@ func (s *Server) searchSettings(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) renderSearchSettings(w http.ResponseWriter, r *http.Request, status int, d data) {
 	d["Engines"] = websearch.Engines
-	d["Locales"] = websearch.Locales
+	locales := []choice{{"auto", langOf(r).T("Automatic")}}
+	for _, lc := range websearch.Locales {
+		locales = append(locales, choice{lc.Code, lc.Name})
+	}
+	d["Locales"] = locales
 	d["Tab"] = "search"
 	s.render(w, r, status, "settings_search", d)
 }
@@ -474,16 +475,6 @@ func (s *Server) saveSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	http.Redirect(w, r, "/settings/search?done=search", http.StatusSeeOther)
-}
-
-// bookmarklet returns a javascript: link that opens the add form prefilled
-// with the current page. html/template blocks javascript: URLs unless they
-// are marked safe, which is fine here: the only input is the configured
-// base URL, embedded as a JSON string literal.
-func (s *Server) bookmarklet() template.URL {
-	base, _ := json.Marshal(s.cfg.BaseURL.String() + "/bookmarks/new?url=")
-	return template.URL("javascript:void(window.open(" + string(base) +
-		"+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title)))")
 }
 
 // truncate cuts s to at most n bytes, at a character boundary.

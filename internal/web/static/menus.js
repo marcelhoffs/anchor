@@ -13,10 +13,10 @@
 
   document.addEventListener("touchstart", function () {}, { passive: true });
 
-  // A <select data-submit> sends its form on change (the import & export
-  // page's space). Without this script, its form has a button.
+  // A dropdown marked data-submit sends its form on a choice (the import &
+  // export page's space). Without this script, its form has a button.
   document.addEventListener("change", function (e) {
-    if (e.target.matches("select[data-submit]")) e.target.form.requestSubmit();
+    if (e.target.matches("[data-submit] input")) e.target.form.requestSubmit();
   });
 
   var toasts = document.querySelector(".toasts");

@@ -46,11 +46,7 @@
           data-suggest="/spaces/{{.Space.ID}}/members/suggest">
         <ul id="user-suggestions" class="suggestions" role="listbox" aria-label="{{t "Matching users"}}" hidden></ul>
       </div>
-      <label class="visually-hidden" for="role">{{t "Role"}}</label>
-      <select id="role" name="role">
-        <option value="write">{{t "Can edit"}}</option>
-        <option value="read">{{t "Read only"}}</option>
-      </select>
+      {{template "dropdown" dict "ID" "role" "Name" "role" "Label" (t "Role") "Options" (options "write" (t "Can edit") "read" (t "Read only")) "Selected" "write"}}
       <button class="btn btn-primary">{{icon "plus" "sm"}}{{t "Add member"}}</button>
     </form>
     {{end}}
@@ -104,4 +100,4 @@
   </div>
 </div>
 {{end}}
-{{define "scripts"}}<script src="{{asset "users.js"}}"></script>{{end}}
+{{define "scripts"}}<script src="{{asset "picker.js"}}"></script><script src="{{asset "users.js"}}"></script>{{end}}

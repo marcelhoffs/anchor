@@ -135,7 +135,9 @@ func (s *Server) adminBranding(w http.ResponseWriter, r *http.Request) {
 func (s *Server) renderAdminBranding(w http.ResponseWriter, r *http.Request, status int, d data) {
 	l := langOf(r)
 	d["AdminTab"] = "branding"
-	d["Accents"] = choices(l, store.Accents, accentLabels)
+	anyone := choice{"", l.T("User choice")}
+	d["Accents"] = append([]choice{anyone}, choices(l, store.Accents, accentLabels)...)
+	d["Themes"] = []choice{anyone, {"system", l.T("System")}, {"light", l.T("Light")}, {"dark", l.T("Dark")}}
 	d["MaxLogoKB"] = maxLogo >> 10
 	s.render(w, r, status, "admin_branding", d)
 }

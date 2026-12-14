@@ -66,6 +66,9 @@ var funcs = template.FuncMap{
 		return template.HTML(`<a href="` + sourceURL + `/blob/main/LICENSE" target="_blank" rel="license noopener">AGPL-3.0</a>`)
 	},
 	"dict":              dict,
+	"options":           options,
+	"picked":            picked,
+	"ownerChoices":      ownerChoices,
 	"brandMark":         brandMark,
 	"appIconURL":        appIconURL,
 	"manifestURL":       manifestURL,
@@ -327,6 +330,46 @@ func safeNext(next string) string {
 }
 
 func urlQueryEscape(s string) string { return url.QueryEscape(s) }
+
+// options makes a dropdown's choices from value, label pairs:
+// (options "30" (t "In 30 days") "90" (t "In 90 days")). t's HTML is
+// unescaped, as the dropdown escapes the label again.
+func options(kv ...any) []choice {
+	out := make([]choice, 0, len(kv)/2)
+	for i := 0; i+1 < len(kv); i += 2 {
+		label := fmt.Sprint(kv[i+1])
+		if h, ok := kv[i+1].(template.HTML); ok {
+			label = html.UnescapeString(string(h))
+		}
+		out = append(out, choice{fmt.Sprint(kv[i]), label})
+	}
+	return out
+}
+
+// picked is the dropdown value to check: selected if it's one of the
+// choices, else the first, so the form always sends one.
+func picked(cs []choice, selected string) string {
+	for _, c := range cs {
+		if c.Value == selected {
+			return selected
+		}
+	}
+	if len(cs) > 0 {
+		return cs[0].Value
+	}
+	return ""
+}
+
+// ownerChoices are the members a shared space can be handed to.
+func ownerChoices(ms []store.Member) []choice {
+	var out []choice
+	for _, m := range ms {
+		if m.Role != store.RoleOwner {
+			out = append(out, choice{strconv.FormatInt(m.UserID, 10), m.Username})
+		}
+	}
+	return out
+}
 
 // dict builds a map from key, value pairs, for passing several values to a
 // shared template: {{template "confirm" dict "ID" "x" "Title" "…"}}.

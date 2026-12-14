@@ -228,8 +228,8 @@ func (s *Server) addTarget(r *http.Request) (store.Scope, i18n.Msg, error) {
 	return sc, i18n.M("Personal"), err
 }
 
-// newBookmark shows the add form, prefilled from ?url=&title=&description=
-// (which is how the bookmarklet calls it), or from Android's share sheet,
+// newBookmark shows the add form, prefilled from ?url=&title=&description=,
+// or from Android's share sheet,
 // which adds &text= (see sharedLink). An already-saved URL goes straight to
 // its edit page.
 func (s *Server) newBookmark(w http.ResponseWriter, r *http.Request) {
