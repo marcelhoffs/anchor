@@ -24,7 +24,7 @@ The extension isn't in the browser stores yet. Each [release](https://github.com
 - *For a try:* open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick the zip. It stays until Firefox restarts.
 - *To keep it:* Firefox Developer Edition, Nightly and ESR can install unsigned extensions. Set `xpinstall.signatures.required` to `false` in `about:config`, rename the zip to `.xpi`, then open the add-ons manager, choose *Install Add-on From File* in the gear menu and pick it.
 
-The extension needs Chrome or Edge 123, or Firefox 128, or later.
+The extension needs Chrome or Edge 123, or Firefox 140, or later.
 
 ## Connecting
 
