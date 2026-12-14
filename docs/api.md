@@ -45,18 +45,19 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details, w
 | DELETE | `/api/v1/bookmarks/{id}` | Delete a bookmark |
 | POST | `/api/v1/bookmarks/{id}/archive` | Archive; `{"archived": false}` unarchives |
 | POST | `/api/v1/bookmarks/{id}/share` | Make a public link (`share_url`); `{"shared": false}` removes it |
-| GET | `/api/v1/saved-searches` | Saved searches; list the bookmarks of one with `?q=` set to its `query` |
+| GET | `/api/v1/saved-searches` | Saved searches, as `{"results": [{"id", "name", "query"}]}` |
 | GET | `/api/v1/tags` | Tags with their colours and bookmark counts |
 | POST | `/api/v1/tags` | Create a tag (`{"name": "home lab"}`); bookmarks can only use tags that exist |
 | PATCH | `/api/v1/tags/{id}` | Rename (`{"name": …}`), set the colour (`{"color": "teal"}`, one of `blue`, `teal`, `green`, `amber`, `orange`, `rose`, `purple`, `slate`), both, or merge into another tag (`{"merge_into": id}`) |
 | DELETE | `/api/v1/tags/{id}` | Delete a tag; its bookmarks stay |
-| POST | `/api/v1/import` | Upload a bookmark file (as the body, or as a multipart `file` field); returns a job |
+| POST | `/api/v1/import` | Upload a bookmark file (as the body, or as a multipart `file` field); returns `202` with `job_id` and `status_url` |
 | GET | `/api/v1/jobs/{id}` | An import's progress and result |
 | GET | `/api/v1/export?format=html\|json` | Export all bookmarks in the space |
 | GET | `/api/v1/user` | The token's user |
 | GET | `/api/v1/spaces` | Your spaces: the personal one first, then the shared ones, with your `role` in each and the space's `icon` (`""` for the default) |
 
 The `q` parameter takes the same [search syntax](how-it-works.md#search) as the search box. `tag=` (repeatable), `archived=true` and `favourite=true` add the matching conditions to it.
+To run a saved search, pass its `query`, URL-encoded, as `q` to `GET /api/v1/bookmarks` (as in the `--data-urlencode` example below).
 
 ### Bookmarks and paging
 
