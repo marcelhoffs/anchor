@@ -29,14 +29,10 @@
           <label class="choice"><input type="radio" name="scope" value="write" checked>{{t "Read & write"}}</label>
         </div>
       </fieldset>
-      <label>{{t "Expires"}}
-        <select name="expires">
-          <option value="30">{{t "In 30 days"}}</option>
-          <option value="90" selected>{{t "In 90 days"}}</option>
-          <option value="365">{{t "In a year"}}</option>
-          <option value="never">{{t "Never"}}</option>
-        </select>
-      </label>
+      <div class="field">
+        <span class="label">{{t "Expires"}}</span>
+        {{template "dropdown" dict "ID" "expires" "Name" "expires" "Label" (t "Expires") "Options" (options "30" (t "In 30 days") "90" (t "In 90 days") "365" (t "In a year") "never" (t "Never")) "Selected" "90"}}
+      </div>
       <button class="btn btn-primary">{{icon "key" "sm"}}{{t "Create token"}}</button>
     </form>
   </section>
@@ -68,4 +64,4 @@
   {{end}}
 </div>
 {{end}}
-{{define "scripts"}}{{if .NewToken}}<script src="{{asset "copy.js"}}"></script>{{end}}{{end}}
+{{define "scripts"}}<script src="{{asset "picker.js"}}"></script>{{if .NewToken}}<script src="{{asset "copy.js"}}"></script>{{end}}{{end}}

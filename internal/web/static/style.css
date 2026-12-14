@@ -554,7 +554,6 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
 .confirm form label { margin: 16px 0 0; }
 .confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 /* A choice inside a confirmation (the new owner) takes its own row. */
-.confirm-actions select { flex: 1 1 100%; margin: 0 0 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .confirm:popover-open { animation: confirm-in 140ms ease-out; }
   @keyframes confirm-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
@@ -703,7 +702,6 @@ fieldset { margin: 0 0 20px; padding: 0; border: 0; }
 legend { margin-bottom: 8px; padding: 0; font-size: var(--fs-md); font-weight: var(--fw-medium); }
 /* A setting: its name, what it does, then the control. */
 legend + .hint { margin: -6px 0 10px; }
-fieldset > select { margin-top: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; }
 .choice {
   display: flex; align-items: center; gap: 10px; margin: 0; min-height: 44px; padding: 0 14px;
@@ -751,7 +749,10 @@ fieldset > select { margin-top: 0; }
 /* A dropdown whose options are radios (settings.html). */
 .picker { min-width: 200px; justify-content: space-between; }
 .picker-current { display: flex; align-items: center; gap: 10px; }
-.picker-menu { min-width: 200px; }
+.picker-menu { min-width: 200px; max-height: min(360px, 60vh); overflow-y: auto; }
+/* A dropdown's visible caption, where a <label> can't point at a button. */
+.label { display: block; margin-bottom: 6px; font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.confirm-actions .picker { flex: 1 1 100%; margin: 0 0 4px; }
 .picker-option { display: flex; align-items: center; gap: 10px; min-height: 38px; margin: 0; padding: 0 10px; border-radius: 8px; font-size: var(--fs-md); font-weight: var(--fw-medium); cursor: pointer; }
 .picker-option:hover { background: var(--raised); }
 .picker-option:has(input:checked) { background: var(--soft); color: var(--soft-text); }
@@ -793,7 +794,6 @@ tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: var(--raised); }
 td.num { font-variant-numeric: tabular-nums; }
 td.actions { text-align: right; white-space: nowrap; }
-.bookmarklet { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px dashed var(--accent); border-radius: var(--radius); font-weight: var(--fw-semibold); text-decoration: none; }
 
 /* The list and the sidebar need about 840px side by side (560 + 200 + gaps
    and margins). Below that, as on tablets in portrait and phones in
@@ -891,7 +891,6 @@ input[type="file"]::file-selector-button {
   transition: border-color 120ms, background-color 120ms;
 }
 input[type="file"]::file-selector-button:hover { border-color: var(--accent); }
-select { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font: inherit; }
 fieldset[disabled] { opacity: 0.6; }
 .option { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-weight: 400; }
 .option:last-child { margin-bottom: 0; }
@@ -980,7 +979,6 @@ progress { width: 100%; height: 8px; margin: 6px 0; accent-color: var(--accent);
 .new-tag + .intro { margin-bottom: 12px; font-size: var(--fs-md); }
 .back-link { margin: 0 0 6px; font-size: var(--fs-md); }
 .add-member { margin: 12px 0 16px; }
-.add-member select { width: auto; margin-top: 0; }
 .add-member .combo { flex: 1 1 220px; }
 .add-member .combo input { width: 100%; margin-top: 0; }
 

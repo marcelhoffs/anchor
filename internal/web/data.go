@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/marcelhoffs/anchor/internal/i18n"
@@ -41,6 +42,23 @@ func (s *Server) renderData(w http.ResponseWriter, r *http.Request, status int, 
 		running = running || !j.Finished()
 	}
 	d["Tab"] = "data"
+	if nav := currentNav(r); nav != nil {
+		// The page's own space switcher: Personal, then the shared spaces.
+		l := langOf(r)
+		spaces := []choice{{"", l.T("Personal")}}
+		for _, sp := range nav.Spaces {
+			label := sp.Name
+			if sp.Role == store.RoleRead {
+				label += " · " + l.T("read only")
+			}
+			spaces = append(spaces, choice{strconv.FormatInt(sp.ID, 10), label})
+		}
+		d["SpaceChoices"] = spaces
+		d["SpaceSelected"] = ""
+		if !nav.Scope.IsPersonal() {
+			d["SpaceSelected"] = strconv.FormatInt(nav.Scope.SpaceID(), 10)
+		}
+	}
 	d["Jobs"] = rows
 	d["Refresh"] = running // the page reloads itself while an import runs
 	s.render(w, r, status, "data", d)

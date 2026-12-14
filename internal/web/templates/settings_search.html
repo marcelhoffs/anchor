@@ -31,11 +31,7 @@
       <fieldset aria-describedby="hint-region">
         <legend id="region">{{t "Region"}}</legend>
         <p class="hint" id="hint-region">{{t "The language and country of the results. Ecosia uses its own region and SafeSearch settings."}}</p>
-        <select name="search_locale" class="form-narrow" aria-labelledby="region">
-          <option value="auto"{{if eq .Prefs.SearchLocale "auto"}} selected{{end}}>{{t "Automatic"}}</option>
-          {{range .Locales}}<option value="{{.Code}}"{{if eq $.Prefs.SearchLocale .Code}} selected{{end}}>{{.Name}}</option>
-          {{end}}
-        </select>
+        {{template "dropdown" dict "ID" "region-picker" "Name" "search_locale" "Label" (t "Region") "Options" .Locales "Selected" .Prefs.SearchLocale}}
       </fieldset>
       <button class="btn btn-primary">{{t "Save search settings"}}</button>
     </form>

@@ -34,20 +34,12 @@
       <h2 id="brand-look">{{t "Appearance"}}</h2>
       <p class="muted">{{t "Give everyone the same look, to match your logo. Users can't change what you set here."}}</p>
       <div class="field">
-        <label for="accent">{{t "Accent colour"}}</label>
-        <select id="accent" name="accent">
-          <option value="">{{t "Each user chooses"}}</option>
-          {{range .Accents}}<option value="{{.Value}}"{{if eq $.Brand.Accent .Value}} selected{{end}}>{{.Label}}</option>{{end}}
-        </select>
+        <span class="label">{{t "Accent colour"}}</span>
+        {{template "dropdown" dict "ID" "accent" "Name" "accent" "Label" (t "Accent colour") "Options" .Accents "Selected" .Brand.Accent}}
       </div>
       <div class="field">
-        <label for="theme">{{t "Theme"}}</label>
-        <select id="theme" name="theme">
-          <option value="">{{t "Each user chooses"}}</option>
-          <option value="system"{{if eq .Brand.Theme "system"}} selected{{end}}>{{t "System"}}</option>
-          <option value="light"{{if eq .Brand.Theme "light"}} selected{{end}}>{{t "Light"}}</option>
-          <option value="dark"{{if eq .Brand.Theme "dark"}} selected{{end}}>{{t "Dark"}}</option>
-        </select>
+        <span class="label">{{t "Theme"}}</span>
+        {{template "dropdown" dict "ID" "theme" "Name" "theme" "Label" (t "Theme") "Options" .Themes "Selected" .Brand.Theme}}
       </div>
     </section>
 
@@ -58,3 +50,5 @@
   </form>
 </div>
 {{end}}
+
+{{define "scripts"}}<script src="{{asset "picker.js"}}"></script>{{end}}

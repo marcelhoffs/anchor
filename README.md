@@ -16,7 +16,7 @@
 ## Features
 
 **Bookmarks**
-- Save a link from the add form, the [browser extension](docs/extension.md) for Chrome, Edge and Firefox, the bookmarklet or the REST API; Anchor fills in the page's title, description and icon.
+- Save a link from the add form, the [browser extension](docs/extension.md) for Chrome, Edge and Firefox or the REST API; Anchor fills in the page's title, description and icon.
 - Mark favourites, archive what you're done with, and add your own notes.
 - Each URL is saved once: saving it again opens the bookmark you already have.
 

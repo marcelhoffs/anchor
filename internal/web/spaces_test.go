@@ -441,13 +441,13 @@ func TestManagePagesTopBar(t *testing.T) {
 	}
 
 	_, body, _ := alice.get("/settings/data")
-	if !strings.Contains(body, `<option value="`+teamID+`">Team</option>`) {
+	if !strings.Contains(body, `<input type="radio" name="space" value="`+teamID+`">Team</label>`) {
 		t.Fatal("import & export has no space picker")
 	}
 	if code, _, loc := alice.post("/space", url.Values{"space": {teamID}, "next": {"/settings/data"}}); code != http.StatusSeeOther || loc != "/settings/data" {
 		t.Fatalf("switch from import & export: %d %q", code, loc)
 	}
-	if _, body, _ := alice.get("/settings/data"); !strings.Contains(body, `<option value="`+teamID+`" selected>Team</option>`) {
+	if _, body, _ := alice.get("/settings/data"); !strings.Contains(body, `<input type="radio" name="space" value="`+teamID+`" checked>Team</label>`) {
 		t.Fatal("picker doesn't show the space switched to")
 	}
 	// Only that page: anything else goes back to the list.
