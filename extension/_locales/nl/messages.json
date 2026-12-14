@@ -169,5 +169,11 @@
   },
   "usingBadge": {
     "message": "Een groen vinkje op de knop in de werkbalk laat zien dat de pagina waarop je bent al bewaard is, in de ruimte die je het laatst gebruikte. Daarvoor vraagt de extensie je Anchor-server naar elke pagina die je opent; de adressen gaan nergens anders heen."
+  },
+  "favouriteDone": {
+    "message": "Toegevoegd aan favorieten."
+  },
+  "unfavouriteDone": {
+    "message": "Verwijderd uit favorieten."
   }
 }

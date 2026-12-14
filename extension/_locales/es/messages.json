@@ -169,5 +169,11 @@
   },
   "usingBadge": {
     "message": "Una marca verde en el botón de la barra de herramientas indica que la página en la que estás ya está guardada, en el último espacio que usaste. Para saberlo, la extensión consulta a tu servidor de Anchor cada página que abres; las direcciones no van a ningún otro sitio."
+  },
+  "favouriteDone": {
+    "message": "Añadido a favoritos."
+  },
+  "unfavouriteDone": {
+    "message": "Quitado de favoritos."
   }
 }
