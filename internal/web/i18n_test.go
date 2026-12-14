@@ -190,7 +190,7 @@ func TestEveryPageInEveryLanguage(t *testing.T) {
 
 	pages := []string{"/", "/?q=%23go", "/?q=nothing", "/?q=%21archived", "/tags", "/saved-searches", "/bookmarks/new",
 		"/bookmarks/1/edit", "/settings", "/settings/search", "/settings/security", "/settings/tokens", "/settings/data", "/spaces",
-		spaceURL(spaces[0].ID), "/admin/", "/admin/users", "/admin/invites", "/admin/spaces",
+		spaceURL(spaces[0].ID), "/admin/", "/admin/users", "/admin/invites", "/admin/spaces", "/admin/branding",
 		"/s/" + b.ShareToken, "/no-such-page"}
 	anon := e.client()
 	for _, lang := range i18n.Langs {

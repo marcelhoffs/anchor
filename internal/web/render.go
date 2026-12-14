@@ -211,7 +211,7 @@ var secretPages = map[string]bool{"admin_secret": true, "recovery_codes": true, 
 var managePages = map[string]bool{
 	"settings": true, "settings_search": true, "security": true, "totp_setup": true, "recovery_codes": true, "tokens": true, "data": true,
 	"spaces": true, "space": true,
-	"admin_settings": true, "admin_users": true, "admin_invites": true, "admin_spaces": true, "admin_secret": true,
+	"admin_settings": true, "admin_users": true, "admin_invites": true, "admin_spaces": true, "admin_secret": true, "admin_branding": true,
 }
 
 var authPages = map[string]bool{"login": true, "signup": true, "setup": true, "signup_closed": true, "verify": true, "offline": true}
@@ -248,7 +248,9 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, page
 	if u != nil {
 		prefs = u.Settings
 	}
-	d["Prefs"] = prefs
+	b := s.brand(r.Context())
+	d["Brand"] = b
+	d["Prefs"] = b.prefs(prefs) // the admin's accent and theme, if set, win
 	d["PasskeysAvailable"] = s.webauthn != nil
 	d["SSO"] = s.cfg.OIDC // nil when single sign-on is off
 	// Pages outside the signed-in area have no space, so nothing is read-only.

@@ -6,7 +6,7 @@
 {{range themeColors .Prefs.Accent .Prefs.Theme}}<meta name="theme-color" content="{{.Color}}"{{with .Media}} media="{{.}}"{{end}}>
 {{end}}<meta name="csrf-token" content="{{.CSRF}}">
 {{if .Refresh}}<meta http-equiv="refresh" content="2">{{end}}
-<title>{{template "title" .}} · Anchor</title>
+<title>{{template "title" .}} · {{.Brand.Name}}</title>
 {{/* The stylesheet asks for fonts unversioned; a preload is only used if the URL matches. */}}
 {{range fontFiles .Prefs.Font}}<link rel="preload" href="/static/{{.}}" as="font" type="font/woff2" crossorigin>
 {{end}}
@@ -18,7 +18,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Anchor">
+<meta name="apple-mobile-web-app-title" content="{{.Brand.Name}}">
 </head>
 <body{{if .Bare}} class="bare"{{end}}>
 {{iconSprite}}
@@ -28,7 +28,7 @@
      the name gives way to the space, the slash stays. Settings, admin and
      spaces pages (.Manage) have a way back to the bookmarks instead. */}}
   <div class="top-left">
-    <a class="brand" href="{{.Nav.ListURL ""}}">{{brandMark}}<span class="brand-name">Anchor</span></a>
+    <a class="brand" href="{{.Nav.ListURL ""}}"{{if .Brand.HideName}} aria-label="{{.Brand.Name}}"{{end}}>{{template "brand-mark" .Brand}}{{if not .Brand.HideName}}<span class="brand-name">{{.Brand.Name}}</span>{{end}}</a>
     {{if and .User .Manage}}
     <a class="space-ctl top-back" href="{{.Nav.ListURL ""}}">{{icon "chevron-left" "sm"}}{{t "Back"}}</a>
     {{else if .User}}{{with .Nav}}{{if .Spaces}}
@@ -113,6 +113,7 @@
   <a href="/admin/users"{{if eq .AdminTab "users"}} aria-current="page"{{end}}>{{t "Users"}}</a>
   <a href="/admin/invites"{{if eq .AdminTab "invites"}} aria-current="page"{{end}}>{{t "Invites"}}</a>
   <a href="/admin/spaces"{{if eq .AdminTab "spaces"}} aria-current="page"{{end}}>{{t "Spaces"}}</a>
+  <a href="/admin/branding"{{if eq .AdminTab "branding"}} aria-current="page"{{end}}>{{t "Branding"}}</a>
 </nav>
 {{end}}
 
@@ -139,7 +140,10 @@
   data-msg-cancelled="{{t "Passkey prompt was cancelled. Try again when you're ready."}}"
   data-msg-failed="{{t "Something went wrong. Try again."}}"></p>{{end}}
 
-{{define "auth-brand"}}{{if .Bare}}<div class="auth-brand">{{brandMark}}<span>Anchor</span></div>{{end}}{{end}}
+{{define "auth-brand"}}{{if .Bare}}<div class="auth-brand">{{template "brand-mark" .Brand}}{{if .Brand.HideName}}<span class="visually-hidden">{{.Brand.Name}}</span>{{else}}<span>{{.Brand.Name}}</span>{{end}}</div>{{end}}{{end}}
+
+{{/* The admin's logo (Admin › Branding), a little shorter than Anchor's mark, as wide as it is, or Anchor's. */}}
+{{define "brand-mark"}}{{with .LogoURL}}<img class="brand-mark brand-logo" src="{{.}}" alt="" height="24">{{else}}{{brandMark}}{{end}}{{end}}
 
 {{/* A web search engine's mark: its initial in its colour (style.css). */}}
 {{define "engine-mark"}}<span class="engine-mark {{.ID}}" aria-hidden="true">{{initial .Name}}</span>{{end}}

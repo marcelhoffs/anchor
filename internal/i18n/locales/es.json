@@ -706,5 +706,21 @@
  "Hides explicit results.": "Oculta los resultados explícitos.",
  "The language and country of the results. Ecosia uses its own region and SafeSearch settings.": "El idioma y el país de los resultados. Ecosia usa sus propios ajustes de región y SafeSearch.",
  "Sign-out": "Cierre de sesión",
- "Signing out of Anchor also signs out of %s": "Cerrar sesión en Anchor también la cierra en %s"
+ "Signing out of Anchor also signs out of %s": "Cerrar sesión en Anchor también la cierra en %s",
+ "Branding saved.": "Marca guardada.",
+ "Logo removed.": "Logotipo eliminado.",
+ "The logo is larger than %d KB.": "El logotipo ocupa más de %d KB.",
+ "Unknown accent colour.": "Color de acento desconocido.",
+ "Unknown theme.": "Tema desconocido.",
+ "The logo must be a PNG or SVG file.": "El logotipo debe ser un archivo PNG o SVG.",
+ "Branding": "Marca",
+ "Logo": "Logotipo",
+ "Shown in the top left and in the browser tab. Leave it empty for Anchor.": "Se muestra arriba a la izquierda y en la pestaña del navegador. Déjalo vacío para usar Anchor.",
+ "Replaces the Anchor logo in the top left: a PNG or SVG of up to %d KB, of any size.": "Sustituye el logotipo de Anchor arriba a la izquierda: un PNG o SVG de hasta %d KB, de cualquier tamaño.",
+ "Remove logo": "Eliminar logotipo",
+ "Give everyone the same look, to match your logo. Users can't change what you set here.": "Da a todos el mismo aspecto, a juego con tu logotipo. Los usuarios no pueden cambiar lo que fijes aquí.",
+ "Each user chooses": "Cada usuario elige",
+ "Your admin set the accent colour for everyone.": "Tu administrador ha fijado el color de acento para todos.",
+ "Your admin set the theme for everyone.": "Tu administrador ha fijado el tema para todos.",
+ "Show the name next to the logo": "Mostrar el nombre junto al logotipo"
 }
