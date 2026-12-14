@@ -45,7 +45,7 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details, w
 | DELETE | `/api/v1/bookmarks/{id}` | Delete a bookmark |
 | POST | `/api/v1/bookmarks/{id}/archive` | Archive; `{"archived": false}` unarchives |
 | POST | `/api/v1/bookmarks/{id}/share` | Make a public link (`share_url`); `{"shared": false}` removes it |
-| GET | `/api/v1/saved-searches` | List saved searches as `{"id", "name", "query"}` objects |
+| GET | `/api/v1/saved-searches` | Saved searches, as `{"results": [{"id", "name", "query"}]}` |
 | GET | `/api/v1/tags` | Tags with their colours and bookmark counts |
 | POST | `/api/v1/tags` | Create a tag (`{"name": "home lab"}`); bookmarks can only use tags that exist |
 | PATCH | `/api/v1/tags/{id}` | Rename (`{"name": …}`), set the colour (`{"color": "teal"}`, one of `blue`, `teal`, `green`, `amber`, `orange`, `rose`, `purple`, `slate`), both, or merge into another tag (`{"merge_into": id}`) |
@@ -57,7 +57,7 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details, w
 | GET | `/api/v1/spaces` | Your spaces: the personal one first, then the shared ones, with your `role` in each and the space's `icon` (`""` for the default) |
 
 The `q` parameter takes the same [search syntax](how-it-works.md#search) as the search box. `tag=` (repeatable), `archived=true` and `favourite=true` add the matching conditions to it.
-To run a saved search, copy its `query` value into `GET /api/v1/bookmarks?q=`.
+To run a saved search, pass its `query`, URL-encoded, as `q` to `GET /api/v1/bookmarks` (as in the `--data-urlencode` example below).
 
 ### Bookmarks and paging
 
