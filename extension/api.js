@@ -34,17 +34,39 @@ var anchor = (() => {
   }
 
   // originPattern is the host permission the extension asks for: the
-  // server's origin only.
-  const originPattern = (server) => new URL(server).origin + "/*";
+  // server's host only. Without the port: Firefox refuses a pattern with one,
+  // and a pattern without one covers every port.
+  const originPattern = (server) => {
+    const u = new URL(server);
+    return `${u.protocol}//${u.hostname}/*`;
+  };
+  // The pattern with the port, which versions before 0.8.3 asked Chrome for.
+  const portPattern = (server) => new URL(server).origin + "/*";
+  const patterns = (server) => [...new Set([originPattern(server), portPattern(server)])];
 
-  const hasPermission = (server) => chrome.permissions.contains({ origins: [originPattern(server)] });
+  async function hasPermission(server) {
+    for (const p of patterns(server)) {
+      if (await chrome.permissions.contains({ origins: [p] }).catch(() => false)) return true;
+    }
+    return false;
+  }
+
+  // removePermission gives up access to a server, in either form.
+  function removePermission(server) {
+    for (const p of patterns(server)) chrome.permissions.remove({ origins: [p] }).catch(() => {});
+  }
 
   // request calls the API and returns the parsed JSON (null for 204). space
   // is a space id, or 0 for the personal space, which needs no ?space=.
-  async function request(method, path, { body, space, query, server, token } = {}) {
-    const c = await config();
-    server = server || c.server;
-    token = token || c.token;
+  // server and token default to the stored ones, but only together: a token
+  // must never go to a server it wasn't stored for. meta, if given, gets the
+  // response status.
+  async function request(method, path, { body, space, query, server, token, meta } = {}) {
+    if (server === undefined) {
+      const c = await config();
+      server = c.server;
+      token = c.token;
+    }
     if (!server || !token) throw new ApiError(t("errNotConnected"), 0);
     const url = new URL("api/v1" + path, server);
     for (const [k, v] of Object.entries(query || {})) url.searchParams.set(k, v);
@@ -63,6 +85,7 @@ var anchor = (() => {
       const allowed = await hasPermission(server).catch(() => false);
       throw new ApiError(t(allowed ? "errNetwork" : "errPermission", [new URL(server).host]), 0);
     }
+    if (meta) meta.status = res.status;
     if (res.status === 204) return null;
     let data = null;
     try {
@@ -93,5 +116,5 @@ var anchor = (() => {
     for (const el of root.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
   }
 
-  return { t, ApiError, config, normalizeServer, originPattern, hasPermission, request, webURL, savable, localize };
+  return { t, ApiError, config, normalizeServer, originPattern, hasPermission, removePermission, request, webURL, savable, localize };
 })();

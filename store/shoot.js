@@ -8,7 +8,7 @@
 //   docker run -d --name anchor-store -p 127.0.0.1:8092:8080 \
 //     -e ANCHOR_BASE_URL=http://127.0.0.1:8092 -e ANCHOR_SECRET_KEY=$(openssl rand -base64 32) ghcr.io/marcelhoffs/anchor:latest
 //   echo emma-demo-password | docker exec -i anchor-store /anchor user create emma --password-stdin
-//   cp -R extension /tmp/ext && sed -i 's|"optional_host_permissions"|"host_permissions": ["http://127.0.0.1:8092/*"],\n  "optional_host_permissions"|' /tmp/ext/manifest.json
+//   cp -R extension /tmp/ext && sed -i 's|"optional_host_permissions"|"host_permissions": ["http://127.0.0.1/*"],\n  "optional_host_permissions"|' /tmp/ext/manifest.json
 //   mkdir -p store/out && chmod 777 store/out
 //   docker run --rm --network host -v /tmp/ext:/ext:ro -v "$PWD/store":/s -e NODE_PATH=/home/pptruser/node_modules \
 //     ghcr.io/puppeteer/puppeteer:23.10.4 node /s/shoot.js

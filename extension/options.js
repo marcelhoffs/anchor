@@ -14,7 +14,8 @@ async function init() {
   updateTokensLink();
   $("disconnect").hidden = !c.server;
   if (c.server && c.token) check(c.server, c.token);
-  const cmds = await chrome.commands.getAll();
+  // Firefox for Android has no keyboard shortcuts.
+  const cmds = chrome.commands ? await chrome.commands.getAll().catch(() => []) : [];
   const key = (cmds.find((c) => c.name === "_execute_action") || {}).shortcut;
   $("shortcut").textContent = key ? t("usingShortcut", [key]) : t("usingNoShortcut");
 }
@@ -41,15 +42,22 @@ $("form").addEventListener("submit", async (e) => {
     return show(t("errBadAddress"), true);
   }
   const token = $("token").value.trim();
+  if (!token) return show(t("errNoToken"), true);
   // Asked straight away: browsers only show the prompt in answer to a click.
-  const granted = await chrome.permissions.request({ origins: [anchor.originPattern(server)] });
+  let granted;
+  try {
+    granted = await chrome.permissions.request({ origins: [anchor.originPattern(server)] });
+  } catch (err) {
+    return show(err.message || t("errPermissionDenied"), true);
+  }
   if (!granted) return show(t("errPermissionDenied"), true);
   if (!(await check(server, token))) return;
   const old = await anchor.config();
-  await chrome.storage.local.set({ server, token, space: old.server === server ? old.space : 0 });
-  if (old.server && anchor.originPattern(old.server) !== anchor.originPattern(server)) {
-    chrome.permissions.remove({ origins: [anchor.originPattern(old.server)] }).catch(() => {});
-  }
+  // The space last used belongs to the old account: start from the personal
+  // space unless it's the same server and token.
+  const same = old.server === server && old.token === token;
+  await chrome.storage.local.set({ server, token, space: same ? old.space : 0 });
+  if (old.server && anchor.originPattern(old.server) !== anchor.originPattern(server)) anchor.removePermission(old.server);
   $("server").value = server;
   $("disconnect").hidden = false;
   const u = new URL(server);
@@ -59,7 +67,7 @@ $("form").addEventListener("submit", async (e) => {
 $("disconnect").addEventListener("click", async () => {
   const c = await anchor.config();
   await chrome.storage.local.remove(["server", "token", "space"]);
-  if (c.server) chrome.permissions.remove({ origins: [anchor.originPattern(c.server)] }).catch(() => {});
+  if (c.server) anchor.removePermission(c.server);
   $("token").value = "";
   $("disconnect").hidden = true;
   show(t("disconnected"));

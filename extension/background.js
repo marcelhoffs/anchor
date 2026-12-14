@@ -10,22 +10,31 @@ const MENU_LINK = "save-link";
 const GREEN = "#16a34a";
 const RED = "#dc2626";
 
+const MAX_TITLE = 1000; // the server's limit
+const CHECKS_AT_ONCE = 4; // refreshAll's lookups in flight, under the rate limit
+// Firefox for Android has no right-click menu.
+const menus = chrome.contextMenus;
+
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: MENU_PAGE, title: anchor.t("menuSavePage"), contexts: ["page"] });
-    chrome.contextMenus.create({ id: MENU_LINK, title: anchor.t("menuSaveLink"), contexts: ["link"] });
-  });
+  if (menus) {
+    menus.removeAll(() => {
+      menus.create({ id: MENU_PAGE, title: anchor.t("menuSavePage"), contexts: ["page"] });
+      menus.create({ id: MENU_LINK, title: anchor.t("menuSaveLink"), contexts: ["link"] });
+    });
+  }
   if (reason === "install") chrome.runtime.openOptionsPage();
   else refreshAll();
 });
 chrome.runtime.onStartup.addListener(refreshAll);
 
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+if (menus) menus.onClicked.addListener(async (info, tab) => {
   const link = info.menuItemId === MENU_LINK;
   const url = link ? info.linkUrl : info.pageUrl || (tab && tab.url);
   // Firefox gives the link's text; Chrome doesn't, and Anchor fetches the
   // title of a bookmark saved without one.
-  const title = link ? info.linkText || "" : (tab && tab.title) || "";
+  let title = (link ? info.linkText || "" : (tab && tab.title) || "").trim().replace(/\s+/g, " ");
+  // Too long for Anchor (a link around a block of text): let it fetch one.
+  if ([...title].length > MAX_TITLE) title = "";
   const tabId = tab && tab.id >= 0 ? tab.id : undefined;
   if (!anchor.savable(url)) {
     flash(tabId, "!", anchor.t("errNotSavable"));
@@ -58,20 +67,41 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && (changes.server || changes.token || changes.space)) refreshAll();
 });
 
+// Switching to a tab checks it, for the tabs refreshAll left alone.
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  chrome.tabs.get(tabId).then((tab) => {
+    if (tab.status === "complete") refresh(tabId, tab.url);
+  }, () => {});
+});
+
+// refreshAll checks the tab on show in each window first, then the rest
+// a few at a time, so hundreds of tabs don't use up the token's rate limit.
+// Past 100 tabs the rest wait until they're switched to.
 async function refreshAll() {
   const tabs = await chrome.tabs.query({});
-  for (const tab of tabs) refresh(tab.id, tab.url);
+  tabs.sort((a, b) => b.active - a.active);
+  const queue = tabs.slice(0, 100);
+  const worker = async () => {
+    for (let tab; (tab = queue.shift()); ) await refresh(tab.id, tab.url);
+  };
+  await Promise.all(Array.from({ length: CHECKS_AT_ONCE }, worker));
 }
+
+// The address each tab's last lookup was for: a slower answer about an
+// address the tab has since left is dropped.
+const asked = new Map();
+chrome.tabs.onRemoved.addListener((tabId) => asked.delete(tabId));
 
 // refresh asks Anchor whether the tab's address is saved in the space last
 // used, and sets the ✓ to match. An error leaves the button as it was.
 async function refresh(tabId, url) {
+  asked.set(tabId, url);
   if (!anchor.savable(url)) return mark(tabId, false);
   const c = await anchor.config();
   if (!c.server || !c.token) return mark(tabId, false);
   try {
     const r = await anchor.request("GET", "/bookmarks/check", { space: c.space, query: { url } });
-    mark(tabId, !!r.bookmark);
+    if (asked.get(tabId) === url) mark(tabId, !!r.bookmark);
   } catch {}
 }
 
