@@ -1,6 +1,6 @@
 # Browser extension
 
-The Anchor extension saves the page you're on with one click, in Chrome, Edge and Firefox. It talks to your own Anchor server through the [REST API](api.md) with an API token, and nothing else: no tracking, and no data goes anywhere but your server.
+The Anchor extension (Anchor Bookmarks in the browser stores) saves the page you're on with one click, in Chrome, Edge and Firefox. It talks to your own Anchor server through the [REST API](api.md) with an API token, and nothing else: no tracking, and no data goes anywhere but your server.
 
 - **The toolbar button** opens a small window to save the page with its title, tags, notes and favourite, in the space of your choice. On a page you've already saved, it says so, and you can change the bookmark, archive it or delete it. A tag the space doesn't have yet is created when you save.
 - **A green check mark** on the toolbar button shows that the page you're on is already saved, in the space you used last.
@@ -10,6 +10,8 @@ The Anchor extension saves the page you're on with one click, in Chrome, Edge an
 To show the check mark, the extension asks your Anchor server about the address of each page you open, so the browser asks for permission to see your tabs ("read your browsing history"). The addresses go to your server only, and the extension never reads the pages themselves: Anchor fetches the description and icon of a saved page itself, as it does for bookmarks saved any other way.
 
 The extension speaks English, Dutch, Spanish and French, following the browser's language.
+
+See the extension's [privacy policy](extension-privacy.md).
 
 ## Installing
 
