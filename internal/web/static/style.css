@@ -291,7 +291,10 @@ button { font: inherit; color: inherit; }
 .link-btn.danger { color: var(--danger); }
 form.inline { display: inline; }
 
-/* Header */
+/* Header. Its height (--top-h) is where the list's toolbar sticks, and
+   what scrolling to a focused row or an anchor keeps clear. */
+:root { --top-h: calc(61px + env(safe-area-inset-top, 0px)); }
+html { scroll-padding-top: var(--top-h); }
 .top {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 12px 24px;
@@ -472,14 +475,14 @@ main[aria-busy="true"] .content { opacity: 0.55; }
 @media (prefers-reduced-motion: no-preference) { main .content { transition: opacity 120ms; } }
 
 /* Bookmark list */
-.bm-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.bm-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); overflow: clip; } /* clip, not hidden: hidden would stop the toolbar sticking */
 .bookmarks { list-style: none; margin: 0; padding: 0; }
 .bookmark { display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px; }
 .bookmark + .bookmark { border-top: 1px solid var(--border); }
 .bookmark:has(.bm-check:checked) { background: var(--soft); }
 /* The row's box is hidden; its icon (a label for it) shows the state: a
    check on hover, and an accent tile with a check when ticked. */
-.bookmark { position: relative; }
+.bookmark { position: relative; scroll-margin-top: 52px; } /* clear of the stuck toolbar */
 .bookmark .bm-check { position: absolute; opacity: 0; pointer-events: none; }
 label.bm-icon { position: relative; cursor: pointer; border-radius: var(--radius); }
 label.bm-icon::after {
@@ -498,8 +501,10 @@ label.bm-icon .avatar { transition: background 120ms, filter 120ms; }
 .bm-check:checked + label.bm-icon::after { background: var(--on-accent); opacity: 1; transform: none; }
 .bm-check:focus-visible + label.bm-icon { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { label.bm-icon::after, label.bm-icon .avatar { transition: none; } }
-/* The toolbar for the ticked rows sits on top of the list, as its header. */
+/* The toolbar for the ticked rows sits on top of the list, as its header,
+   and stays under the page header while the list scrolls by. */
 .bulk-bar {
+  position: sticky; top: calc(var(--top-h) - 1px); z-index: 5; background: inherit; /* 1px under the header: no gap when its height rounds down */
   display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 8px 4px 11px;
   border-bottom: 1px solid var(--border);
 }
