@@ -1,0 +1,173 @@
+{
+  "name": {
+    "message": "Anchor"
+  },
+  "description": {
+    "message": "Guarda la página en la que estás en tus marcadores de Anchor."
+  },
+  "actionTitle": {
+    "message": "Guardar en Anchor"
+  },
+  "menuSavePage": {
+    "message": "Guardar página en Anchor"
+  },
+  "menuSaveLink": {
+    "message": "Guardar enlace en Anchor"
+  },
+  "saved": {
+    "message": "Guardado."
+  },
+  "savedLink": {
+    "message": "Enlace guardado."
+  },
+  "errNotSavable": {
+    "message": "Solo se pueden guardar páginas web (http y https)."
+  },
+  "errNotConnected": {
+    "message": "Conéctate primero a tu servidor de Anchor."
+  },
+  "notConnected": {
+    "message": "Aún no hay conexión con un servidor de Anchor."
+  },
+  "errNetwork": {
+    "message": "No se pudo contactar con $1."
+  },
+  "errPermission": {
+    "message": "La extensión no tiene permiso para acceder a $1. Vuelve a conectarte en los ajustes."
+  },
+  "errPermissionDenied": {
+    "message": "Sin acceso al servidor, la extensión no puede guardar nada."
+  },
+  "errToken": {
+    "message": "El token de API no es válido, ha caducado o se ha revocado."
+  },
+  "errNoWritableSpace": {
+    "message": "No puedes añadir marcadores a ningún espacio."
+  },
+  "errBadAddress": {
+    "message": "Esa dirección no es válida."
+  },
+  "warnHttp": {
+    "message": "Esta dirección usa http sin cifrar, así que el token viaja sin cifrar por la red."
+  },
+  "personal": {
+    "message": "Personal"
+  },
+  "readOnly": {
+    "message": "solo lectura"
+  },
+  "space": {
+    "message": "Espacio"
+  },
+  "title": {
+    "message": "Título"
+  },
+  "tags": {
+    "message": "Etiquetas"
+  },
+  "addTag": {
+    "message": "Añadir etiqueta"
+  },
+  "newTag": {
+    "message": "Etiqueta nueva: se crea al guardar"
+  },
+  "removeTag": {
+    "message": "Quitar $1"
+  },
+  "notes": {
+    "message": "Notas"
+  },
+  "favourite": {
+    "message": "Favorito"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "saveChanges": {
+    "message": "Guardar cambios"
+  },
+  "alreadySaved": {
+    "message": "Guardado"
+  },
+  "archived": {
+    "message": "Archivado"
+  },
+  "archive": {
+    "message": "Archivar"
+  },
+  "unarchive": {
+    "message": "Desarchivar"
+  },
+  "archivedDone": {
+    "message": "Archivado."
+  },
+  "unarchivedDone": {
+    "message": "Fuera del archivo."
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "deleteConfirm": {
+    "message": "Haz clic otra vez para eliminar"
+  },
+  "deleted": {
+    "message": "Eliminado."
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "connect": {
+    "message": "Conectar"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "disconnected": {
+    "message": "Desconectado. El token se ha borrado de este navegador."
+  },
+  "connectedAs": {
+    "message": "Conectado a $2 como $1."
+  },
+  "connectedReadOnly": {
+    "message": "Conectado como $1, pero este token es de solo lectura: crea un token de lectura y escritura para guardar marcadores."
+  },
+  "optionsTitle": {
+    "message": "Extensión de Anchor"
+  },
+  "optionsIntro": {
+    "message": "Conecta la extensión a tu servidor de Anchor para guardar páginas con un clic."
+  },
+  "serverAddress": {
+    "message": "Dirección de Anchor"
+  },
+  "apiToken": {
+    "message": "Token de API"
+  },
+  "apiTokenHint": {
+    "message": "Crea un token de lectura y escritura en Anchor, en Ajustes → Tokens de API. Solo se guarda en este navegador."
+  },
+  "openTokens": {
+    "message": "Abrir tokens de API"
+  },
+  "usingTitle": {
+    "message": "Cómo usarla"
+  },
+  "usingPopup": {
+    "message": "Haz clic en el botón de Anchor de la barra de herramientas para guardar la página, con etiquetas, notas y un espacio. En una página ya guardada puedes editarla, archivarla o eliminarla."
+  },
+  "usingMenu": {
+    "message": "Haz clic derecho en una página o un enlace y elige Guardar en Anchor para guardarlo al momento, en el último espacio que usaste."
+  },
+  "usingShortcut": {
+    "message": "Atajo de teclado: $1 abre la ventana."
+  },
+  "usingNoShortcut": {
+    "message": "No hay atajo de teclado; puedes elegir uno en los atajos de extensiones del navegador."
+  },
+  "actionTitleSaved": {
+    "message": "Anchor: esta página está guardada"
+  },
+  "usingBadge": {
+    "message": "Una marca verde en el botón de la barra de herramientas indica que la página en la que estás ya está guardada, en el último espacio que usaste. Para saberlo, la extensión consulta a tu servidor de Anchor cada página que abres; las direcciones no van a ningún otro sitio."
+  }
+}

@@ -55,7 +55,7 @@ A bookmark has a URL, a title, a description, your notes, tags, and two flags: f
 
 **Keyboard shortcuts.** On the list, `/` jumps to the search box (Esc leaves it), `n` adds a bookmark, and `j` and `k` move down and up the rows. On the current row, Enter opens it, `e` edits it, `f` toggles favourite and `a` archives or unarchives it. After archiving, `u` undoes it.
 
-**Saving from anywhere.** Besides the add form there is a bookmarklet (Settings → Appearance): a browser bookmark that opens Anchor's add form with the current page's address and title filled in. The [REST API](api.md) can save bookmarks too.
+**Saving from anywhere.** Besides the add form there is the [browser extension](extension.md) for Chrome, Edge and Firefox, and a bookmarklet (Settings → Appearance): a browser bookmark that opens Anchor's add form with the current page's address and title filled in. The [REST API](api.md) can save bookmarks too.
 
 ## Tags
 

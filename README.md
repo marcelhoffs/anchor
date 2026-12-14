@@ -16,7 +16,7 @@
 ## Features
 
 **Bookmarks**
-- Save a link from the add form, the bookmarklet or the REST API; Anchor fills in the page's title, description and icon.
+- Save a link from the add form, the [browser extension](docs/extension.md) for Chrome, Edge and Firefox, the bookmarklet or the REST API; Anchor fills in the page's title, description and icon.
 - Mark favourites, archive what you're done with, and add your own notes.
 - Each URL is saved once: saving it again opens the bookmark you already have.
 
@@ -70,6 +70,7 @@
 - [Deployment](docs/deployment.md): running Anchor, configuration, backups and upgrades.
 - [How Anchor works](docs/how-it-works.md): bookmarks, search, page details, import and export, and security.
 - [REST API](docs/api.md): endpoints and authentication.
+- [Browser extension](docs/extension.md): installing and connecting it.
 
 Anchor is still 0.x: a new minor release (0.7, 0.8…) can change how things work, so read its release notes before you upgrade. Database migrations only go forward, so take a backup first.
 
