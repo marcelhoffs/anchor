@@ -32,10 +32,11 @@ input, select, textarea {
   box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); color: var(--text); font: inherit;
 }
-textarea { resize: vertical; }
+/* Browsers cap a popup at 600px high: past that it scrolls. With every
+   other field showing (a message, the space), the notes can grow to 150px
+   and still fit. */
+textarea { resize: vertical; min-height: 64px; max-height: 150px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.check { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; }
-.check input { width: auto; accent-color: var(--accent); }
 .hint { color: var(--muted); font-size: 0.86em; }
 
 .btn {
@@ -58,6 +59,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .btn-icon .i-unarchive, .btn-icon.is-archived .i-archive { display: none; }
 .btn-icon.is-archived .i-unarchive { display: block; }
 .btn-icon:disabled { opacity: 0.6; cursor: default; }
+.btn-icon.star svg { fill: none; }
+.btn-icon.star[aria-pressed="true"] { color: light-dark(#f59e0b, #fbbf24); }
+.btn-icon.star[aria-pressed="true"] svg { fill: currentColor; }
 .buttons .spacer { flex: 1; }
 
 .message { margin: 0 0 12px; padding: 8px 10px; border-radius: var(--radius); background: var(--soft); color: var(--soft-text); }

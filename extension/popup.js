@@ -81,7 +81,7 @@ function fill(b) {
   bookmark = b;
   $("title").value = b ? b.title : tab.title || "";
   $("notes").value = b ? b.notes : "";
-  $("favourite").checked = b ? b.is_favourite : false;
+  setFavourite(b ? b.is_favourite : false);
   chosen = b ? [...b.tags] : [];
   renderTags();
   $("state").hidden = !b;
@@ -240,7 +240,7 @@ $("form").addEventListener("submit", async (e) => {
       title: $("title").value.trim(),
       notes: $("notes").value,
       tags: chosen,
-      is_favourite: $("favourite").checked,
+      is_favourite: favourite(),
     };
     if (bookmark) {
       fill(await anchor.request("PATCH", `/bookmarks/${bookmark.id}`, { space, body }));
@@ -266,6 +266,31 @@ $("archive").addEventListener("click", async () => {
     }));
     done(t(bookmark.is_archived ? "archivedDone" : "unarchivedDone"));
   } catch (err) {
+    show(err.message, true);
+  } finally {
+    busy(false);
+  }
+});
+
+// The star: hollow, or filled yellow for a favourite. On a saved bookmark
+// a click saves it straight away, like archive and delete, and leaves the
+// rest of the form as it is; on a new page it's saved with the bookmark.
+const favourite = () => $("favourite").getAttribute("aria-pressed") === "true";
+function setFavourite(on) {
+  $("favourite").setAttribute("aria-pressed", String(on));
+}
+$("favourite").addEventListener("click", async () => {
+  const on = !favourite();
+  setFavourite(on);
+  if (!bookmark) return;
+  busy(true);
+  hideMessage();
+  try {
+    bookmark = await anchor.request("PATCH", `/bookmarks/${bookmark.id}`, { space: spaceParam(), body: { is_favourite: on } });
+    setFavourite(bookmark.is_favourite);
+    done(t(bookmark.is_favourite ? "favouriteDone" : "unfavouriteDone"));
+  } catch (err) {
+    setFavourite(!on);
     show(err.message, true);
   } finally {
     busy(false);

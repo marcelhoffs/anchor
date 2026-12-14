@@ -169,5 +169,11 @@
   },
   "usingBadge": {
     "message": "Une coche verte sur le bouton de la barre d'outils indique que la page consultée est déjà enregistrée, dans le dernier espace utilisé. Pour le savoir, l'extension interroge votre serveur Anchor sur chaque page ouverte ; les adresses ne vont nulle part ailleurs."
+  },
+  "favouriteDone": {
+    "message": "Ajouté aux favoris."
+  },
+  "unfavouriteDone": {
+    "message": "Retiré des favoris."
   }
 }

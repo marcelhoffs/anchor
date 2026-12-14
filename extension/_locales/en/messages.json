@@ -169,5 +169,11 @@
   },
   "usingBadge": {
     "message": "A green check mark on the toolbar button shows that the page you're on is already saved, in the space you used last. To know, the extension asks your Anchor server about each page you open; the addresses go nowhere else."
+  },
+  "favouriteDone": {
+    "message": "Added to favourites."
+  },
+  "unfavouriteDone": {
+    "message": "Removed from favourites."
   }
 }
