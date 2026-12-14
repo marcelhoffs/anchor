@@ -114,6 +114,14 @@ const (
 	SettingSpaceCreation = "space_creation"
 	// SettingIconBackfill records which icon-service backfill last ran.
 	SettingIconBackfill = "icon_backfill"
+	// Branding: the name in the top left ("" = Anchor), whether it shows
+	// there ("true" hides it), the logo as a data URL ("" = Anchor's own),
+	// and an accent colour and theme everyone gets ("" = each user chooses).
+	SettingBrandName   = "brand_name"
+	SettingBrandHide   = "brand_hide_name"
+	SettingBrandLogo   = "brand_logo"
+	SettingBrandAccent = "brand_accent"
+	SettingBrandTheme  = "brand_theme"
 )
 
 var SignupModes = []string{"closed", "invite", "open"}

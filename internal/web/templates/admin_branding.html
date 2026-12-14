@@ -1,0 +1,60 @@
+{{define "title"}}{{t "Admin"}} · {{t "Branding"}}{{end}}
+{{define "content"}}
+<div class="card wide-card">
+  <h1>{{t "Admin"}}</h1>
+  {{template "admin-nav" .}}
+
+  <form method="post" action="/admin/branding" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <section aria-labelledby="brand-name">
+      <h2 id="brand-name">{{t "Name"}}</h2>
+      <div class="field">
+        <label class="visually-hidden" for="name">{{t "Name"}}</label>
+        <input id="name" name="name" maxlength="40" value="{{if ne .Brand.Name "Anchor"}}{{.Brand.Name}}{{end}}" placeholder="Anchor" aria-describedby="name-hint">
+        <span class="hint" id="name-hint">{{t "Shown in the top left and in the browser tab. Leave it empty for Anchor."}}</span>
+      </div>
+      <fieldset>
+        <label class="check"><input type="checkbox" class="switch" name="show_name" value="1"{{if not .Brand.HideName}} checked{{end}}>
+          {{t "Show the name next to the logo"}}</label>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="brand-logo">
+      <h2 id="brand-logo">{{t "Logo"}}</h2>
+      <div class="auth-brand">{{template "brand-mark" .Brand}}</div>
+      <div class="field">
+        <label class="visually-hidden" for="logo">{{t "Logo"}}</label>
+        <input id="logo" type="file" name="logo" accept=".png,.svg,image/png,image/svg+xml" aria-describedby="logo-hint">
+        <span class="hint" id="logo-hint">{{t "Replaces the Anchor logo in the top left: a PNG or SVG of up to %d KB, of any size." .MaxLogoKB}}</span>
+      </div>
+      {{if .Brand.LogoURL}}<button class="btn" form="remove-logo">{{icon "trash" "sm"}}{{t "Remove logo"}}</button>{{end}}
+    </section>
+
+    <section aria-labelledby="brand-look">
+      <h2 id="brand-look">{{t "Appearance"}}</h2>
+      <p class="muted">{{t "Give everyone the same look, to match your logo. Users can't change what you set here."}}</p>
+      <div class="field">
+        <label for="accent">{{t "Accent colour"}}</label>
+        <select id="accent" name="accent">
+          <option value="">{{t "Each user chooses"}}</option>
+          {{range .Accents}}<option value="{{.Value}}"{{if eq $.Brand.Accent .Value}} selected{{end}}>{{.Label}}</option>{{end}}
+        </select>
+      </div>
+      <div class="field">
+        <label for="theme">{{t "Theme"}}</label>
+        <select id="theme" name="theme">
+          <option value="">{{t "Each user chooses"}}</option>
+          <option value="system"{{if eq .Brand.Theme "system"}} selected{{end}}>{{t "System"}}</option>
+          <option value="light"{{if eq .Brand.Theme "light"}} selected{{end}}>{{t "Light"}}</option>
+          <option value="dark"{{if eq .Brand.Theme "dark"}} selected{{end}}>{{t "Dark"}}</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="form-actions"><button class="btn btn-primary">{{t "Save"}}</button></div>
+  </form>
+  <form id="remove-logo" method="post" action="/admin/branding/logo/delete">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+  </form>
+</div>
+{{end}}

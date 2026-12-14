@@ -257,6 +257,11 @@ html { scroll-padding-top: var(--top-h); }
 /* The app icon in the current accent: <svg class="brand-mark"> from render.go. */
 .brand-mark { flex-shrink: 0; width: 32px; height: 32px; color: var(--on-accent); }
 .brand-mark rect { fill: var(--accent); }
+/* An admin's own logo (Admin › Branding): any width up to a limit, and a
+   little shorter than Anchor's square mark, since a wide logo looks taller. */
+.brand-mark.brand-logo { width: auto; height: 24px; max-width: 160px; object-fit: contain; }
+/* A wordmark runs into the name at the square mark's gap: give it more room. */
+.brand:has(.brand-logo) { gap: 16px; }
 .top nav { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
 /* The brand and the space switcher: "Anchor / Personal". */
 .top-left { display: flex; align-items: center; min-width: 0; }
@@ -605,6 +610,8 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
 .auth .card { width: 100%; max-width: 400px; }
 .auth-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
 .auth-brand .brand-mark { width: 64px; height: 64px; }
+.auth-brand .brand-mark.brand-logo { width: auto; height: 48px; max-width: 320px; }
+.auth-brand:has(.brand-logo) { margin-bottom: 40px; }
 .auth h1 { text-align: center; margin-bottom: 6px; }
 .auth .lead { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: var(--fs-md); }
 .auth .btn-primary { width: 100%; margin-top: 8px; }

@@ -706,5 +706,21 @@
  "Hides explicit results.": "Verbergt expliciete resultaten.",
  "The language and country of the results. Ecosia uses its own region and SafeSearch settings.": "De taal en het land van de resultaten. Ecosia gebruikt zijn eigen regio- en SafeSearch-instellingen.",
  "Sign-out": "Afmelden",
- "Signing out of Anchor also signs out of %s": "Uitloggen bij Anchor logt je ook uit bij %s"
+ "Signing out of Anchor also signs out of %s": "Uitloggen bij Anchor logt je ook uit bij %s",
+ "Branding saved.": "Huisstijl opgeslagen.",
+ "Logo removed.": "Logo verwijderd.",
+ "The logo is larger than %d KB.": "Het logo is groter dan %d KB.",
+ "Unknown accent colour.": "Onbekende accentkleur.",
+ "Unknown theme.": "Onbekend thema.",
+ "The logo must be a PNG or SVG file.": "Het logo moet een PNG- of SVG-bestand zijn.",
+ "Branding": "Huisstijl",
+ "Logo": "Logo",
+ "Shown in the top left and in the browser tab. Leave it empty for Anchor.": "Staat linksboven en in het browsertabblad. Laat het leeg voor Anchor.",
+ "Replaces the Anchor logo in the top left: a PNG or SVG of up to %d KB, of any size.": "Vervangt het Anchor-logo linksboven: een PNG of SVG tot %d KB, in elk formaat.",
+ "Remove logo": "Logo verwijderen",
+ "Give everyone the same look, to match your logo. Users can't change what you set here.": "Geef iedereen dezelfde uitstraling, passend bij je logo. Gebruikers kunnen niet wijzigen wat je hier instelt.",
+ "Each user chooses": "Elke gebruiker kiest zelf",
+ "Your admin set the accent colour for everyone.": "Je beheerder heeft de accentkleur voor iedereen ingesteld.",
+ "Your admin set the theme for everyone.": "Je beheerder heeft het thema voor iedereen ingesteld.",
+ "Show the name next to the logo": "Naam naast het logo tonen"
 }

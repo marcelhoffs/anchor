@@ -161,6 +161,8 @@ Admins can require two-factor authentication for everyone. Users without it are 
 
 **Admins** invite users (accounts aren't created directly in the web interface), and can disable, re-enable and delete them, make them admins or not, reset a password (which shows a new one once) and reset two-factor authentication for someone who lost their device. Deleting an account removes it with its personal space for good; the shared spaces it owned go to the admin who deleted it, and what it added to shared spaces stays. They can also change the owner of a shared space or delete it. The same resets are available on the [command line](deployment.md#command-line), for when no admin can sign in.
 
+**Branding.** Under Admin → Branding admins can replace the name and logo in the top left, which the sign-in page and the browser tab show too. The logo is a PNG or SVG of up to 256 KB, of any size: it's shown 24 pixels tall in the top left. The name can also be left out there, leaving only the logo. They can also set the accent colour, the theme, or both for everyone, to match the logo. Users then can't change these under Settings → Appearance. The tab icon and the installed app's icon stay Anchor's.
+
 ## Installing as an app
 
 Anchor is a progressive web app: Chrome, Edge and Android offer to install it, and on iOS it's *Share → Add to Home Screen*. It then opens in its own window with Anchor's icon in your accent colour. On Android the status and navigation bars take the page's background colour; the navigation bar is fixed when the app is installed, so it's light only with the theme set to Light; with Dark or System it's dark. Bookmarks open in your normal browser, so the app keeps your list.

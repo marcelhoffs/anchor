@@ -21,6 +21,12 @@
           {{end}}
         </div>
       </fieldset>
+      {{if .Brand.Accent}}{{/* Admin › Branding chose for everyone. */}}
+      <fieldset>
+        <legend>{{t "Accent colour"}}</legend>
+        <p class="hint">{{t "Your admin set the accent colour for everyone."}}</p>
+      </fieldset>
+      {{else}}
       <fieldset aria-describedby="hint-accent">
         <legend>{{t "Accent colour"}}</legend>
         <p class="hint" id="hint-accent">{{t "The colour of buttons, links and highlights."}}</p>
@@ -31,6 +37,13 @@
           {{end}}
         </div>
       </fieldset>
+      {{end}}
+      {{if .Brand.Theme}}
+      <fieldset>
+        <legend>{{t "Theme"}}</legend>
+        <p class="hint">{{t "Your admin set the theme for everyone."}}</p>
+      </fieldset>
+      {{else}}
       <fieldset aria-describedby="hint-theme">
         <legend>{{t "Theme"}}</legend>
         <p class="hint" id="hint-theme">{{t "Light, dark, or the same as your device."}}</p>
@@ -40,6 +53,7 @@
           <label class="choice"><input type="radio" name="theme" value="dark"{{if eq .Prefs.Theme "dark"}} checked{{end}}>{{t "Dark"}}</label>
         </div>
       </fieldset>
+      {{end}}
       <fieldset aria-describedby="hint-font">
         <legend>{{t "Font"}}</legend>
         <p class="hint" id="hint-font">{{t "The font for all text."}}</p>

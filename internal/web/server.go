@@ -65,6 +65,7 @@ type Server struct {
 	cer      ceremonies
 	oidc     *oidcClient // nil when single sign-on is off
 	hasUsers atomic.Bool
+	branding atomic.Pointer[brand] // nil until read; see brand
 	// Work started by a request that outlives it (see recheckInBackground).
 	background sync.WaitGroup
 
@@ -147,6 +148,7 @@ func (s *Server) Handler() http.Handler {
 		Handle("/static/*", http.StripPrefix("/static/", cacheFor(24*time.Hour, http.FileServerFS(static))))
 	r.Get("/healthz", s.healthz)
 	r.Get("/icon/{file}", s.appIcon)
+	r.Get(logoPath, s.brandLogo)
 	r.Get("/app.webmanifest", s.manifest)
 	r.Get("/sw.js", s.serviceWorker)
 	r.Get("/offline", s.offline)
@@ -244,6 +246,9 @@ func (s *Server) Handler() http.Handler {
 				r.Get("/users", s.adminUsers)
 				r.Get("/invites", s.adminInvites)
 				r.Get("/spaces", s.adminSpaces)
+				r.Get("/branding", s.adminBranding)
+				r.Post("/branding", s.adminSaveBranding)
+				r.Post("/branding/logo/delete", s.adminRemoveLogo)
 				r.Post("/users/{id}/{action}", s.adminUserAction)
 				r.Post("/invites", s.adminCreateInvite)
 				r.Post("/invites/{id}/delete", s.adminDeleteInvite)
