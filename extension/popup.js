@@ -40,6 +40,8 @@ async function start() {
     select.add(o);
   }
   select.value = last.id;
+  // Remember the fallback, so the right-click menu and the ✓ use it too.
+  if (spaceParam() !== cfg.space) await chrome.storage.local.set({ space: spaceParam() });
   $("space-field").hidden = spaces.length < 2;
   select.addEventListener("change", async () => {
     await chrome.storage.local.set({ space: spaceParam() });
@@ -245,7 +247,15 @@ $("form").addEventListener("submit", async (e) => {
     if (bookmark) {
       fill(await anchor.request("PATCH", `/bookmarks/${bookmark.id}`, { space, body }));
     } else {
-      fill(await anchor.request("POST", "/bookmarks", { space, body: { url: tab.url, ...body } }));
+      const meta = {};
+      let b = await anchor.request("POST", "/bookmarks", { space, body: { url: tab.url, ...body }, meta });
+      // 200: saved meanwhile (from the menu, or by someone in the space).
+      // Keep what was typed here rather than drop it.
+      if (meta.status === 200) {
+        if (!body.title) delete body.title;
+        b = await anchor.request("PATCH", `/bookmarks/${b.id}`, { space, body });
+      }
+      fill(b);
     }
     await chrome.storage.local.set({ space });
     mark("✓");

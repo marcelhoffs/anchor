@@ -175,5 +175,8 @@
   },
   "unfavouriteDone": {
     "message": "Verwijderd uit favorieten."
+  },
+  "errNoToken": {
+    "message": "Plak een API-token."
   }
 }

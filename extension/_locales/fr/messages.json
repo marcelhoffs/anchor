@@ -175,5 +175,8 @@
   },
   "unfavouriteDone": {
     "message": "Retiré des favoris."
+  },
+  "errNoToken": {
+    "message": "Collez un jeton d'API."
   }
 }

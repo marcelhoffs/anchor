@@ -175,5 +175,8 @@
   },
   "unfavouriteDone": {
     "message": "Quitado de favoritos."
+  },
+  "errNoToken": {
+    "message": "Pega un token de API."
   }
 }
