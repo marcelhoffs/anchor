@@ -15,14 +15,12 @@ See the extension's [privacy policy](extension-privacy.md).
 
 ## Installing
 
-The extension isn't in the browser stores yet. Each [release](https://github.com/marcelhoffs/anchor/releases) has it as `anchor-extension-<version>.zip`; one file serves all three browsers.
+- **Chrome and Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/)
 
-**Chrome and Edge.** Unzip the file into a folder you keep: the browser loads the extension from there. Open `chrome://extensions` (or `edge://extensions`), turn on *Developer mode*, choose *Load unpacked* and pick the folder. To update, replace the folder's contents with the new release and click the extension's reload button.
+Anchor has the same links under **Settings → Browser extension**. The browser keeps the extension up to date.
 
-**Firefox.** Firefox only keeps extensions signed by Mozilla. Until the extension is signed, there are two ways:
-
-- *For a try:* open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick the zip. It stays until Firefox restarts.
-- *To keep it:* Firefox Developer Edition, Nightly and ESR can install unsigned extensions. Set `xpinstall.signatures.required` to `false` in `about:config`, rename the zip to `.xpi`, then open the add-ons manager, choose *Install Add-on From File* in the gear menu and pick it.
+Each [release](https://github.com/marcelhoffs/anchor/releases) also has the extension as `anchor-extension-<version>.zip`, to install it by hand in Chrome or Edge: unzip it into a folder you keep, open `chrome://extensions` (or `edge://extensions`), turn on *Developer mode*, choose *Load unpacked* and pick the folder. To update, replace the folder's contents with the new release and click the extension's reload button.
 
 The extension needs Chrome or Edge 123, or Firefox 140, or later.
 

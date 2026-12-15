@@ -719,5 +719,9 @@
  "User choice": "Choix de l'utilisateur",
  "Your admin set the accent colour for everyone.": "Votre administrateur a défini la couleur d'accent pour tous.",
  "Your admin set the theme for everyone.": "Votre administrateur a défini le thème pour tous.",
- "Show the name next to the logo": "Afficher le nom à côté du logo"
+ "Show the name next to the logo": "Afficher le nom à côté du logo",
+ "Browser extension": "Extension de navigateur",
+ "Save the page you're on with one click, from the browser's toolbar. The Chrome version works in Edge too.": "Enregistre la page où tu es en un clic, depuis la barre d'outils du navigateur. La version Chrome fonctionne aussi dans Edge.",
+ "Available in the Chrome Web Store": "Disponible dans le Chrome Web Store",
+ "Get the add-on for Firefox": "Obtenir le module pour Firefox"
 }

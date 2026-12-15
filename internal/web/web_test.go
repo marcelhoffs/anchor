@@ -962,6 +962,28 @@ func TestFooterLinksSource(t *testing.T) {
 	}
 }
 
+func TestExtensionPage(t *testing.T) {
+	e := newEnv(t)
+	_, body, _ := e.admin().get("/settings/extension")
+	for _, want := range []string{
+		`href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc"`,
+		`href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("no %s", want)
+		}
+	}
+	badges := regexp.MustCompile(`src="(/static/badges/[^"]+)"`).FindAllStringSubmatch(body, -1)
+	if len(badges) != 2 {
+		t.Fatalf("%d badges, want 2", len(badges))
+	}
+	for _, m := range badges {
+		if code, _, _ := e.client().get(m[1]); code != http.StatusOK {
+			t.Errorf("%s: %d", m[1], code)
+		}
+	}
+}
+
 func TestFooterShowsVersion(t *testing.T) {
 	defer func(v string) { Version = v }(Version)
 	c := newEnv(t).admin()

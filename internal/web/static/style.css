@@ -882,6 +882,8 @@ code, .secret { font-family: var(--mono); font-size: 0.92em; padding: 1px 6px; b
 .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .row-wrap input:not([type="checkbox"]):not([type="file"]) { flex: 1 1 220px; width: auto; margin-top: 0; }
 .row-wrap label.check { margin: 0; }
+.store-badges { display: flex; flex-wrap: wrap; gap: 20px; }
+.store-badges a, .store-badges img { display: block; }
 /* A file box with its submit button beside it. */
 .file-row { display: flex; align-items: center; gap: 10px; }
 .file-row input[type="file"] { flex: 1 1 auto; min-width: 0; margin-top: 0; padding: 4px; color: var(--muted); font-size: var(--fs-md); cursor: pointer; }

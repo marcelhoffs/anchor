@@ -26,6 +26,10 @@ func (s *Server) renderTokens(w http.ResponseWriter, r *http.Request, status int
 	s.render(w, r, status, "tokens", d)
 }
 
+func (s *Server) extensionPage(w http.ResponseWriter, r *http.Request) {
+	s.render(w, r, http.StatusOK, "settings_extension", data{"Tab": "extension"})
+}
+
 var tokenExpiries = map[string]time.Duration{"30": 30 * 24 * time.Hour, "90": 90 * 24 * time.Hour, "365": 365 * 24 * time.Hour}
 
 func (s *Server) createToken(w http.ResponseWriter, r *http.Request) {
