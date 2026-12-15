@@ -65,6 +65,15 @@
   <img src="docs/screenshots/phone.png" width="300" alt="The bookmark list on a phone, with icon-only top bar buttons">
 </p>
 
+## Browser extension
+
+Save the page you're on to your own Anchor server, straight from the toolbar.
+
+- **Chrome and Edge**: [install from the Chrome Web Store](https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc)
+- **Firefox**: coming soon to Firefox Add-ons
+
+[Connecting it to your server](docs/extension.md) takes a minute.
+
 ## Documentation
 
 - [Deployment](docs/deployment.md): running Anchor, configuration, backups and upgrades.
