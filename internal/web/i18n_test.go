@@ -189,7 +189,7 @@ func TestEveryPageInEveryLanguage(t *testing.T) {
 	b, _ := e.store.GetBookmark(ctx, personal(e.store, uid), 1)
 
 	pages := []string{"/", "/?q=%23go", "/?q=nothing", "/?q=%21archived", "/tags", "/saved-searches", "/bookmarks/new",
-		"/bookmarks/1/edit", "/settings", "/settings/search", "/settings/security", "/settings/tokens", "/settings/data", "/spaces",
+		"/bookmarks/1/edit", "/settings", "/settings/search", "/settings/security", "/settings/tokens", "/settings/extension", "/settings/data", "/spaces",
 		spaceURL(spaces[0].ID), "/admin/", "/admin/users", "/admin/invites", "/admin/spaces", "/admin/branding",
 		"/s/" + b.ShareToken, "/no-such-page"}
 	anon := e.client()

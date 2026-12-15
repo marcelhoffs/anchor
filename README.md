@@ -70,7 +70,7 @@
 Save the page you're on to your own Anchor server, straight from the toolbar.
 
 - **Chrome and Edge**: [install from the Chrome Web Store](https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc)
-- **Firefox**: coming soon to Firefox Add-ons
+- **Firefox**: [install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/)
 
 [Connecting it to your server](docs/extension.md) takes a minute.
 
