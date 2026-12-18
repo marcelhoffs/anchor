@@ -17,6 +17,8 @@ import (
 
 	"github.com/marcelhoffs/anchor/internal/i18n"
 	"github.com/marcelhoffs/anchor/internal/store"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 )
 
 const (
@@ -136,7 +138,11 @@ func (s *Server) renderAdminBranding(w http.ResponseWriter, r *http.Request, sta
 	l := langOf(r)
 	d["AdminTab"] = "branding"
 	anyone := choice{"", l.T("User choice")}
-	d["Accents"] = append([]choice{anyone}, choices(l, store.Accents, accentLabels)...)
+	// User choice first, then the colours by name in the reader's language.
+	accents := choices(l, store.Accents, accentLabels)
+	c := collate.New(language.Make(string(l)))
+	slices.SortFunc(accents, func(a, b choice) int { return c.CompareString(a.Label, b.Label) })
+	d["Accents"] = append([]choice{anyone}, accents...)
 	d["Themes"] = []choice{anyone, {"system", l.T("System")}, {"light", l.T("Light")}, {"dark", l.T("Dark")}}
 	d["MaxLogoKB"] = maxLogo >> 10
 	s.render(w, r, status, "admin_branding", d)
