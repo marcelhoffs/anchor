@@ -338,7 +338,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) 56px
 }
 .side-link:hover { background: var(--raised); color: var(--text); }
 .side-link[aria-current="page"] { background: var(--soft); color: var(--soft-text); font-weight: var(--fw-semibold); }
-.side-link .label { flex-grow: 1; overflow-wrap: anywhere; }
+/* margin: 0 undoes the form .label's margin-bottom, which lifted the text above the icon. */
+.side-link .label { flex-grow: 1; margin: 0; overflow-wrap: anywhere; }
 .side-link .count { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 /* A tag's dot stands in for the other links' icons, in the same width. */
 .side-link .tag-dot { margin: 0 4px; }
