@@ -1,39 +1,36 @@
 {{define "title"}}{{t "Saved searches"}}{{end}}
 {{define "content"}}
-<div class="card">
-  <h1>{{t "Saved searches"}}</h1>
-  {{if .SavedSearchList}}
-  <p class="muted intro">{{t "Saved searches are listed in the sidebar and stay up to date as you add bookmarks."}}</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th scope="col">{{t "Name"}}</th><th scope="col" class="hide-sm">{{t "Query"}}</th><th scope="col"><span class="visually-hidden">{{t "Actions"}}</span></th></tr></thead>
-    <tbody>
-    {{range .SavedSearchList}}
-      <tr>
-        <td><a href="{{$.Nav.ListURL .Query}}">{{.Name}}</a></td>
-        <td class="mono hide-sm">{{.Query}}</td>
-        <td class="actions">
-          <button type="button" class="icon-btn" popovertarget="rename-search-{{.ID}}" title="{{t "Rename"}}" aria-label="{{t "Rename saved search %s" .Name}}">{{icon "pencil"}}</button>
-          <div id="rename-search-{{.ID}}" class="confirm" popover role="dialog" aria-labelledby="rename-search-{{.ID}}-title">
-            <p class="confirm-title" id="rename-search-{{.ID}}-title">{{t "Rename saved search"}}</p>
-            <form method="post" action="{{$.Nav.In (print "/saved-searches/" .ID "/rename")}}">
-              <input type="hidden" name="csrf" value="{{$.CSRF}}">
-              <label>{{t "New name for %s" .Name}} <input name="name" value="{{.Name}}" required maxlength="100"></label>
-              <div class="confirm-actions">
-                <button type="button" class="btn" popovertarget="rename-search-{{.ID}}" popovertargetaction="hide">{{t "Cancel"}}</button>
-                <button class="btn btn-primary">{{t "Rename"}}</button>
-              </div>
-            </form>
-          </div>
-          <button type="button" class="icon-btn danger" popovertarget="delete-search-{{.ID}}" aria-label="{{t "Delete saved search %s" .Name}}">{{icon "trash"}}</button>
-          {{template "confirm" dict "ID" (print "delete-search-" .ID) "Title" (t "Delete this saved search?")
-            "Text" (t "%s is removed from the sidebar. Your bookmarks aren't affected." (strong .Name)) "Action" ($.Nav.In (print "/saved-searches/" .ID "/delete")) "Button" (t "Delete saved search") "CSRF" $.CSRF}}
-        </td>
-      </tr>
-    {{end}}
-    </tbody>
-  </table>
+<div class="edit edit-new">
+  <div class="edit-head page-head">
+    <h1>{{t "Saved searches"}}</h1>
+    {{if .SavedSearchList}}<p class="muted">{{t "Saved searches are listed in the sidebar and stay up to date as you add bookmarks."}}</p>{{end}}
   </div>
+  {{if .SavedSearchList}}
+  <ul class="panel space-list row-list">
+    {{range .SavedSearchList}}
+    <li>
+      <a class="space-link" href="{{$.Nav.ListURL .Query}}">
+        {{icon "layers"}}
+        <span class="space-text"><strong>{{.Name}}</strong><span class="muted mono">{{.Query}}</span></span>
+      </a>
+      <button type="button" class="icon-btn" popovertarget="rename-search-{{.ID}}" title="{{t "Rename"}}" aria-label="{{t "Rename saved search %s" .Name}}">{{icon "pencil"}}</button>
+      <div id="rename-search-{{.ID}}" class="confirm" popover role="dialog" aria-labelledby="rename-search-{{.ID}}-title">
+        <p class="confirm-title" id="rename-search-{{.ID}}-title">{{t "Rename saved search"}}</p>
+        <form method="post" action="{{$.Nav.In (print "/saved-searches/" .ID "/rename")}}">
+          <input type="hidden" name="csrf" value="{{$.CSRF}}">
+          <label>{{t "New name for %s" .Name}} <input name="name" value="{{.Name}}" required maxlength="100"></label>
+          <div class="confirm-actions">
+            <button type="button" class="btn" popovertarget="rename-search-{{.ID}}" popovertargetaction="hide">{{t "Cancel"}}</button>
+            <button class="btn btn-primary">{{t "Rename"}}</button>
+          </div>
+        </form>
+      </div>
+      <button type="button" class="icon-btn row-delete" popovertarget="delete-search-{{.ID}}" title="{{t "Delete"}}" aria-label="{{t "Delete saved search %s" .Name}}">{{icon "trash"}}</button>
+      {{template "confirm" dict "ID" (print "delete-search-" .ID) "Title" (t "Delete this saved search?")
+        "Text" (t "%s is removed from the sidebar. Your bookmarks aren't affected." (strong .Name)) "Action" ($.Nav.In (print "/saved-searches/" .ID "/delete")) "Button" (t "Delete saved search") "CSRF" $.CSRF}}
+    </li>
+    {{end}}
+  </ul>
   {{else}}
   <div class="empty-state">
     <span class="badge-icon">{{icon "layers"}}</span>
