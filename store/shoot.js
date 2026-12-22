@@ -40,7 +40,7 @@ const png = (file) => "data:image/png;base64," + fs.readFileSync(file).toString(
   await Promise.all([page.waitForNavigation(), page.click('form[action="/login"] button')]);
   await page.goto(BASE + "/settings/tokens");
   await page.type('input[name="name"]', "Chrome");
-  await Promise.all([page.waitForNavigation(), page.click('form[action="/settings/tokens"] button')]);
+  await Promise.all([page.waitForNavigation(), page.click('form[action="/settings/tokens"] .btn-primary')]);
   const token = await page.$eval("#new-token-value", (e) => e.value);
   const api = (method, path, body) => page.evaluate(async (BASE, token, method, path, body) => {
     const r = await fetch(BASE + "/api/v1" + path, {
@@ -73,6 +73,8 @@ const png = (file) => "data:image/png;base64," + fs.readFileSync(file).toString(
     document.getElementById("message").textContent = "Connected to anchor.example.com as emma.";
     document.getElementById("shortcut").textContent = "Keyboard shortcut: Alt+Shift+A opens the popup.";
   });
+  await opts.mouse.move(0, 0);
+  await sleep(300);
   await opts.screenshot({ path: OUT + "/3-settings.png" });
 
   // The popup over a page, rendered at 2x so it stays sharp.
@@ -111,9 +113,11 @@ const png = (file) => "data:image/png;base64," + fs.readFileSync(file).toString(
 
   pop = await popup();
   await pop.click("#favourite");
-  await pop.waitForFunction(() => /favourites/.test(document.getElementById("message").textContent));
-  await pop.$eval("#message", (e) => (e.hidden = true));
-  await pop.$eval("#tag-input", (e) => e.blur());
+  await pop.waitForFunction(() => /favourites/.test(document.getElementById("state").textContent));
+  await pop.reload(); // as it opens on a saved page, without "Added to favourites"
+  await pop.waitForFunction(() => !document.getElementById("form").hidden && !document.body.hasAttribute("aria-busy"));
+  await pop.mouse.move(0, 0);
+  await pop.evaluate(() => document.activeElement.blur());
   await shootPopup(pop, OUT + "/popup-saved.png");
 
   // Compose: a mock toolbar with the address and the Anchor button, the
