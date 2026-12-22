@@ -1,71 +1,100 @@
 {{define "title"}}{{if .Bookmark}}{{t "Edit bookmark"}}{{else}}{{t "Add bookmark"}}{{end}}{{end}}
 {{define "content"}}
-<div class="card">
-  <h1>{{if .Bookmark}}{{t "Edit bookmark"}}{{else}}{{t "Add bookmark"}}{{end}}</h1>
-  {{if and (not .Bookmark) .Nav.Spaces}}<p class="muted intro">{{t "Saving to %s. Switch spaces in the top bar to save somewhere else." (strong .TargetName)}}</p>{{end}}
-  <form method="post" action="{{if .Bookmark}}/bookmarks/{{.Bookmark.ID}}{{else}}/bookmarks{{end}}">
+<div class="edit{{if not .Bookmark}} edit-new{{end}}">
+  <div class="edit-head">
+    <h1>{{if .Bookmark}}{{t "Edit bookmark"}}{{else}}{{t "Add bookmark"}}{{end}}</h1>
+    {{with .Bookmark}}<a class="edit-site" href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{if .FaviconID}}<img src="/favicons/{{.FaviconID}}" alt="" width="16" height="16">{{else}}{{icon "link" "sm"}}{{end}}<span class="domain">{{.Domain}}</span></a>
+    {{else}}{{if .Nav.Spaces}}<p class="muted">{{t "Saving to %s. Switch spaces in the top bar to save somewhere else." (strong .TargetName)}}</p>{{end}}{{end}}
+  </div>
+  <form class="panel fields edit-form" method="post" action="{{if .Bookmark}}/bookmarks/{{.Bookmark.ID}}{{else}}/bookmarks{{end}}">
     <input type="hidden" name="csrf" value="{{.CSRF}}">
     {{if not .Bookmark}}<input type="hidden" name="space" value="{{.Target}}">{{end}}
     <input type="hidden" name="next" value="{{.Next}}">
-    <label>{{t "URL"}} <input type="url" name="url" value="{{.URL}}" required{{if not .Bookmark}} autofocus{{end}} inputmode="url" placeholder="https://"></label>
-    <label>{{t "Title"}} <input name="title" value="{{.BTitle}}" maxlength="1000"></label>
-    <label>{{t "Description"}} <textarea name="description" rows="2" maxlength="10000">{{.Description}}</textarea></label>
-    <div class="field">
-      <label for="tags">{{t "Tags"}}</label>
-      <div class="combo">
-        {{/* Password managers ignore autocomplete="off". Bitwarden also ignores data-bwignore but
-             skips search fields; the data-*ignore attributes keep the others out. */}}
-        <input type="search" id="tags" name="tags" value="{{.TagText}}" placeholder="{{t "home lab, go, reading"}}" autocapitalize="none" spellcheck="false"
-          autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tag-suggestions"
-          aria-describedby="tags-hint" data-tags="{{.TagNames}}" data-colors="{{.TagColors}}" data-remove="{{t "Remove tag %s"}}">
-        <ul id="tag-suggestions" class="suggestions" role="listbox" aria-label="{{t "Matching tags"}}" hidden></ul>
-      </div>
-      <span class="hint" id="tags-hint">{{t "Separate tags with commas. Only tags you've created can be used; add new ones under %s." (link "/tags" (t "Tags"))}}</span>
+    <div class="setting">
+      <label class="setting-name" for="url">{{t "URL"}}</label>
+      <input type="url" id="url" name="url" value="{{.URL}}" required{{if not .Bookmark}} autofocus{{end}} inputmode="url" placeholder="https://">
     </div>
-    <label>{{t "Notes"}} <textarea name="notes" rows="5">{{.Notes}}</textarea></label>
-    <label class="check"><input type="checkbox" class="switch" name="favourite" value="1"{{if .Favourite}} checked{{end}}> {{t "Favourite"}}</label>
-    <div class="form-actions">
-      <button class="btn btn-primary">{{t "Save bookmark"}}</button>
-      <a class="btn" href="{{.Next}}">{{t "Cancel"}}</a>
+    <div class="setting">
+      <label class="setting-name" for="title">{{t "Title"}}</label>
+      <div>
+        <input id="title" name="title" value="{{.BTitle}}" maxlength="1000"{{if not .Bookmark}} aria-describedby="title-hint"{{end}}>
+        {{if not .Bookmark}}<span class="hint" id="title-hint">{{t "Anchor fills in an empty title or description, and the site's icon, from the page itself."}}</span>{{end}}
+      </div>
+    </div>
+    <div class="setting">
+      <label class="setting-name" for="description">{{t "Description"}}</label>
+      <textarea id="description" name="description" rows="2" maxlength="10000">{{.Description}}</textarea>
+    </div>
+    <div class="setting">
+      <label class="setting-name" for="tags">{{t "Tags"}}</label>
+      <div>
+        <div class="combo">
+          {{/* Password managers ignore autocomplete="off". Bitwarden also ignores data-bwignore but
+               skips search fields; the data-*ignore attributes keep the others out. */}}
+          <input type="search" id="tags" name="tags" value="{{.TagText}}" placeholder="{{t "home lab, go, reading"}}" autocapitalize="none" spellcheck="false"
+            autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tag-suggestions"
+            aria-describedby="tags-hint" data-tags="{{.TagNames}}" data-colors="{{.TagColors}}" data-remove="{{t "Remove tag %s"}}">
+          <ul id="tag-suggestions" class="suggestions" role="listbox" aria-label="{{t "Matching tags"}}" hidden></ul>
+        </div>
+        <span class="hint" id="tags-hint">{{t "Separate tags with commas. Only tags you've created can be used; add new ones under %s." (link "/tags" (t "Tags"))}}</span>
+      </div>
+    </div>
+    <div class="setting">
+      <label class="setting-name" for="notes">{{t "Notes"}}</label>
+      <textarea id="notes" name="notes" rows="5">{{.Notes}}</textarea>
+    </div>
+    <div class="setting">
+      <label class="setting-name" for="favourite">{{t "Favourite"}}</label>
+      <input type="checkbox" class="switch" id="favourite" name="favourite" value="1"{{if .Favourite}} checked{{end}}>
+    </div>
+    <div class="setting-actions">
+      <div class="edit-actions">
+        <button class="btn btn-primary">{{t "Save bookmark"}}</button>
+        <a class="btn" href="{{.Next}}">{{t "Cancel"}}</a>
+        {{if .Bookmark}}<button type="button" class="btn btn-danger" popovertarget="delete-bookmark">{{icon "trash" "sm"}}{{t "Delete bookmark"}}</button>{{end}}
+      </div>
     </div>
   </form>
   {{with .Bookmark}}
-  <section class="edit-extra" aria-labelledby="sharing">
-    <h2 id="sharing">{{t "Sharing"}}</h2>
-    {{if .IsShared}}
-    <p class="muted">{{t "Anyone with this link can see the title, link and description. Notes and tags stay private."}}</p>
-    <input class="mono" readonly value="{{$.ShareURL}}" aria-label="{{t "Public link"}}">
-    <form method="post" action="/bookmarks/{{.ID}}/share" class="form-actions">
-      <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
-      <input type="hidden" name="on" value="0">
-      <a class="btn" href="{{$.ShareURL}}" target="_blank" rel="noopener">{{icon "link" "sm"}}{{t "Open public page"}}</a>
-      <button class="btn btn-danger">{{t "Stop sharing"}}</button>
-    </form>
-    {{else}}
-    <p class="muted">{{t "Make a public link to this bookmark's title, link and description. Notes and tags stay private."}}</p>
-    <form method="post" action="/bookmarks/{{.ID}}/share">
-      <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
-      <input type="hidden" name="on" value="1">
-      <button class="btn">{{icon "link" "sm"}}{{t "Create public link"}}</button>
-    </form>
-    {{end}}
-  </section>
-  <section class="edit-extra" aria-labelledby="page-details">
-    <h2 id="page-details">{{t "Page details"}}</h2>
-    <p class="muted">
-      {{if eq .FetchStatus "pending"}}{{t "Fetching the page's title, description and icon. Empty fields are filled in when it's done."}}
-      {{else if eq .FetchStatus "failed"}}{{t "The page couldn't be fetched, so empty fields stay empty."}}
-      {{else}}{{t "Anchor fills in an empty title or description, and the site's icon, from the page itself."}}{{end}}
-    </p>
-    {{if ne .FetchStatus "pending"}}
-    <form method="post" action="/bookmarks/{{.ID}}/refetch">
-      <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
-      <button class="btn">{{icon "refresh" "sm"}}{{t "Fetch again"}}</button>
-    </form>
-    {{end}}
-  </section>
-  <div class="danger-zone">
-    <button type="button" class="btn btn-danger" popovertarget="delete-bookmark">{{icon "trash" "sm"}}{{t "Delete bookmark"}}</button>
+  <div class="edit-side">
+    <section class="panel" aria-labelledby="sharing">
+      <h2 id="sharing">{{t "Sharing"}}</h2>
+      {{if .IsShared}}
+      <p class="muted">{{t "Anyone with this link can see the title, link and description. Notes and tags stay private."}}</p>
+      <div class="copy-row">
+        <input id="share-url" class="secret-field" readonly value="{{$.ShareURL}}" aria-label="{{t "Public link"}}">
+        <button type="button" class="btn" data-copy="share-url" data-copied="{{t "Copied"}}" title="{{t "Copy link"}}" aria-label="{{t "Copy link"}}" hidden>{{icon "copy" "sm"}}</button>
+        <span class="copy-status" role="status" data-copy-status></span>
+      </div>
+      <form method="post" action="/bookmarks/{{.ID}}/share" class="form-actions">
+        <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
+        <input type="hidden" name="on" value="0">
+        <a class="btn" href="{{$.ShareURL}}" target="_blank" rel="noopener">{{icon "link" "sm"}}{{t "Open public page"}}</a>
+        <button class="btn btn-danger">{{t "Stop sharing"}}</button>
+      </form>
+      {{else}}
+      <p class="muted">{{t "Make a public link to this bookmark's title, link and description. Notes and tags stay private."}}</p>
+      <form method="post" action="/bookmarks/{{.ID}}/share">
+        <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
+        <input type="hidden" name="on" value="1">
+        <button class="btn">{{icon "link" "sm"}}{{t "Create public link"}}</button>
+      </form>
+      {{end}}
+    </section>
+    <section class="panel" aria-labelledby="page-details">
+      <h2 id="page-details">{{t "Page details"}}</h2>
+      <p class="muted">
+        {{if eq .FetchStatus "pending"}}{{t "Fetching the page's title, description and icon. Empty fields are filled in when it's done."}}
+        {{else if eq .FetchStatus "failed"}}{{t "The page couldn't be fetched, so empty fields stay empty."}}
+        {{else}}{{t "Anchor fills in an empty title or description, and the site's icon, from the page itself."}}{{end}}
+      </p>
+      {{if ne .FetchStatus "pending"}}
+      <form method="post" action="/bookmarks/{{.ID}}/refetch">
+        <input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="next" value="{{$.Next}}">
+        <button class="btn">{{icon "refresh" "sm"}}{{t "Fetch again"}}</button>
+      </form>
+      {{end}}
+    </section>
   </div>
   <div id="delete-bookmark" class="confirm" popover role="dialog" aria-labelledby="delete-bookmark-title">
     <p class="confirm-title" id="delete-bookmark-title">{{t "Delete this bookmark?"}}</p>
@@ -80,4 +109,4 @@
   {{end}}
 </div>
 {{end}}
-{{define "scripts"}}<script src="{{asset "tags.js"}}"></script>{{end}}
+{{define "scripts"}}<script src="{{asset "tags.js"}}"></script>{{if .Bookmark}}<script src="{{asset "copy.js"}}"></script>{{end}}{{end}}
