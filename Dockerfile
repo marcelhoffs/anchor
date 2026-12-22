@@ -1,6 +1,6 @@
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 ARG TARGETOS TARGETARCH
-# The release tag (v1.2.3), shown in the footer; "dev" for other builds.
+# The release tag (v1.2.3), shown in Settings › About; "dev" for other builds.
 ARG VERSION=dev
 WORKDIR /src
 COPY go.mod go.sum ./

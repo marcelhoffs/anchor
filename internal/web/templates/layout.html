@@ -82,9 +82,6 @@
 <main>{{template "main" .}}</main>
 {{/* menus.js shows what's marked data-toast here. Without it they stay in the page. */}}
 <div class="toasts" popover="manual" aria-live="polite"></div>
-<footer class="foot">
-  {{t "Anchor %s is free software under the %s" (versionLink) (licenseLink)}} · <a href="{{sourceURL}}" target="_blank" rel="noopener">{{t "Source code"}}</a>
-</footer>
 <script src="{{asset "menus.js"}}"></script>
 {{block "scripts" .}}{{end}}
 </body>
@@ -109,6 +106,7 @@
     <a class="side-link" href="/settings/tokens"{{if eq .Tab "tokens"}} aria-current="page"{{end}}>{{icon "key" "sm"}}{{t "API tokens"}}</a>
     <a class="side-link" href="/settings/extension"{{if eq .Tab "extension"}} aria-current="page"{{end}}>{{icon "puzzle" "sm"}}{{t "Browser extension"}}</a>
     <a class="side-link" href="/settings/data"{{if eq .Tab "data"}} aria-current="page"{{end}}>{{icon "arrow-down-up" "sm"}}{{t "Import & export"}}</a>
+    <a class="side-link" href="/settings/about"{{if eq .Tab "about"}} aria-current="page"{{end}}>{{icon "info" "sm"}}{{t "About"}}</a>
   </nav>
 </div>
 {{end}}

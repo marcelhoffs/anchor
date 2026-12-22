@@ -50,7 +50,7 @@ docker build --build-arg VERSION=$(git describe --tags) -t ghcr.io/marcelhoffs/a
 docker compose up -d
 ```
 
-The compose file only names the image; building it under that name makes `docker compose up` use yours. Don't run `docker compose pull` then, or it replaces yours with the published one. Without `--build-arg VERSION=…`, the footer shows the version as `dev`.
+The compose file only names the image; building it under that name makes `docker compose up` use yours. Don't run `docker compose pull` then, or it replaces yours with the published one. Without `--build-arg VERSION=…`, Settings › About shows the version as `dev`.
 
 ### What you get
 
@@ -58,7 +58,7 @@ Anchor listens on port 8080. The compose file keeps the database in the named vo
 
 `.env.example` starts from the secure choices: two-factor authentication required for everyone, page details fetched from public addresses only, no public icon services, and signup closed (the built-in default). Loosen them in `.env` only when you need to; [Configuration](#configuration) explains each.
 
-The image has a health check (`anchor healthcheck`, which asks the local server's `/healthz`), so `docker ps` shows whether Anchor is up. `docker compose exec anchor /anchor version` prints the version it runs, which the page footer shows too.
+The image has a health check (`anchor healthcheck`, which asks the local server's `/healthz`), so `docker ps` shows whether Anchor is up. `docker compose exec anchor /anchor version` prints the version it runs, which Settings › About shows too.
 
 ## The first account
 

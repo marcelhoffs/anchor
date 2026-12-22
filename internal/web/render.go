@@ -28,7 +28,7 @@ import (
 
 type pageTemplate = *template.Template
 
-// sourceURL is where the footer sends people for Anchor's source. The AGPL
+// sourceURL is where Settings › About sends people for Anchor's source. The AGPL
 // asks whoever runs a changed version as a service to offer its source to
 // its users: a fork points this at its own repository.
 const sourceURL = "https://github.com/marcelhoffs/anchor"
@@ -54,17 +54,8 @@ var funcs = template.FuncMap{
 	"sourceURL":  func() string { return sourceURL },
 	"version":    func() string { return Version },
 	"releaseURL": releaseURL,
-	// The footer's links, as values for its translated sentence. Like the
-	// footer's other link, they open in a new tab.
-	"versionLink": func() template.HTML {
-		if u := releaseURL(); u != "" {
-			return template.HTML(`<a href="` + html.EscapeString(u) + `" target="_blank" rel="noopener">` + html.EscapeString(Version) + `</a>`)
-		}
-		return template.HTML(html.EscapeString(Version))
-	},
-	"licenseLink": func() template.HTML {
-		return template.HTML(`<a href="` + sourceURL + `/blob/main/LICENSE" target="_blank" rel="license noopener">AGPL-3.0</a>`)
-	},
+	// The source's address as the About page shows it.
+	"sourceName":        func() string { return strings.TrimPrefix(sourceURL, "https://") },
 	"dict":              dict,
 	"options":           options,
 	"picked":            picked,
@@ -212,7 +203,7 @@ var secretPages = map[string]bool{"admin_secret": true, "recovery_codes": true, 
 // managePages are settings, admin and spaces pages: their top bar has a
 // way back to the bookmarks, without the space switcher or Add bookmark.
 var managePages = map[string]bool{
-	"settings": true, "settings_search": true, "settings_extension": true, "security": true, "totp_setup": true, "recovery_codes": true, "tokens": true, "data": true,
+	"settings": true, "settings_search": true, "settings_extension": true, "settings_about": true, "security": true, "totp_setup": true, "recovery_codes": true, "tokens": true, "data": true,
 	"spaces": true, "space": true,
 	"admin_settings": true, "admin_users": true, "admin_invites": true, "admin_spaces": true, "admin_secret": true, "admin_branding": true,
 }

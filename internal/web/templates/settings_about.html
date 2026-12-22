@@ -1,0 +1,26 @@
+{{define "title"}}{{t "About"}}{{end}}
+{{define "content"}}
+<div class="manage">
+  {{template "settings-nav" .}}
+  <div class="manage-body">
+    <section class="panel" aria-labelledby="about">
+      <h2 id="about">{{t "About"}}</h2>
+      <dl class="facts">
+        <div class="setting">
+          <dt class="setting-name">{{t "Version"}}</dt>
+          <dd>{{if releaseURL}}<a href="{{releaseURL}}" target="_blank" rel="noopener">{{version}}</a>{{else}}{{version}}{{end}}</dd>
+        </div>
+        <div class="setting">
+          <dt class="setting-name">{{t "License"}}</dt>
+          <dd><a href="{{sourceURL}}/blob/main/LICENSE" target="_blank" rel="license noopener">GNU Affero General Public License v3.0</a>
+            <p class="hint">{{t "Anchor is free software: you may use, change and share it."}}</p></dd>
+        </div>
+        <div class="setting">
+          <dt class="setting-name">{{t "Source code"}}</dt>
+          <dd><a href="{{sourceURL}}" target="_blank" rel="noopener">{{sourceName}}</a></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+{{end}}
