@@ -269,7 +269,6 @@ html { scroll-padding-top: var(--top-h); }
 /* The settings, admin and spaces pages' way back, where the space was. */
 .top-back { margin-left: 16px; color: var(--muted); text-decoration: none; }
 .top-back:hover { color: var(--text); }
-.space-pick { margin-bottom: 8px; }
 .space-ctl {
   display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; min-width: 0;
   border-radius: var(--radius); color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-semibold);
@@ -681,13 +680,9 @@ input.switch::before {
 }
 input.switch:checked { background: var(--accent); }
 input.switch:checked::before { transform: translateX(16px); background: var(--on-accent); }
-/* Under a setting's name the toggle's text explains it, like a hint. */
-fieldset > label.check:has(.switch) { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { input.switch, input.switch::before { transition: none; } }
 .form-narrow { max-width: 400px; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
-/* Save buttons sit the fieldset's 20px below the last setting, as on Settings. */
-fieldset + .form-actions { margin-top: 0; }
 .mono { font-family: var(--mono); font-size: var(--fs-sm); }
 .edit-extra { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
 .edit-extra h2 { margin-bottom: 4px; }
@@ -723,7 +718,7 @@ legend + .hint { margin: -6px 0 10px; }
 .space-cell > * { display: inline-flex; align-items: center; gap: 8px; }
 .space-cell .icon { flex-shrink: 0; color: var(--muted); }
 /* The accents: each tile a tiny page in its own colours (see :root). */
-.accent-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.accent-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 440px; }
 .accent-choice {
   position: relative; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 6px 6px 8px;
   border: 1px solid var(--border); border-radius: var(--radius); font-size: var(--fs-sm); font-weight: var(--fw-medium); text-align: center; cursor: pointer;
@@ -869,10 +864,81 @@ td.actions { text-align: right; white-space: nowrap; }
 
 /* Settings and admin */
 .wide-card { max-width: 960px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: -4px 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-.tabs a { padding: 6px 12px; border-radius: 8px; color: var(--muted); font-size: var(--fs-md); font-weight: var(--fw-medium); text-decoration: none; }
-.tabs a:hover { background: var(--raised); color: var(--text); }
-.tabs a[aria-current="page"] { background: var(--soft); color: var(--soft-text); font-weight: var(--fw-semibold); }
+/* The menu (settings-nav, admin-nav) sits where the bookmark list has its
+   sidebar, on the side the user chose, and stays in view beside a long page. */
+.manage { display: grid; grid-template-columns: 216px minmax(0, 1fr); align-items: start; gap: 32px; }
+.manage-nav { position: sticky; top: calc(var(--top-h) + 28px); }
+:root[data-sidebar="right"] .manage { grid-template-columns: minmax(0, 1fr) 216px; }
+:root[data-sidebar="right"] .manage-nav { order: 2; }
+.manage-nav h1 { margin: 0 12px 14px; }
+.manage-nav nav { display: flex; flex-direction: column; gap: 2px; }
+.manage-body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.manage-body > :is(.notice, .error) { width: 100%; margin: 0; }
+.panel { padding: 24px 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow); }
+.panel h2 { font-size: var(--fs-xl); }
+.panel h2 + .muted, .fold > .muted { max-width: 70ch; margin-top: 4px; }
+.panel > .muted:not(:last-child) { margin-bottom: 16px; }
+.panel > .muted:has(+ form > .setting) { margin-bottom: 6px; }
+/* The cells' own padding hangs outside, so their text lines up with the heading. */
+.panel .table-wrap { margin: 0 -12px; }
+.panel section + section { margin-top: 28px; }
+/* A setting: its name and what it does, then the control. The controls of a
+   page all start on the same line, and so does the button that saves them. */
+.setting, .setting-actions { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 8px 32px; }
+.setting { align-items: start; padding: 18px 0; }
+.setting + .setting, .setting-group + .setting { border-top: 1px solid var(--border); }
+form.panel > .setting:only-of-type { padding: 0; }
+.setting > :not(.picker) { min-width: 0; }
+.setting-name { display: block; margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.setting-text .hint { margin-top: 2px; }
+.setting > .setting-name, .setting-text:not(:has(.hint)):has(+ .choices) { line-height: 40px; } /* beside a button or field */
+.setting > .picker { justify-self: start; }
+.setting input:not([type="checkbox"]):not([type="radio"]) { max-width: 440px; margin-top: 0; }
+/* A form to fill in, not a list of settings: its fields sit closer, without lines. */
+.fields .setting { padding: 7px 0; border: 0; }
+.setting input[type="file"] { padding: 4px; color: var(--muted); font-size: var(--fs-md); cursor: pointer; }
+.setting label.check { min-height: 24px; margin: 0; }
+.setting-group { min-width: 0; margin: 0; }
+.setting-actions { padding-top: 6px; }
+.setting-actions > .btn { grid-column: 2; justify-self: start; max-width: 100%; white-space: normal; }
+.setting-stack { display: flex; flex-direction: column; gap: 14px; }
+.logo-now { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.logo-now .brand-mark { width: 48px; height: 48px; }
+.logo-now .brand-mark.brand-logo { width: auto; height: 40px; max-width: 240px; }
+.panel td.actions .link-btn { min-height: 32px; padding: 0 8px; margin-right: -8px; }
+@media (max-width: 899px) {
+  .manage, :root[data-sidebar="right"] .manage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .manage-nav, :root[data-sidebar="right"] .manage-nav { position: static; order: 0; min-width: 0; }
+  .manage-nav h1 { margin: 0 0 10px; }
+  /* One row that scrolls to the screen's edges; menus.js brings the current page into view. */
+  .manage-nav nav {
+    flex-direction: row; gap: 4px; margin: 0 calc(-1 * var(--gutter-right)) 0 calc(-1 * var(--gutter-left)); padding: 3px var(--gutter-right) 3px var(--gutter-left);
+    overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--gutter-left), #000 calc(100% - 40px), transparent);
+  }
+  .manage-nav .side-link { flex-shrink: 0; min-height: 40px; white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  .panel { padding: 20px; }
+  .setting, .setting-actions { grid-template-columns: minmax(0, 1fr); }
+  .setting { gap: 10px; padding: 16px 0; }
+  .setting > .setting-name, .setting-text:not(:has(.hint)):has(+ .choices) { line-height: inherit; }
+  .setting input:not([type="checkbox"]):not([type="radio"]) { max-width: none; }
+  .setting-actions > .btn { grid-column: 1; }
+  /* A table's rows become blocks: the first cell with the row's action
+     beside it, then the other cells, each after its column's name. */
+  .panel .table-wrap:has(.stack) { margin: 0; }
+  .stack, .stack tbody { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .stack tbody tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  .stack tbody tr:hover, .stack tbody tr:active { background: none; }
+  .stack td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .stack td.actions { grid-area: 1 / 2; }
+  .stack td.actions .link-btn { min-height: 40px; }
+  .stack td[data-label] { display: flow-root; grid-column: 1 / -1; padding-left: 124px; font-size: var(--fs-sm); }
+  .stack td[data-label]::before { content: attr(data-label); float: left; width: 116px; margin-left: -124px; color: var(--muted); }
+}
 .badge.on { border-color: transparent; background: var(--soft); color: var(--soft-text); }
 .badge.danger { border-color: var(--danger); color: var(--danger); }
 /* An import's outcome: it worked, worked but skipped some, or failed. */
@@ -895,6 +961,8 @@ input[type="file"]::file-selector-button {
 }
 input[type="file"]::file-selector-button:hover { border-color: var(--accent); }
 fieldset[disabled] { opacity: 0.6; }
+.options { display: flex; flex-direction: column; gap: 14px; }
+.options .option { margin: 0; }
 .option { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-weight: 400; }
 .option:last-child { margin-bottom: 0; }
 .option input { margin-top: 3px; }
@@ -911,7 +979,7 @@ fieldset[disabled] { opacity: 0.6; }
 .keys { margin-top: 10px; }
 .keys li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--fs-md); }
 .add-passkey { margin-top: 12px; flex-wrap: wrap; }
-.add-passkey input { flex: 1 1 200px; width: auto; }
+.add-passkey input { flex: 1 1 200px; width: auto; min-width: 0; }
 .method .error { margin: 10px 0 0; }
 
 .steps { margin: 0 0 20px; padding-left: 20px; }
@@ -929,13 +997,13 @@ fieldset[disabled] { opacity: 0.6; }
 .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
 .verify-cancel { margin-top: 16px; text-align: center; font-size: var(--fs-md); color: var(--muted); }
 
-.reveal { padding: 16px; border-radius: var(--radius); background: var(--soft); margin-bottom: 24px; }
+.reveal { background: var(--soft); }
 .reveal h2 { color: var(--soft-text); }
 .reveal .muted { margin-bottom: 10px; }
 :where(.secret-field) { font-family: var(--mono); font-size: var(--fs-md); }
 /* A once-shown value with its copy button (copy.js); the status announces "Copied". */
 .copy-row { display: flex; align-items: center; gap: 8px; }
-.copy-row .secret-field { flex: 1; min-width: 0; }
+.copy-row .secret-field { flex: 1; min-width: 0; margin-top: 0; }
 .copy-status { font-size: var(--fs-sm); color: var(--muted); }
 
 .jobs { margin: 0; padding: 0; list-style: none; }
@@ -945,10 +1013,10 @@ fieldset[disabled] { opacity: 0.6; }
 .jobs .muted { font-size: var(--fs-md); }
 progress { width: 100%; height: 8px; margin: 6px 0; accent-color: var(--accent); }
 
-.stats { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.stats li { display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
-.stat { font-size: var(--fs-3xl); font-weight: var(--fw-semibold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.stats .muted { font-size: var(--fs-sm); }
+/* The server's totals, on one line above the users. */
+.stats { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 12px; padding: 0; list-style: none; font-size: var(--fs-md); }
+.stats li { display: flex; align-items: baseline; gap: 6px; }
+.stat { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
 /* A table row's action menu is a popover: it sits in the top layer, so the
    table's scroll box can't clip it. It opens under its button where CSS
    anchor positioning is supported, and centred otherwise. */
@@ -991,7 +1059,7 @@ progress { width: 100%; height: 8px; margin: 6px 0; accent-color: var(--accent);
    :where() keeps the first rule weak, so the coloured buttons' rules win. */
 html { -webkit-tap-highlight-color: transparent; }
 .btn:not(:where([aria-disabled="true"])):active, .icon-btn:active, .top-ctl:active, .side-link:active,
-.menu a:active, .menu button:active, .tabs a:active, .picker-option:active, tbody tr:active {
+.menu a:active, .menu button:active, .picker-option:active, tbody tr:active {
   background: var(--raised); color: var(--text);
 }
 .btn-primary:active, .top-primary:active { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--on-accent); }

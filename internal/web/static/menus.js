@@ -86,5 +86,13 @@
     open.querySelector("summary").focus();
   });
 
+  // On a narrow screen the settings and admin menu is one scrolling row:
+  // start it at the current page.
+  var here = document.querySelector(".manage-nav [aria-current]");
+  if (here) {
+    var strip = here.parentElement;
+    strip.scrollLeft = here.offsetLeft - strip.offsetLeft - (strip.clientWidth - here.offsetWidth) / 2;
+  }
+
   showToasts();
 })();

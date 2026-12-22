@@ -212,7 +212,7 @@ var secretPages = map[string]bool{"admin_secret": true, "recovery_codes": true, 
 // managePages are settings, admin and spaces pages: their top bar has a
 // way back to the bookmarks, without the space switcher or Add bookmark.
 var managePages = map[string]bool{
-	"settings": true, "settings_search": true, "security": true, "totp_setup": true, "recovery_codes": true, "tokens": true, "data": true,
+	"settings": true, "settings_search": true, "settings_extension": true, "security": true, "totp_setup": true, "recovery_codes": true, "tokens": true, "data": true,
 	"spaces": true, "space": true,
 	"admin_settings": true, "admin_users": true, "admin_invites": true, "admin_spaces": true, "admin_secret": true, "admin_branding": true,
 }

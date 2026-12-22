@@ -1,46 +1,50 @@
 {{define "title"}}{{t "Admin"}} · {{t "Security"}}{{end}}
 {{define "content"}}
-<div class="card wide-card">
-  <h1>{{t "Admin"}}</h1>
+<div class="manage">
   {{template "admin-nav" .}}
-
-  <form method="post" action="/admin/settings" data-save>
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <section aria-labelledby="signup">
-      <h2 id="signup">{{t "Sign-up"}}</h2>
-      {{if .SignupFromEnv}}<p class="muted">{{t "Set to %s by %s; change it there." (strong .SignupMode) (code "ANCHOR_SIGNUP")}}</p>{{end}}
-      <fieldset{{if .SignupFromEnv}} disabled{{end}}>
-        <legend class="visually-hidden">{{t "Who can create an account"}}</legend>
-        <label class="option"><input type="radio" name="signup" value="closed"{{if eq .SignupMode "closed"}} checked{{end}}>
-          <span><strong>{{t "Closed"}}</strong><span class="hint">{{t "Nobody new can create an account."}}</span></span></label>
-        <label class="option"><input type="radio" name="signup" value="invite"{{if eq .SignupMode "invite"}} checked{{end}}>
-          <span><strong>{{t "Invite only"}}</strong><span class="hint">{{t "People sign up with a single-use invite link."}}</span></span></label>
-        <label class="option"><input type="radio" name="signup" value="open"{{if eq .SignupMode "open"}} checked{{end}}>
-          <span><strong>{{t "Open"}}</strong><span class="hint">{{t "Anyone who can reach this Anchor can create an account."}}</span></span></label>
-      </fieldset>
+  <div class="manage-body">
+    <section class="panel" aria-labelledby="security">
+      <h2 id="security">{{t "Security"}}</h2>
+      <form method="post" action="/admin/settings" data-save>
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <fieldset class="setting-group"{{if .SignupFromEnv}} disabled{{end}}>
+          <legend class="visually-hidden">{{t "Who can create an account"}}</legend>
+          <div class="setting">
+            <div class="setting-text">
+              <span class="setting-name">{{t "Sign-up"}}</span>
+              <p class="hint">{{if .SignupFromEnv}}{{t "Set to %s by %s; change it there." (strong .SignupMode) (code "ANCHOR_SIGNUP")}}{{else}}{{t "Who can create an account"}}{{end}}</p>
+            </div>
+            <div class="options">
+              <label class="option"><input type="radio" name="signup" value="closed"{{if eq .SignupMode "closed"}} checked{{end}}>
+                <span><strong>{{t "Closed"}}</strong><span class="hint">{{t "Nobody new can create an account."}}</span></span></label>
+              <label class="option"><input type="radio" name="signup" value="invite"{{if eq .SignupMode "invite"}} checked{{end}}>
+                <span><strong>{{t "Invite only"}}</strong><span class="hint">{{t "People sign up with a single-use invite link."}}</span></span></label>
+              <label class="option"><input type="radio" name="signup" value="open"{{if eq .SignupMode "open"}} checked{{end}}>
+                <span><strong>{{t "Open"}}</strong><span class="hint">{{t "Anyone who can reach this Anchor can create an account."}}</span></span></label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="setting" role="group" aria-labelledby="name-2fa">
+          <div class="setting-text">
+            <span class="setting-name" id="name-2fa">{{t "Two-factor authentication"}}</span>
+            {{if .Require2FAFromEnv}}<p class="hint">{{t "Set by %s; change it there." (code "ANCHOR_REQUIRE_2FA")}}</p>{{end}}
+          </div>
+          <label class="check"><input type="checkbox" class="switch" name="require_2fa" value="1"{{if .Require2FA}} checked{{end}}{{if .Require2FAFromEnv}} disabled{{end}}>
+            {{t "Require every user to set up two-factor authentication"}}</label>
+        </div>
+        {{with .SSO}}
+        <div class="setting" role="group" aria-labelledby="name-sso-logout">
+          <div class="setting-text">
+            <span class="setting-name" id="name-sso-logout">{{t "Sign-out"}}</span>
+          </div>
+          <label class="check"><input type="checkbox" class="switch" name="sso_logout" value="1"{{if $.SSOLogout}} checked{{end}}>
+            {{t "Signing out of Anchor also signs out of %s" .Name}}</label>
+        </div>
+        {{end}}
+        <div class="setting-actions"><button class="btn btn-primary">{{t "Save"}}</button></div>
+      </form>
     </section>
-
-    <section aria-labelledby="policy">
-      <h2 id="policy">{{t "Two-factor authentication"}}</h2>
-      {{if .Require2FAFromEnv}}<p class="muted">{{t "Set by %s; change it there." (code "ANCHOR_REQUIRE_2FA")}}</p>{{end}}
-      <fieldset>
-        <label class="check"><input type="checkbox" class="switch" name="require_2fa" value="1"{{if .Require2FA}} checked{{end}}{{if .Require2FAFromEnv}} disabled{{end}}>
-          {{t "Require every user to set up two-factor authentication"}}</label>
-      </fieldset>
-    </section>
-
-    {{with .SSO}}
-    <section aria-labelledby="sso-logout">
-      <h2 id="sso-logout">{{t "Sign-out"}}</h2>
-      <fieldset>
-        <label class="check"><input type="checkbox" class="switch" name="sso_logout" value="1"{{if $.SSOLogout}} checked{{end}}>
-          {{t "Signing out of Anchor also signs out of %s" .Name}}</label>
-      </fieldset>
-    </section>
-    {{end}}
-
-    <div class="form-actions"><button class="btn btn-primary">{{t "Save"}}</button></div>
-  </form>
+  </div>
 </div>
 {{end}}
 
