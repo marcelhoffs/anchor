@@ -8,7 +8,6 @@
       <h1>{{.Space.Name}}</h1>
       <p class="muted">{{if .IsOwner}}{{t "You own it"}}{{else}}{{t "Owned by %s" .Space.Owner}} · {{if eq .Space.Role "write"}}{{t "You can edit"}}{{else}}{{t "You can only read"}}{{end}}{{end}} · <span>{{tn .Space.Members "%d member" "%d members"}}</span> · <span>{{tn .Space.Bookmarks "%d bookmark" "%d bookmarks"}}</span></p>
     </div>
-    <a class="btn" href="/?space={{.Space.ID}}">{{icon "bookmark" "sm"}}{{t "Go to bookmarks"}}</a>
   </div>
 
   <div class="manage-body">
@@ -80,15 +79,15 @@
         <span class="setting-name" id="icon-label">{{t "Icon"}}</span>
         <div class="field-row">
           <button type="button" class="btn picker" popovertarget="icon-menu" aria-labelledby="icon-label icon-current">
-            <span class="picker-current" id="icon-current">{{range .Icons}}{{if eq .Value $.Space.Icon}}{{icon (spaceIcon .Value)}}<span class="icon-name">{{.Label}}</span>{{end}}{{end}}</span>{{icon "chevron-down" "sm"}}
+            <span class="picker-current" id="icon-current">{{range .Icons}}{{if eq .Value $.Space.Icon}}{{icon (spaceIcon .Value)}}<span class="visually-hidden">{{.Label}}</span>{{end}}{{end}}</span>{{icon "chevron-down" "sm"}}
           </button>
-          {{/* The choices show only their icon: each one's name is its aria-label, and its title on hover. picker.js copies icon and name to the button. */}}
+          {{/* The choices and the button show only an icon: a choice's name is its aria-label, and its title on hover. picker.js copies the icon and the hidden name to the button. */}}
           <div id="icon-menu" class="menu row-menu icon-menu" popover>
             <div class="icon-choices" role="radiogroup" aria-labelledby="icon-label">
-              {{range .Icons}}<label class="icon-choice" title="{{.Label}}"><input type="radio" name="icon" value="{{.Value}}" aria-label="{{.Label}}"{{if eq .Value $.Space.Icon}} checked{{end}}>{{icon (spaceIcon .Value)}}<span class="icon-name">{{.Label}}</span></label>{{end}}
+              {{range .Icons}}<label class="icon-choice" title="{{.Label}}"><input type="radio" name="icon" value="{{.Value}}" aria-label="{{.Label}}"{{if eq .Value $.Space.Icon}} checked{{end}}>{{icon (spaceIcon .Value)}}<span class="visually-hidden">{{.Label}}</span></label>{{end}}
             </div>
           </div>
-          <button class="btn">{{t "Save icon"}}</button>
+          <button class="btn btn-primary">{{t "Save icon"}}</button>
         </div>
       </form>
     </section>
