@@ -19,19 +19,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const personal = {
   tags: ["Homelab", "Development", "Reading", "News", "Recipes", "Travel"],
   bookmarks: [
-    ["https://go.dev/", "The Go Programming Language", "Build simple, secure, scalable systems with Go.", "Development", true],
-    ["https://github.com/", "GitHub", "Where the world builds software.", "Development"],
-    ["https://www.sqlite.org/", "SQLite", "A small, fast, self-contained SQL database engine.", "Development", true],
-    ["https://developer.mozilla.org/", "MDN Web Docs", "Documentation for web developers.", "Development, Reading"],
-    ["https://www.home-assistant.io/", "Home Assistant", "Open source home automation that puts local control first.", "Homelab", true],
-    ["https://jellyfin.org/", "Jellyfin", "The free software media system.", "Homelab"],
-    ["https://www.proxmox.com/", "Proxmox", "Open-source virtualization and backup.", "Homelab"],
-    ["https://pi-hole.net/", "Pi-hole", "Network-wide ad blocking.", "Homelab"],
-    ["https://arstechnica.com/", "Ars Technica", "Technology news and analysis.", "News, Reading"],
     ["https://www.theguardian.com/", "The Guardian", "Independent journalism.", "News"],
+    ["https://github.com/", "GitHub", "Where the world builds software.", "Development"],
+    ["https://pi-hole.net/", "Pi-hole", "Network-wide ad blocking.", "Homelab"],
+    ["https://www.proxmox.com/", "Proxmox", "Open-source virtualization and backup.", "Homelab"],
+    ["https://www.sqlite.org/", "SQLite", "A small, fast, self-contained SQL database engine.", "Development", true],
+    ["https://arstechnica.com/", "Ars Technica", "Technology news and analysis.", "News, Reading"],
+    ["https://jellyfin.org/", "Jellyfin", "The free software media system.", "Homelab"],
+    ["https://www.seriouseats.com/", "Serious Eats", "Recipes and the science of cooking.", "Recipes"],
+    ["https://www.home-assistant.io/", "Home Assistant", "Open source home automation that puts local control first.", "Homelab", true],
+    ["https://go.dev/", "The Go Programming Language", "Build simple, secure, scalable systems with Go.", "Development", true],
+    ["https://developer.mozilla.org/", "MDN Web Docs", "Documentation for web developers.", "Development, Reading"],
     ["https://en.wikipedia.org/", "Wikipedia", "The free encyclopedia.", "Reading"],
     ["https://www.gutenberg.org/", "Project Gutenberg", "Over 70,000 free ebooks.", "Reading"],
-    ["https://www.seriouseats.com/", "Serious Eats", "Recipes and the science of cooking.", "Recipes"],
     ["https://www.lonelyplanet.com/", "Lonely Planet", "Travel guides and inspiration.", "Travel"],
   ],
 };
@@ -39,9 +39,9 @@ const personal = {
 const family = {
   tags: ["Holidays", "School", "Recipes"],
   bookmarks: [
-    ["https://www.khanacademy.org/", "Khan Academy", "Free lessons in maths, science and more.", "School"],
     ["https://www.duolingo.com/", "Duolingo", "Learn a language for free.", "School"],
     ["https://www.bbcgoodfood.com/", "BBC Good Food", "Recipes for every occasion.", "Recipes", true],
+    ["https://www.khanacademy.org/", "Khan Academy", "Free lessons in maths, science and more.", "School"],
     ["https://www.nationalgeographic.com/travel", "National Geographic Travel", "Ideas for the next family trip.", "Holidays"],
   ],
 };
