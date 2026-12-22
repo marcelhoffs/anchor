@@ -977,14 +977,14 @@ form.panel > .setting:only-of-type { padding: 0; }
   .edit-actions .btn { flex: 1 1 auto; } /* whole rows, whatever the language's words need */
 }
 
-/* Spaces: a row leads to the space's page, its button to the bookmarks. */
+/* Spaces: each row leads to the space's page. */
 .space-list { margin: 0; padding: 8px; list-style: none; }
-.space-list li { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
 .space-list li + li { border-top: 1px solid var(--border); }
 .space-link {
-  display: flex; flex: 1; align-items: center; gap: 14px; min-width: 0; margin: 6px 0; padding: 10px 12px;
+  display: flex; align-items: center; gap: 14px; margin: 6px 0; padding: 10px 12px;
   border-radius: var(--radius); color: var(--text); text-decoration: none; transition: background-color 120ms;
 }
+.space-link > .icon { color: var(--muted); }
 .space-link:hover, .space-link:active { background: var(--raised); color: var(--text); }
 .space-list .avatar, .space-head .avatar { width: 40px; height: 40px; margin: 0; }
 .space-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -1007,9 +1007,7 @@ form.panel > .setting:only-of-type { padding: 0; }
 .icon-menu .icon-choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 720px) {
   .space-list { padding: 4px; }
-  .space-list li { padding-right: 8px; }
   .space-link { gap: 12px; padding: 8px; }
-  .space-list .btn { width: 40px; padding: 0; }
   .space-head > .btn { flex-basis: 100%; }
 }
 

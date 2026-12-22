@@ -10,8 +10,8 @@
         <span class="avatar">{{icon (spaceIcon .Icon)}}</span>
         <span class="space-text"><strong>{{.Name}}</strong> <span class="badge{{if eq .Role "owner"}} on{{end}}">{{roleLabel .Role}}</span>
           <span class="muted">{{if ne .Role "owner"}}{{t "Owned by %s" .Owner}} · {{end}}<span>{{tn .Members "%d member" "%d members"}}</span> · <span>{{tn .Bookmarks "%d bookmark" "%d bookmarks"}}</span></span></span>
+        {{icon "chevron-right" "sm"}}
       </a>
-      <a class="btn" href="/?space={{.ID}}" title="{{t "Go to bookmarks"}}" aria-label="{{t "Go to bookmarks"}}: {{.Name}}">{{icon "bookmark" "sm"}}<span class="label-sm">{{t "Bookmarks"}}</span></a>
     </li>
     {{end}}
   </ul>
