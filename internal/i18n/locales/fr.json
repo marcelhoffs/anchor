@@ -173,6 +173,7 @@
  "Log out": "Se déconnecter",
  "Anchor %s is free software under the %s": "Anchor %s est un logiciel libre sous licence %s",
  "Source code": "Code source",
+ "About": "À propos",
  "Appearance": "Apparence",
  "API tokens": "Jetons d'API",
  "This browser doesn't support passkeys.": "Ce navigateur ne prend pas en charge les clés d'accès.",

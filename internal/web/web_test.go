@@ -952,13 +952,15 @@ func TestTagsMustBeCreatedFirst(t *testing.T) {
 	}
 }
 
-func TestFooterLinksSource(t *testing.T) {
-	e := newEnv(t)
-	// Every page offers the source, signed in or not (AGPL section 13).
-	for path, c := range map[string]*client{"/login": e.client(), "/": e.admin()} {
-		if _, body, _ := c.get(path); !strings.Contains(body, `href="`+sourceURL+`"`) {
-			t.Fatalf("%s: no source code link in the footer", path)
-		}
+func TestAboutLinksSource(t *testing.T) {
+	c := newEnv(t).admin()
+	// Anchor offers its users the source (AGPL section 13).
+	if _, body, _ := c.get("/settings/about"); !strings.Contains(body, `href="`+sourceURL+`"`) {
+		t.Error("no source code link on the About page")
+	}
+	// Every settings page's menu leads there.
+	if _, body, _ := c.get("/settings"); !strings.Contains(body, `href="/settings/about"`) {
+		t.Error("no About in the settings menu")
 	}
 }
 
@@ -988,7 +990,7 @@ func TestExtensionPage(t *testing.T) {
 	}
 }
 
-func TestFooterShowsVersion(t *testing.T) {
+func TestAboutShowsVersion(t *testing.T) {
 	defer func(v string) { Version = v }(Version)
 	c := newEnv(t).admin()
 	for v, link := range map[string]string{
@@ -999,7 +1001,7 @@ func TestFooterShowsVersion(t *testing.T) {
 		"v1.2.3-dirty":      "",
 	} {
 		Version = v
-		_, body, _ := c.get("/")
+		_, body, _ := c.get("/settings/about")
 		if link == "" {
 			if !strings.Contains(body, "Anchor "+v+" is free software") {
 				t.Errorf("%s: version not shown", v)

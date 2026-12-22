@@ -214,6 +214,7 @@ func (s *Server) Handler() http.Handler {
 			r.Post("/settings/tokens/{id}/delete", s.deleteToken)
 			r.Get("/settings/extension", s.extensionPage)
 			r.Get("/settings/data", s.dataPage)
+			r.Get("/settings/about", s.aboutPage)
 			r.Post("/settings/import", s.importFile)
 			r.Get("/settings/export", s.exportFile)
 
