@@ -262,7 +262,8 @@ func (s *Server) Handler() http.Handler {
 			})
 		})
 	})
-	r.NotFound(s.notFound)
+	// With the session, so someone signed in keeps their top bar and look.
+	r.NotFound(s.csrf(s.loadSession(http.HandlerFunc(s.notFound))).ServeHTTP)
 	return r
 }
 

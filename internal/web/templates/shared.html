@@ -1,12 +1,15 @@
 {{define "title"}}{{display .Shared}}{{end}}
 {{define "content"}}
-<div class="card shared">
+<div class="auth">
+  {{template "auth-brand" .}}
   {{with .Shared}}
-  <p class="muted shared-kicker">{{icon "link" "sm"}}{{t "A bookmark shared from Anchor"}}</p>
-  <h1><a href="{{.URL}}" rel="noopener noreferrer nofollow">{{display .}}</a></h1>
-  <p class="domain">{{.Domain}}</p>
-  {{with .Description}}<p class="shared-desc">{{.}}</p>{{end}}
-  <a class="btn btn-primary" href="{{.URL}}" rel="noopener noreferrer nofollow">{{t "Open %s" .Domain}}</a>
+  <div class="panel auth-card shared">
+    <h1><a href="{{.URL}}" rel="noopener noreferrer nofollow">{{display .}}</a></h1>
+    <p class="lead">{{site .Domain}}</p>
+    {{with .Description}}<p class="shared-desc">{{.}}</p>{{end}}
+    <a class="btn btn-primary wide" href="{{.URL}}" rel="noopener noreferrer nofollow">{{t "Open %s" (site .Domain)}}</a>
+  </div>
+  <p class="auth-foot">{{t "A bookmark shared from Anchor"}}</p>
   {{end}}
 </div>
 {{end}}

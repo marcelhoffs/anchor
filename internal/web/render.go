@@ -196,8 +196,6 @@ func loadTemplates() (map[i18n.Lang]map[string]pageTemplate, error) {
 	return out, nil
 }
 
-// authPages show no top bar to a signed-out visitor, only the app's mark
-// above their card: there is nothing to navigate to yet.
 // secretPages show a secret other than the CSRF token, so they're sent
 // uncompressed: compressing them next to text an attacker can put in the page
 // would let the secret be guessed from the response size (BREACH).
@@ -211,7 +209,13 @@ var managePages = map[string]bool{
 	"admin_settings": true, "admin_users": true, "admin_invites": true, "admin_spaces": true, "admin_secret": true, "admin_branding": true,
 }
 
-var authPages = map[string]bool{"login": true, "signup": true, "setup": true, "signup_closed": true, "verify": true, "offline": true}
+// authPages show no top bar to a signed-out visitor, only the app's mark
+// above their card: there is nothing to navigate to yet.
+var authPages = map[string]bool{"login": true, "signup": true, "setup": true, "signup_closed": true, "verify": true, "offline": true, "shared": true, "notfound": true}
+
+// formErrorPages show an error inside their form, where it stays, rather
+// than as a message that fades.
+var formErrorPages = map[string]bool{"login": true, "signup": true, "setup": true, "verify": true, "totp_setup": true}
 
 // data is what every page template receives; handlers add their own keys.
 type data map[string]any
@@ -241,6 +245,7 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, page
 	d["Path"] = r.URL.Path
 	d["Bare"] = u == nil && authPages[page]
 	d["Manage"] = managePages[page]
+	d["ErrorInForm"] = formErrorPages[page]
 	prefs := signedOutPrefs // signed-out pages, such as the login screen
 	if u != nil {
 		prefs = u.Settings

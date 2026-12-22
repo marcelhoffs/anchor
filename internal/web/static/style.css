@@ -55,7 +55,7 @@
   --text: light-dark(color-mix(in srgb, var(--tint-light) 20%, #020202), color-mix(in srgb, var(--tint-dark) 8%, #f2f1f5));
   --muted: light-dark(color-mix(in srgb, var(--tint-light) 25%, #646462), color-mix(in srgb, var(--tint-dark) 30%, #8f8e91));
   --border: light-dark(color-mix(in srgb, var(--tint-light) 10%, transparent), color-mix(in srgb, var(--tint-dark) 9%, transparent));
-  /* The page's panels (list, search box, cards) let the wave show through,
+  /* The page's panels (list, search box, settings) let the wave show through,
      as Home Assistant's cards do. No backdrop blur: it would make each panel
      a stacking context, and the search box's tooltip would slip under the
      list. Menus and dialogs stay opaque. */
@@ -617,15 +617,7 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
   @keyframes drawer-in { from { transform: translateX(100%); } }
 }
 
-/* Cards and forms */
-.card {
-  max-width: 720px; margin: 0 auto; padding: 28px;
-  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow);
-}
-.card > h1 { margin-bottom: 20px; }
-.card section + section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
-.card section > h2 { margin-bottom: 4px; }
-.card section > .muted { margin-bottom: 16px; font-size: var(--fs-md); }
+/* Forms */
 /* A section that starts collapsed: its heading opens it. */
 .fold > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -633,15 +625,38 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
 .fold[open] > summary { margin-bottom: 4px; }
 .fold[open] > summary .chev { transform: rotate(180deg); }
 .fold > .muted { margin-bottom: 16px; font-size: var(--fs-md); }
-.auth { min-height: calc(100vh - 140px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* Signing in, a shared bookmark and the messages (not found, offline): one
+   small panel, with the brand above it as in the top bar, and what leads
+   elsewhere under it. */
+.auth {
+  display: flex; flex-direction: column; justify-content: center; max-width: 400px; margin: 0 auto;
+  --auth-inset: 29px; /* the panel's padding and border */
+  min-height: calc(100dvh - var(--top-h) - 84px - env(safe-area-inset-bottom, 0px));
+}
 .bare .auth { min-height: calc(100dvh - 84px - env(safe-area-inset-bottom, 0px)); } /* no top bar */
-.auth .card { width: 100%; max-width: 400px; }
-.auth-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 40px; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
-.auth-brand .brand-mark { width: 64px; height: 64px; }
-.auth-brand .brand-mark.brand-logo { width: auto; height: 48px; max-width: 320px; }
-.auth h1 { text-align: center; margin-bottom: 6px; }
-.auth .lead { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: var(--fs-md); }
-.auth .btn-primary { width: 100%; margin-top: 8px; }
+.auth:has(.shared) { max-width: 520px; }
+.auth-brand { display: flex; align-items: center; gap: 14px; margin: 0 var(--auth-inset) 24px; font-size: var(--fs-xl); font-weight: var(--fw-semibold); letter-spacing: -0.01em; } /* in line with the panel's text */
+.auth-brand .brand-mark { width: 40px; height: 40px; }
+.auth-brand .brand-mark.brand-logo { width: auto; height: 40px; max-width: 240px; }
+.auth-card { padding-bottom: 28px; }
+.auth-card h1 { overflow-wrap: anywhere; }
+.auth-card .lead { margin: 4px 0 20px; color: var(--muted); }
+.auth-card .error { margin: 0 0 16px; }
+.auth-card [data-passkey-scope] .error { margin: 12px 0 0; }
+.auth-card .badge-icon {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 16px;
+  border-radius: var(--radius); background: var(--soft); color: var(--soft-text);
+}
+.auth-card form > .btn { margin-top: 4px; }
+.auth-more { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.auth-more > summary { justify-content: space-between; min-height: 24px; font-weight: var(--fw-medium); }
+.auth-more[open] > summary { margin-bottom: 14px; }
+.auth-foot { margin: 20px var(--auth-inset) 0; color: var(--muted); }
+.auth-foot .link-btn { text-align: left; }
+.shared h1 a { color: var(--text); text-decoration: none; }
+.shared h1 a:hover { color: var(--accent-text); }
+.shared-desc { margin-bottom: 24px; overflow-wrap: anywhere; white-space: pre-line; }
+.shared .btn { padding-block: 8px; text-align: center; white-space: normal; overflow-wrap: anywhere; } /* a long address wraps */
 
 label { display: block; margin-bottom: 16px; font-size: var(--fs-md); font-weight: var(--fw-medium); }
 /* :where() keeps these at zero specificity so components like .search can restyle inputs. */
@@ -802,7 +817,6 @@ legend + .hint { margin: -6px 0 10px; }
 }
 .error { background: var(--error-bg); color: var(--error-text); }
 .notice.undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; }
-.card .notice, .card .error { margin: 0 0 20px; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; }
@@ -836,7 +850,6 @@ td.actions { text-align: right; white-space: nowrap; }
   :root { --gutter: 16px; }
   main { padding-top: 20px; padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
   .search { gap: 8px; padding-left: 12px; }
-  .card { padding: 20px; }
   .bookmark { padding: 10px; gap: 10px; }
   .avatar { width: 32px; height: 32px; margin-top: 0; }
   .bm-icon { margin-top: 0; }
@@ -879,15 +892,6 @@ td.actions { text-align: right; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-
-/* Public page of a shared bookmark */
-.shared { max-width: 560px; }
-.shared-kicker { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; font-size: var(--fs-sm); }
-.shared h1 { overflow-wrap: anywhere; }
-.shared h1 a { color: var(--text); text-decoration: none; }
-.shared h1 a:hover { color: var(--accent-text); }
-.shared .domain { margin: 6px 0 16px; color: var(--muted); font-size: var(--fs-sm); }
-.shared-desc { margin-bottom: 24px; overflow-wrap: anywhere; }
 
 /* Settings and admin */
 /* The menu (settings-nav, admin-nav) sits where the bookmark list has its
@@ -953,6 +957,7 @@ form.panel > .setting:only-of-type { padding: 0; }
 }
 @media (max-width: 720px) {
   .panel { padding: 20px; }
+  .auth { --auth-inset: 21px; }
   .setting, .setting-actions { grid-template-columns: minmax(0, 1fr); }
   .setting { gap: 10px; padding: 16px 0; }
   .setting > .setting-name, .setting-text:not(:has(.hint)):has(+ .choices) { line-height: inherit; }
@@ -1112,20 +1117,29 @@ fieldset[disabled] { opacity: 0.6; }
 .add-passkey input { flex: 1 1 200px; width: auto; min-width: 0; }
 .method .error { margin: 10px 0 0; }
 
-.steps { margin: 0 0 20px; padding-left: 20px; }
-.steps li { margin-bottom: 20px; }
-.steps li > p { margin-bottom: 10px; }
-.qr { display: block; margin: 0 0 10px; border-radius: 12px; background: #fff; padding: 8px; border: 1px solid var(--border); }
-.codes { list-style: none; margin: 0 0 16px; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; border: 1px dashed var(--border); border-radius: var(--radius); }
-.codes code { background: none; font-size: var(--fs-lg); letter-spacing: 0.04em; }
+/* Setting up an authenticator app: the steps, each beside what it needs. */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li:last-child { padding-bottom: 0; }
+.steps .setting-name { display: flex; gap: 8px; line-height: inherit; }
+.steps .setting-name::before { content: counter(step) "."; color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps li:last-child .setting-name { padding-top: 10px; } /* level with the field's text */
+.steps .error { max-width: 440px; margin: 0 0 12px; }
+.steps .form-actions { margin-top: 14px; }
+.steps .setting input.code-field { max-width: 220px; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.secret { user-select: all; } /* one tap selects the whole key */
+.qr { display: block; margin: 0 0 12px; border-radius: var(--radius); background: #fff; padding: 8px; border: 1px solid var(--border); }
+.codes { list-style: none; margin: 0 0 14px; padding: 16px 20px; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 10px 8px; border-radius: var(--radius); background: var(--raised); }
+.codes code { padding: 0; background: none; font-size: var(--fs-lg); }
+@media (max-width: 720px) {
+  .steps li:last-child .setting-name { padding-top: 0; }
+  .codes { grid-template-columns: repeat(2, auto); justify-content: space-around; padding: 14px 6px; }
+}
 
-.verify-option { margin-bottom: 20px; }
-.verify-option summary { cursor: pointer; color: var(--accent-text); font-size: var(--fs-md); margin-bottom: 12px; }
 .btn.wide { width: 100%; }
 /* "or" between a sign-in form and the single sign-on button. */
 .or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--muted); font-size: var(--fs-sm); }
 .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
-.verify-cancel { margin-top: 16px; text-align: center; font-size: var(--fs-md); color: var(--muted); }
 
 .reveal { background: var(--soft); }
 .reveal h2 { color: var(--soft-text); }
