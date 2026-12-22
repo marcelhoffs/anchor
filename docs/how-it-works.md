@@ -167,6 +167,8 @@ Admins can require two-factor authentication for everyone. Users without it are 
 
 Anchor is a progressive web app: Chrome, Edge and Android offer to install it, and on iOS it's *Share → Add to Home Screen*. It then opens in its own window with Anchor's icon in your accent colour. On Android the status and navigation bars take the page's background colour; the navigation bar is fixed when the app is installed, so it's light only with the theme set to Light; with Dark or System it's dark. Bookmarks open in your normal browser, so the app keeps your list.
 
+On a computer, browsers that colour their window after the page, such as Vivaldi, take your accent colour, also without installing Anchor. In Vivaldi the browser theme needs *Get Accent Color From Webpage* on.
+
 On Android, the installed app shows up in the share sheet: sharing a link from another app opens Anchor's add form with the link, title and text filled in. Many apps send the link inside the text; Anchor takes the first `http` or `https` link from it, and the rest becomes the description. A link you already saved opens its bookmark instead. Signed out, you sign in first and land on the filled-in form.
 
 A service worker caches only static files (the stylesheet, scripts, fonts and icons) and an offline page, all without any user data. Pages always come from the server, so nothing with your bookmarks is stored on the device; without a connection, the app shows "You're offline" instead of the browser's error. Each deploy changes the worker, so browsers fetch the new files and drop the old ones.
