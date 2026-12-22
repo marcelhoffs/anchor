@@ -15,7 +15,7 @@
     "message": "Link bewaren in Anchor"
   },
   "saved": {
-    "message": "Bewaard."
+    "message": "Bewaard"
   },
   "savedLink": {
     "message": "Link bewaard."
@@ -26,8 +26,11 @@
   "errNotConnected": {
     "message": "Maak eerst verbinding met je Anchor-server."
   },
-  "notConnected": {
-    "message": "Nog niet verbonden met een Anchor-server."
+  "welcomeTitle": {
+    "message": "Verbind met je Anchor"
+  },
+  "welcomeText": {
+    "message": "Vul één keer het adres van je server en een API-token in. Daarna bewaar je vanaf hier elke pagina."
   },
   "errNetwork": {
     "message": "$1 is niet bereikbaar."
@@ -99,19 +102,22 @@
     "message": "Dearchiveren"
   },
   "archivedDone": {
-    "message": "Gearchiveerd."
+    "message": "Gearchiveerd"
   },
   "unarchivedDone": {
-    "message": "Terug uit het archief."
+    "message": "Terug uit het archief"
   },
   "delete": {
     "message": "Verwijderen"
+  },
+  "deleteAsk": {
+    "message": "Verwijderen?"
   },
   "deleteConfirm": {
     "message": "Klik nogmaals om te verwijderen"
   },
   "deleted": {
-    "message": "Verwijderd."
+    "message": "Verwijderd"
   },
   "settings": {
     "message": "Instellingen"
@@ -171,10 +177,10 @@
     "message": "Een groen vinkje op de knop in de werkbalk laat zien dat de pagina waarop je bent al bewaard is, in de ruimte die je het laatst gebruikte. Daarvoor vraagt de extensie je Anchor-server naar elke pagina die je opent; de adressen gaan nergens anders heen."
   },
   "favouriteDone": {
-    "message": "Toegevoegd aan favorieten."
+    "message": "Toegevoegd aan favorieten"
   },
   "unfavouriteDone": {
-    "message": "Verwijderd uit favorieten."
+    "message": "Verwijderd uit favorieten"
   },
   "errNoToken": {
     "message": "Plak een API-token."

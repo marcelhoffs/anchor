@@ -15,7 +15,7 @@
     "message": "Save link to Anchor"
   },
   "saved": {
-    "message": "Saved."
+    "message": "Saved"
   },
   "savedLink": {
     "message": "Link saved."
@@ -26,8 +26,11 @@
   "errNotConnected": {
     "message": "Connect to your Anchor server first."
   },
-  "notConnected": {
-    "message": "Not connected to an Anchor server yet."
+  "welcomeTitle": {
+    "message": "Connect to your Anchor"
+  },
+  "welcomeText": {
+    "message": "Add your server's address and an API token once, then save any page from here."
   },
   "errNetwork": {
     "message": "Couldn't reach $1."
@@ -99,19 +102,22 @@
     "message": "Unarchive"
   },
   "archivedDone": {
-    "message": "Archived."
+    "message": "Archived"
   },
   "unarchivedDone": {
-    "message": "Back from the archive."
+    "message": "Back from the archive"
   },
   "delete": {
     "message": "Delete"
+  },
+  "deleteAsk": {
+    "message": "Delete?"
   },
   "deleteConfirm": {
     "message": "Click again to delete"
   },
   "deleted": {
-    "message": "Deleted."
+    "message": "Deleted"
   },
   "settings": {
     "message": "Settings"
@@ -171,10 +177,10 @@
     "message": "A green check mark on the toolbar button shows that the page you're on is already saved, in the space you used last. To know, the extension asks your Anchor server about each page you open; the addresses go nowhere else."
   },
   "favouriteDone": {
-    "message": "Added to favourites."
+    "message": "Added to favourites"
   },
   "unfavouriteDone": {
-    "message": "Removed from favourites."
+    "message": "Removed from favourites"
   },
   "errNoToken": {
     "message": "Paste an API token."

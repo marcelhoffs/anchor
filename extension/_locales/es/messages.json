@@ -15,7 +15,7 @@
     "message": "Guardar enlace en Anchor"
   },
   "saved": {
-    "message": "Guardado."
+    "message": "Guardado"
   },
   "savedLink": {
     "message": "Enlace guardado."
@@ -26,8 +26,11 @@
   "errNotConnected": {
     "message": "Conéctate primero a tu servidor de Anchor."
   },
-  "notConnected": {
-    "message": "Aún no hay conexión con un servidor de Anchor."
+  "welcomeTitle": {
+    "message": "Conecta con tu Anchor"
+  },
+  "welcomeText": {
+    "message": "Añade una sola vez la dirección de tu servidor y un token de API, y guarda cualquier página desde aquí."
   },
   "errNetwork": {
     "message": "No se pudo contactar con $1."
@@ -99,19 +102,22 @@
     "message": "Desarchivar"
   },
   "archivedDone": {
-    "message": "Archivado."
+    "message": "Archivado"
   },
   "unarchivedDone": {
-    "message": "Fuera del archivo."
+    "message": "Fuera del archivo"
   },
   "delete": {
     "message": "Eliminar"
+  },
+  "deleteAsk": {
+    "message": "¿Eliminar?"
   },
   "deleteConfirm": {
     "message": "Haz clic otra vez para eliminar"
   },
   "deleted": {
-    "message": "Eliminado."
+    "message": "Eliminado"
   },
   "settings": {
     "message": "Ajustes"
@@ -171,10 +177,10 @@
     "message": "Una marca verde en el botón de la barra de herramientas indica que la página en la que estás ya está guardada, en el último espacio que usaste. Para saberlo, la extensión consulta a tu servidor de Anchor cada página que abres; las direcciones no van a ningún otro sitio."
   },
   "favouriteDone": {
-    "message": "Añadido a favoritos."
+    "message": "Añadido a favoritos"
   },
   "unfavouriteDone": {
-    "message": "Quitado de favoritos."
+    "message": "Quitado de favoritos"
   },
   "errNoToken": {
     "message": "Pega un token de API."
