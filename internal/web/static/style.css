@@ -243,7 +243,9 @@ form.inline { display: inline; }
 /* Header. Its height (--top-h) is where the list's toolbar sticks, and
    what scrolling to a focused row or an anchor keeps clear. */
 :root { --top-h: calc(61px + env(safe-area-inset-top, 0px)); }
-html { scroll-padding-top: var(--top-h); }
+/* The scrollbar's space is kept on short pages too, so the page doesn't shift
+   sideways between a long one and a short one. */
+html { scroll-padding-top: var(--top-h); scrollbar-gutter: stable; }
 .top {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 12px 24px;
