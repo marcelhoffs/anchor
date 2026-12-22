@@ -684,8 +684,6 @@ input.switch:checked::before { transform: translateX(16px); background: var(--on
 .form-narrow { max-width: 400px; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
 .mono { font-family: var(--mono); font-size: var(--fs-sm); }
-.danger-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
-.danger-zone > .btn-danger { margin-left: auto; } /* right, with or without a note */
 .row { display: flex; align-items: center; gap: 8px; }
 .row input:not([type="checkbox"]) { margin-top: 0; }
 
@@ -710,7 +708,7 @@ legend + .hint { margin: -6px 0 10px; }
 .icon-choice input { position: absolute; opacity: 0; pointer-events: none; }
 .icon-choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--accent-text); }
 .icon-choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* A space's name in a table, after its icon. */
+/* A space's name in the admin's table, after its icon. */
 .space-cell > * { display: inline-flex; align-items: center; gap: 8px; }
 .space-cell .icon { flex-shrink: 0; color: var(--muted); }
 /* The accents: each tile a tiny page in its own colours (see :root). */
@@ -859,7 +857,6 @@ td.actions { text-align: right; white-space: nowrap; }
 .shared-desc { margin-bottom: 24px; overflow-wrap: anywhere; }
 
 /* Settings and admin */
-.wide-card { max-width: 960px; }
 /* The menu (settings-nav, admin-nav) sits where the bookmark list has its
    sidebar, on the side the user chose, and stays in view beside a long page. */
 .manage { display: grid; grid-template-columns: 216px minmax(0, 1fr); align-items: start; gap: 32px; }
@@ -877,6 +874,7 @@ td.actions { text-align: right; white-space: nowrap; }
 .panel > .muted:has(+ form > .setting) { margin-bottom: 6px; }
 /* The cells' own padding hangs outside, so their text lines up with the heading. */
 .panel .table-wrap { margin: 0 -12px; }
+.panel h2 + .table-wrap { margin-top: 8px; }
 .panel section + section { margin-top: 28px; }
 /* A setting: its name and what it does, then the control. The controls of a
    page all start on the same line, and so does the button that saves them. */
@@ -936,7 +934,7 @@ form.panel > .setting:only-of-type { padding: 0; }
   .stack td[data-label]::before { content: attr(data-label); float: left; width: 116px; margin-left: -124px; color: var(--muted); }
 }
 
-/* Adding and editing a bookmark: the form, and on the edit page what's done
+/* The spaces pages share this layout. Adding and editing a bookmark: the form, and on the edit page what's done
    to the bookmark right away (sharing, fetching) beside it, or under it when
    there's no room. The add page's form keeps the edit page's width. */
 .edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 20px; }
@@ -978,6 +976,42 @@ form.panel > .setting:only-of-type { padding: 0; }
   .edit-actions { grid-column: 1; padding-top: 6px; }
   .edit-actions .btn { flex: 1 1 auto; } /* whole rows, whatever the language's words need */
 }
+
+/* Spaces: each row leads to the space's page. */
+.space-list { margin: 0; padding: 8px; list-style: none; }
+.space-list li + li { border-top: 1px solid var(--border); }
+.space-link {
+  display: flex; align-items: center; gap: 14px; margin: 6px 0; padding: 10px 12px;
+  border-radius: var(--radius); color: var(--text); text-decoration: none; transition: background-color 120ms;
+}
+.space-link > .icon { color: var(--muted); }
+.space-link:hover, .space-link:active { background: var(--raised); color: var(--text); }
+.space-list .avatar, .space-head .avatar { width: 40px; height: 40px; margin: 0; }
+.space-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.space-text strong { margin-right: 4px; font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: 1.35; }
+.space-list .muted { display: block; margin-top: 2px; font-size: var(--fs-sm); }
+.space-text .muted span { white-space: nowrap; }
+.space-head .avatar { border: 1px solid var(--border); background: var(--surface); }
+.space-head { align-items: center; gap: 10px 14px; }
+.back-link { flex-basis: 100%; }
+.back-link a { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; color: var(--muted); text-decoration: none; }
+.back-link a:hover { color: var(--text); }
+.side-form { margin-top: 14px; }
+.side-form label { display: block; margin: 0 0 6px; font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.side-form input { width: 100%; margin-top: 0; }
+.side-form > .btn { width: 100%; }
+.side-form > input + .btn { margin-top: 10px; }
+/* A field with its own button beside it. */
+.field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.field-row input:not([type="radio"]) { flex: 1 1 120px; width: auto; min-width: 0; }
+.field-row .picker { min-width: 0; }
+.icon-menu { width: min(332px, calc(100vw - 32px)); max-height: min(480px, 70vh); padding: 12px; overflow-y: auto; }
+.icon-menu .icon-choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .space-list { padding: 4px; }
+  .space-link { gap: 12px; padding: 8px; }
+}
+
 .badge.on { border-color: transparent; background: var(--soft); color: var(--soft-text); }
 .badge.danger { border-color: var(--danger); color: var(--danger); }
 /* An import's outcome: it worked, worked but skipped some, or failed. */
@@ -1087,10 +1121,9 @@ progress { width: 100%; height: 8px; margin: 6px 0; accent-color: var(--accent);
 .new-tag input { min-width: 0; }
 .new-tag .btn { flex-shrink: 0; }
 .new-tag + .intro { margin-bottom: 12px; font-size: var(--fs-md); }
-.back-link { margin: 0 0 6px; font-size: var(--fs-md); }
 .add-member { margin: 12px 0 16px; }
 .add-member .combo { flex: 1 1 220px; }
-.add-member .combo input { width: 100%; margin-top: 0; }
+.add-member .combo input[role="combobox"] { width: 100%; }
 
 /* Taps: no browser highlight box (a grey or blue rectangle on phones);
    controls show their own pressed state, in their own shape and colours.

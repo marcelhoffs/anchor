@@ -1,39 +1,40 @@
 {{define "title"}}{{t "Spaces"}}{{end}}
 {{define "content"}}
-<div class="card wide-card">
-  <h1>{{t "Spaces"}}</h1>
-  <p class="muted intro">{{t "A shared space has its own bookmarks and tags, for everyone in it. Its owner adds the members and chooses who can edit and who can only read. Your personal bookmarks stay yours."}}</p>
-  {{if .CanCreate}}
-  <form method="post" action="/spaces" class="row-wrap new-tag">
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <label class="visually-hidden" for="new-space">{{t "Name of the new space"}}</label>
-    <input id="new-space" name="name" required maxlength="100" placeholder="{{t "New space, e.g. Family or Team"}}">
-    <button class="btn btn-primary">{{icon "plus" "sm"}}{{t "Create space"}}</button>
-  </form>
-  {{end}}
+<div class="edit">
+  <div class="edit-head"><h1>{{t "Spaces"}}</h1></div>
   {{if .Spaces}}
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th scope="col">{{t "Space"}}</th><th scope="col">{{t "You"}}</th><th scope="col" class="hide-sm">{{t "Owner"}}</th><th scope="col" class="hide-sm">{{t "Members"}}</th><th scope="col" class="hide-sm">{{t "Bookmarks"}}</th></tr></thead>
-    <tbody>
+  <ul class="panel space-list">
     {{range .Spaces}}
-      <tr>
-        <td class="space-cell"><a href="/spaces/{{.ID}}">{{icon (spaceIcon .Icon) "sm"}}<strong>{{.Name}}</strong></a></td>
-        <td>{{roleLabel .Role}}</td>
-        <td class="hide-sm">{{.Owner}}</td>
-        <td class="num hide-sm">{{.Members}}</td>
-        <td class="num hide-sm">{{.Bookmarks}}</td>
-      </tr>
+    <li>
+      <a class="space-link" href="/spaces/{{.ID}}">
+        <span class="avatar">{{icon (spaceIcon .Icon)}}</span>
+        <span class="space-text"><strong>{{.Name}}</strong> <span class="badge{{if eq .Role "owner"}} on{{end}}">{{roleLabel .Role}}</span>
+          <span class="muted">{{if ne .Role "owner"}}{{t "Owned by %s" .Owner}} · {{end}}<span>{{tn .Members "%d member" "%d members"}}</span> · <span>{{tn .Bookmarks "%d bookmark" "%d bookmarks"}}</span></span></span>
+        {{icon "chevron-right" "sm"}}
+      </a>
+    </li>
     {{end}}
-    </tbody>
-  </table>
-  </div>
+  </ul>
   {{else}}
   <div class="empty-state">
     <span class="badge-icon">{{icon "space"}}</span>
     <p class="title">{{t "No shared spaces yet"}}</p>
-    <p>{{if .CanCreate}}{{t "Create one above to share bookmarks with your family or team."}}{{else}}{{t "When someone adds you to a space, it's listed here."}}{{end}}</p>
+    <p>{{if .CanCreate}}{{t "Create one to share bookmarks with your family or team."}}{{else}}{{t "When someone adds you to a space, it's listed here."}}{{end}}</p>
   </div>
   {{end}}
+  <div class="edit-side">
+    <section class="panel" aria-labelledby="about-spaces">
+      <h2 id="about-spaces">{{if .CanCreate}}{{t "New space"}}{{else}}{{t "Shared spaces"}}{{end}}</h2>
+      <p class="muted">{{t "A shared space has its own bookmarks and tags, for everyone in it. Its owner adds the members and chooses who can edit and who can only read. Your personal bookmarks stay yours."}}</p>
+      {{if .CanCreate}}
+      <form method="post" action="/spaces" class="side-form">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <label for="new-space">{{t "Name"}}</label>
+        <input id="new-space" name="name" required maxlength="100" placeholder="{{t "e.g. Family or Team"}}">
+        <button class="btn btn-primary">{{icon "plus" "sm"}}{{t "Create space"}}</button>
+      </form>
+      {{end}}
+    </section>
+  </div>
 </div>
 {{end}}
