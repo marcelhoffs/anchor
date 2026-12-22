@@ -206,6 +206,7 @@ func (s *Server) Handler() http.Handler {
 			r.Get("/settings", s.settings)
 			r.Post("/settings/password", s.changePassword)
 			r.Post("/settings/appearance", s.saveAppearance)
+			r.Post("/settings/sort", s.saveSort)
 			r.Get("/settings/search", s.searchSettings)
 			r.Post("/settings/search", s.saveSearch)
 			r.Get("/settings/security", s.security)

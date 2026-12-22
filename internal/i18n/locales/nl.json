@@ -291,7 +291,9 @@
  "How your bookmarks are listed.": "Hoe je bladwijzers worden getoond.",
  "Sort by": "Sorteren op",
  "Newest first": "Nieuwste eerst",
+ "Oldest first": "Oudste eerst",
  "Title, A–Z": "Titel, A–Z",
+ "Title, Z–A": "Titel, Z–A",
  "Descriptions": "Beschrijvingen",
  "Show": "Tonen",
  "Hide": "Verbergen",
@@ -727,5 +729,16 @@
  "Browser extension": "Browserextensie",
  "Save the page you're on with one click, from the browser's toolbar. The Chrome version works in Edge too.": "Sla de pagina waarop je bent met één klik op, vanuit de werkbalk van je browser. De Chrome-versie werkt ook in Edge.",
  "Available in the Chrome Web Store": "Beschikbaar in de Chrome Web Store",
- "Get the add-on for Firefox": "Download de add-on voor Firefox"
+ "Get the add-on for Firefox": "Download de add-on voor Firefox",
+ "Keyboard shortcuts": "Sneltoetsen",
+ "Next or previous bookmark": "Volgende of vorige bladwijzer",
+ "Open it": "Openen",
+ "Select it": "Selecteren",
+ "Edit it": "Bewerken",
+ "Favourite on or off": "Favoriet aan of uit",
+ "Archive or unarchive it": "Archiveren of uit archief halen",
+ "Undo archiving": "Archiveren ongedaan maken",
+ "Saved on %s": "Opgeslagen op %s",
+ "Today": "Vandaag",
+ "Yesterday": "Gisteren"
 }

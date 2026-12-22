@@ -71,6 +71,7 @@ func (s *Server) list(w http.ResponseWriter, r *http.Request) {
 		"Query": q, "Bookmarks": list, "Tags": tags, "Counts": counts, "SavedSearches": searches, "Here": here.RequestURI(),
 		"View": view, "Heading": heading, "WebSearch": web, "TagColors": tagColors(tags),
 		"Space": sc.SpaceID(), "InArchive": search.Parse(q).Archived,
+		"CanSort": search.Parse(q).FTS() == "", // a search for words puts the best matches first
 	}
 	if sc.CanWrite() {
 		targets, err := s.spaceTargets(r, sc)

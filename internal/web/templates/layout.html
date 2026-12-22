@@ -124,6 +124,9 @@
 </div>
 {{end}}
 
+{{/* The name of a list order, one of sorts. */}}
+{{define "sort-label"}}{{if eq . "oldest"}}{{t "Oldest first"}}{{else if eq . "title"}}{{t "Title, A–Z"}}{{else if eq . "title-desc"}}{{t "Title, Z–A"}}{{else}}{{t "Newest first"}}{{end}}{{end}}
+
 {{/* A confirmation for an action that can't be undone. The page opens it with
    popovertarget="<ID>". Keys: ID, Title, Text, Action, Button, CSRF; the
    page translates Title, Text and Button, and makes any name in Text bold

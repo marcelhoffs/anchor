@@ -372,8 +372,10 @@ func copyTags(ctx context.Context, tx *sql.Tx, bookmarkID, spaceID int64) ([]str
 
 // List orders.
 const (
-	SortNewest = "newest"
-	SortTitle  = "title" // A–Z by title, or by URL when there is no title
+	SortNewest    = "newest"
+	SortOldest    = "oldest"
+	SortTitle     = "title"      // A–Z by title, or by URL when there is no title
+	SortTitleDesc = "title-desc" // the same, Z–A
 )
 
 // Search returns one page of the space's bookmarks matching q, best match
@@ -386,8 +388,14 @@ func (s *Store) Search(ctx context.Context, sc Scope, q search.Query, sort strin
 		args  []any
 		order = "b.created_at DESC, b.id DESC"
 	)
-	if sort == SortTitle {
-		order = "CASE b.title WHEN '' THEN b.url ELSE b.title END COLLATE NOCASE, b.id"
+	const title = "CASE b.title WHEN '' THEN b.url ELSE b.title END COLLATE NOCASE"
+	switch sort {
+	case SortOldest:
+		order = "b.created_at, b.id"
+	case SortTitle:
+		order = title + ", b.id"
+	case SortTitleDesc:
+		order = title + " DESC, b.id DESC"
 	}
 	if fts := q.FTS(); fts != "" {
 		// Title weighted ×3 over description, notes, URL and tags.
