@@ -2,22 +2,23 @@
 {{define "content"}}
 <div class="auth">
   {{template "auth-brand" .}}
-  <div class="card">
+  <div class="panel auth-card">
     <h1>{{t "Welcome to Anchor"}}</h1>
     <p class="lead">{{t "Create the first account. It will be the administrator."}}</p>
+    {{template "form-error" .}}
     {{if not (and .SSO .SSO.Only)}}
     <form method="post" action="/setup">
       <input type="hidden" name="csrf" value="{{.CSRF}}">
-      <label>{{t "Username"}} <input name="username" value="{{.Username}}" required autocomplete="username" autofocus></label>
-      <label>{{t "Password"}} <input type="password" name="password" required minlength="10" autocomplete="new-password">
+      <label>{{t "Username"}} <input name="username" value="{{.Username}}" required autocomplete="username"{{if not .Username}} autofocus{{end}}></label>
+      <label>{{t "Password"}} <input type="password" name="password" required minlength="10" autocomplete="new-password"{{if .Username}} autofocus{{end}}>
         <span class="hint">{{t "At least %d characters." 10}}</span></label>
       <label>{{t "Confirm password"}} <input type="password" name="confirm" required minlength="10" autocomplete="new-password"></label>
-      <button class="btn btn-primary">{{t "Create admin account"}}</button>
+      <button class="btn btn-primary wide">{{t "Create admin account"}}</button>
     </form>
     {{end}}
     {{with .SSO}}
     {{if not .Only}}<p class="or"><span>{{t "or"}}</span></p>{{end}}
-    <a class="btn wide" href="/login/oidc">{{icon "key" "sm"}}{{t "Set up with %s" .Name}}</a>
+    <a class="btn wide{{if .Only}} btn-primary{{end}}" href="/login/oidc">{{icon "key" "sm"}}{{t "Set up with %s" .Name}}</a>
     <p class="hint">{{t "Your account at the provider becomes Anchor's first administrator."}}</p>
     {{end}}
   </div>

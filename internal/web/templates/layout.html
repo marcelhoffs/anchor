@@ -90,7 +90,7 @@
 
 {{define "main"}}
 {{with .Notice}}<p class="notice" role="status" data-toast>{{.}}</p>{{end}}
-{{with .Error}}<p class="error" role="alert" data-toast>{{.}}</p>{{end}}
+{{if not .ErrorInForm}}{{with .Error}}<p class="error" role="alert" data-toast>{{.}}</p>{{end}}{{end}}
 {{template "content" .}}
 {{end}}
 
@@ -163,6 +163,9 @@
   data-msg-insecure="{{t "Passkeys need a secure (HTTPS) connection to Anchor."}}"
   data-msg-cancelled="{{t "Passkey prompt was cancelled. Try again when you're ready."}}"
   data-msg-failed="{{t "Something went wrong. Try again."}}"></p>{{end}}
+
+{{/* What went wrong, on the pages of formErrorPages (render.go): it stays with the form. */}}
+{{define "form-error"}}{{with .Error}}<p class="error" role="alert">{{.}}</p>{{end}}{{end}}
 
 {{define "auth-brand"}}{{if .Bare}}<div class="auth-brand">{{template "brand-mark" .Brand}}{{if .Brand.HideName}}<span class="visually-hidden">{{.Brand.Name}}</span>{{else}}<span>{{.Brand.Name}}</span>{{end}}</div>{{end}}{{end}}
 

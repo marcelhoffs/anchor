@@ -1066,6 +1066,36 @@ func TestLoginPageHasNoTopBar(t *testing.T) {
 	}
 }
 
+// A missing page says so in the visitor's own surroundings: the top bar for
+// someone signed in, a way to log in for anyone else.
+func TestNotFoundPage(t *testing.T) {
+	e := newEnv(t)
+	e.user("alice")
+	code, body, _ := e.client().get("/no-such-page")
+	if code != http.StatusNotFound || strings.Contains(body, `<header class="top">`) || !strings.Contains(body, `href="/">Log in</a>`) {
+		t.Fatalf("signed out: %d, want the app's mark and a Log in button", code)
+	}
+	code, body, _ = e.login("alice").get("/no-such-page")
+	if code != http.StatusNotFound || !strings.Contains(body, `<header class="top">`) || !strings.Contains(body, "Back to your bookmarks") {
+		t.Fatalf("signed in: %d, want the top bar and a way back", code)
+	}
+}
+
+// A sign-in error stays with the form, not in a message that fades.
+func TestLoginErrorInForm(t *testing.T) {
+	e := newEnv(t)
+	e.user("alice")
+	c := e.client()
+	c.get("/login")
+	_, body, _ := c.post("/login", url.Values{"username": {"alice"}, "password": {"wrong"}})
+	if strings.Count(body, `role="alert"`) != 1 || strings.Contains(body, "data-toast") {
+		t.Fatal("want one error, inside the form")
+	}
+	if !strings.Contains(body, `autocomplete="current-password" autofocus`) {
+		t.Fatal("the password isn't focused after an error")
+	}
+}
+
 func (c *client) postJSON(path string, body []byte) (int, map[string]any) {
 	c.e.t.Helper()
 	req, _ := http.NewRequest(http.MethodPost, c.e.srv.URL+path, bytes.NewReader(body))

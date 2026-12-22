@@ -2,25 +2,26 @@
 {{define "content"}}
 <div class="auth">
   {{template "auth-brand" .}}
-  <div class="card">
+  <div class="panel auth-card">
     <h1>{{t "Create your account"}}</h1>
     <p class="lead">{{if .Invite}}{{t "You've been invited to Anchor."}}{{else}}{{t "Start saving your bookmarks."}}{{end}}</p>
+    {{template "form-error" .}}
     {{if not (and .SSO .SSO.Only)}}
     <form method="post" action="/signup">
       <input type="hidden" name="csrf" value="{{.CSRF}}">
       <input type="hidden" name="invite" value="{{.Invite}}">
-      <label>{{t "Username"}} <input name="username" value="{{.Username}}" required autocomplete="username" autocapitalize="none" spellcheck="false" autofocus></label>
-      <label>{{t "Password"}} <input type="password" name="password" required minlength="10" autocomplete="new-password">
+      <label>{{t "Username"}} <input name="username" value="{{.Username}}" required autocomplete="username" autocapitalize="none" spellcheck="false"{{if not .Username}} autofocus{{end}}></label>
+      <label>{{t "Password"}} <input type="password" name="password" required minlength="10" autocomplete="new-password"{{if .Username}} autofocus{{end}}>
         <span class="hint">{{t "At least %d characters." 10}}</span></label>
       <label>{{t "Confirm password"}} <input type="password" name="confirm" required minlength="10" autocomplete="new-password"></label>
-      <button class="btn btn-primary">{{t "Create account"}}</button>
+      <button class="btn btn-primary wide">{{t "Create account"}}</button>
     </form>
     {{end}}
     {{with .SSO}}
     {{if not .Only}}<p class="or"><span>{{t "or"}}</span></p>{{end}}
     <a class="btn wide{{if .Only}} btn-primary{{end}}" href="/login/oidc?invite={{$.Invite}}">{{icon "key" "sm"}}{{t "Sign up with %s" .Name}}</a>
     {{end}}
-    <p class="verify-cancel">{{t "Already have an account? %s" (link "/login" (t "Log in"))}}</p>
   </div>
+  <p class="auth-foot">{{t "Already have an account? %s" (link "/login" (t "Log in"))}}</p>
 </div>
 {{end}}

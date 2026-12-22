@@ -5,11 +5,11 @@
    reloads the page that was asked for. */}}
 <div class="auth">
   {{template "auth-brand" .}}
-  <div class="empty-state">
+  <div class="panel auth-card">
     <span class="badge-icon">{{icon "refresh"}}</span>
-    <p class="title">{{t "You're offline"}}</p>
-    <p>{{t "Anchor needs a connection to show your bookmarks."}}</p>
-    <a class="btn btn-primary" href="">{{t "Try again"}}</a>
+    <h1>{{t "You're offline"}}</h1>
+    <p class="lead">{{t "Anchor needs a connection to show your bookmarks."}}</p>
+    <a class="btn btn-primary wide" href="">{{t "Try again"}}</a>
   </div>
 </div>
 {{end}}
