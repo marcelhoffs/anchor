@@ -868,7 +868,6 @@ td.actions { text-align: right; white-space: nowrap; }
 .panel h2 { font-size: var(--fs-xl); }
 .panel h2 + .muted, .fold > .muted { max-width: 70ch; margin-top: 4px; }
 .panel > .muted:not(:last-child) { margin-bottom: 16px; }
-a[rel~="license"] { white-space: nowrap; } /* "AGPL-3.0" on one line */
 .panel > .muted:has(+ form > .setting) { margin-bottom: 6px; }
 /* The cells' own padding hangs outside, so their text lines up with the heading. */
 .panel .table-wrap { margin: 0 -12px; }
@@ -893,6 +892,12 @@ form.panel > .setting:only-of-type { padding: 0; }
 .setting-group { min-width: 0; margin: 0; }
 .setting-actions { padding-top: 6px; }
 .setting-actions > .btn { grid-column: 2; justify-self: start; max-width: 100%; white-space: normal; }
+/* Facts laid out like settings (About). */
+.facts { margin: 0; }
+.facts .setting:last-child { padding-bottom: 0; }
+.facts dd { margin: 0; font-size: var(--fs-md); overflow-wrap: anywhere; }
+.facts .hint { margin: 2px 0 0; }
+.facts .setting-name { line-height: inherit; }
 .setting-stack { display: flex; flex-direction: column; gap: 14px; }
 .logo-now { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .logo-now .brand-mark { width: 48px; height: 48px; }

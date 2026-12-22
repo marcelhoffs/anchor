@@ -1003,10 +1003,10 @@ func TestAboutShowsVersion(t *testing.T) {
 		Version = v
 		_, body, _ := c.get("/settings/about")
 		if link == "" {
-			if !strings.Contains(body, "Anchor "+v+" is free software") {
+			if !strings.Contains(body, "<dd>"+v+"</dd>") {
 				t.Errorf("%s: version not shown", v)
 			}
-		} else if !strings.Contains(body, `Anchor <a href="`+link+`" target="_blank" rel="noopener">`+v+`</a>`) {
+		} else if !strings.Contains(body, `<dd><a href="`+link+`" target="_blank" rel="noopener">`+v+`</a>`) {
 			t.Errorf("%s: no link to %s", v, link)
 		}
 	}

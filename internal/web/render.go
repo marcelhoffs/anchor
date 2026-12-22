@@ -54,17 +54,8 @@ var funcs = template.FuncMap{
 	"sourceURL":  func() string { return sourceURL },
 	"version":    func() string { return Version },
 	"releaseURL": releaseURL,
-	// The About page's links, as values for its translated sentence. Like the
-	// page's other link, they open in a new tab.
-	"versionLink": func() template.HTML {
-		if u := releaseURL(); u != "" {
-			return template.HTML(`<a href="` + html.EscapeString(u) + `" target="_blank" rel="noopener">` + html.EscapeString(Version) + `</a>`)
-		}
-		return template.HTML(html.EscapeString(Version))
-	},
-	"licenseLink": func() template.HTML {
-		return template.HTML(`<a href="` + sourceURL + `/blob/main/LICENSE" target="_blank" rel="license noopener">AGPL-3.0</a>`)
-	},
+	// The source's address as the About page shows it.
+	"sourceName":        func() string { return strings.TrimPrefix(sourceURL, "https://") },
 	"dict":              dict,
 	"options":           options,
 	"picked":            picked,
