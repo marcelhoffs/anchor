@@ -965,6 +965,10 @@ func TestFooterLinksSource(t *testing.T) {
 func TestExtensionPage(t *testing.T) {
 	e := newEnv(t)
 	_, body, _ := e.admin().get("/settings/extension")
+	// Like the other settings pages: a way back, and no Add bookmark.
+	if !strings.Contains(body, `class="space-ctl top-back"`) || strings.Contains(body, `href="/bookmarks/new"`) {
+		t.Fatal("the extension page has the bookmarks' top bar")
+	}
 	for _, want := range []string{
 		`href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc"`,
 		`href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/"`,

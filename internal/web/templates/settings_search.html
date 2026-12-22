@@ -1,41 +1,50 @@
 {{define "title"}}{{t "Search"}}{{end}}
 {{define "content"}}
-<div class="card">
-  <h1>{{t "Settings"}}</h1>
+<div class="manage">
   {{template "settings-nav" .}}
-
-  <section aria-label="{{t "Web search"}}">
-    <form method="post" action="/settings/search" data-save>
-      <input type="hidden" name="csrf" value="{{.CSRF}}">
-      <fieldset>
-        <legend>{{t "Web search"}}</legend>
-        <label class="check"><input type="checkbox" class="switch" name="web_search" value="1"{{if eq .Prefs.WebSearch "on"}} checked{{end}}>{{t "Lets the search box search the web too."}}</label>
-      </fieldset>
-      <fieldset aria-describedby="hint-engine">
-        <legend>{{t "Search engine"}}</legend>
-        <p class="hint" id="hint-engine">{{t "Used for web searches."}}</p>
-        <button type="button" class="btn picker" popovertarget="engine-menu">
-          {{range .Engines}}{{if eq $.Prefs.Engine .ID}}<span class="picker-current">{{template "engine-mark" .}}{{.Name}}</span>{{end}}{{end}}
-          {{icon "chevron-down" "sm"}}
-        </button>
-        <div id="engine-menu" class="menu row-menu picker-menu" popover>
-          {{range .Engines}}
-          <label class="picker-option"><input type="radio" name="engine" value="{{.ID}}"{{if eq $.Prefs.Engine .ID}} checked{{end}}>{{template "engine-mark" .}}{{.Name}}</label>
-          {{end}}
+  <div class="manage-body">
+    <section class="panel" aria-labelledby="search">
+      <h2 id="search">{{t "Search"}}</h2>
+      <form method="post" action="/settings/search" data-save>
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <div class="setting" role="group" aria-labelledby="name-web-search">
+          <div class="setting-text">
+            <span class="setting-name" id="name-web-search">{{t "Web search"}}</span>
+          </div>
+          <label class="check"><input type="checkbox" class="switch" name="web_search" value="1"{{if eq .Prefs.WebSearch "on"}} checked{{end}}>{{t "Lets the search box search the web too."}}</label>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>SafeSearch</legend>
-        <label class="check"><input type="checkbox" class="switch" name="safe_search" value="1"{{if eq .Prefs.SafeSearch "on"}} checked{{end}}>{{t "Hides explicit results."}}</label>
-      </fieldset>
-      <fieldset aria-describedby="hint-region">
-        <legend id="region">{{t "Region"}}</legend>
-        <p class="hint" id="hint-region">{{t "The language and country of the results. Ecosia uses its own region and SafeSearch settings."}}</p>
-        {{template "dropdown" dict "ID" "region-picker" "Name" "search_locale" "Label" (t "Region") "Options" .Locales "Selected" .Prefs.SearchLocale}}
-      </fieldset>
-      <button class="btn btn-primary">{{t "Save search settings"}}</button>
-    </form>
-  </section>
+        <div class="setting" role="group" aria-labelledby="name-engine" aria-describedby="hint-engine">
+          <div class="setting-text">
+            <span class="setting-name" id="name-engine">{{t "Search engine"}}</span>
+            <p class="hint" id="hint-engine">{{t "Used for web searches."}}</p>
+          </div>
+          <button type="button" class="btn picker" popovertarget="engine-menu">
+            {{range .Engines}}{{if eq $.Prefs.Engine .ID}}<span class="picker-current">{{template "engine-mark" .}}{{.Name}}</span>{{end}}{{end}}
+            {{icon "chevron-down" "sm"}}
+          </button>
+          <div id="engine-menu" class="menu row-menu picker-menu" popover>
+            {{range .Engines}}
+            <label class="picker-option"><input type="radio" name="engine" value="{{.ID}}"{{if eq $.Prefs.Engine .ID}} checked{{end}}>{{template "engine-mark" .}}{{.Name}}</label>
+            {{end}}
+          </div>
+        </div>
+        <div class="setting" role="group" aria-labelledby="name-safesearch">
+          <div class="setting-text">
+            <span class="setting-name" id="name-safesearch">SafeSearch</span>
+          </div>
+          <label class="check"><input type="checkbox" class="switch" name="safe_search" value="1"{{if eq .Prefs.SafeSearch "on"}} checked{{end}}>{{t "Hides explicit results."}}</label>
+        </div>
+        <div class="setting" role="group" aria-labelledby="name-region" aria-describedby="hint-region">
+          <div class="setting-text">
+            <span class="setting-name" id="name-region">{{t "Region"}}</span>
+            <p class="hint" id="hint-region">{{t "The language and country of the results. Ecosia uses its own region and SafeSearch settings."}}</p>
+          </div>
+          {{template "dropdown" dict "ID" "region-picker" "Name" "search_locale" "Label" (t "Region") "Options" .Locales "Selected" .Prefs.SearchLocale}}
+        </div>
+        <div class="setting-actions"><button class="btn btn-primary">{{t "Save search settings"}}</button></div>
+      </form>
+    </section>
+  </div>
 </div>
 {{end}}
 

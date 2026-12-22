@@ -1,17 +1,17 @@
 {{define "title"}}{{t "Browser extension"}}{{end}}
 {{define "content"}}
-<div class="card">
-  <h1>{{t "Settings"}}</h1>
+<div class="manage">
   {{template "settings-nav" .}}
-
-  <section aria-labelledby="extension">
-    <h2 id="extension">{{t "Browser extension"}}</h2>
-    <p class="muted">{{t "Save the page you're on with one click, from the browser's toolbar. The Chrome version works in Edge too."}}</p>
-    {{/* The stores' official badges, which may be resized but not changed. */}}
-    <div class="store-badges">
-      <a href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/" target="_blank" rel="noopener"><img src="{{asset "badges/firefox.svg"}}" width="172" height="60" alt="{{t "Get the add-on for Firefox"}}"></a>
-      <a href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc" target="_blank" rel="noopener"><img src="{{asset "badges/chrome.png"}}" width="198" height="60" alt="{{t "Available in the Chrome Web Store"}}"></a>
-    </div>
-  </section>
+  <div class="manage-body">
+    <section class="panel" aria-labelledby="extension">
+      <h2 id="extension">{{t "Browser extension"}}</h2>
+      <p class="muted">{{t "Save the page you're on with one click, from the browser's toolbar. The Chrome version works in Edge too."}}</p>
+      {{/* The stores' official badges, which may be resized but not changed. */}}
+      <div class="store-badges">
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/" target="_blank" rel="noopener"><img src="{{asset "badges/firefox.svg"}}" width="172" height="60" alt="{{t "Get the add-on for Firefox"}}"></a>
+        <a href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc" target="_blank" rel="noopener"><img src="{{asset "badges/chrome.png"}}" width="198" height="60" alt="{{t "Available in the Chrome Web Store"}}"></a>
+      </div>
+    </section>
+  </div>
 </div>
 {{end}}

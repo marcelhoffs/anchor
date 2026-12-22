@@ -97,25 +97,33 @@
 {{template "content" .}}
 {{end}}
 
+{{/* Settings and admin pages: this menu beside .manage-body, whose panels hold
+   the settings. On narrow screens it is a strip above them. */}}
 {{define "settings-nav"}}
-<nav class="tabs" aria-label="{{t "Settings"}}">
-  <a href="/settings"{{if eq .Tab "appearance"}} aria-current="page"{{end}}>{{t "Appearance"}}</a>
-  <a href="/settings/search"{{if eq .Tab "search"}} aria-current="page"{{end}}>{{t "Search"}}</a>
-  <a href="/settings/security"{{if eq .Tab "security"}} aria-current="page"{{end}}>{{t "Security"}}</a>
-  <a href="/settings/tokens"{{if eq .Tab "tokens"}} aria-current="page"{{end}}>{{t "API tokens"}}</a>
-  <a href="/settings/extension"{{if eq .Tab "extension"}} aria-current="page"{{end}}>{{t "Browser extension"}}</a>
-  <a href="/settings/data"{{if eq .Tab "data"}} aria-current="page"{{end}}>{{t "Import & export"}}</a>
-</nav>
+<div class="manage-nav">
+  <h1>{{t "Settings"}}</h1>
+  <nav aria-label="{{t "Settings"}}">
+    <a class="side-link" href="/settings"{{if eq .Tab "appearance"}} aria-current="page"{{end}}>{{icon "palette" "sm"}}{{t "Appearance"}}</a>
+    <a class="side-link" href="/settings/search"{{if eq .Tab "search"}} aria-current="page"{{end}}>{{icon "search" "sm"}}{{t "Search"}}</a>
+    <a class="side-link" href="/settings/security"{{if eq .Tab "security"}} aria-current="page"{{end}}>{{icon "shield" "sm"}}{{t "Security"}}</a>
+    <a class="side-link" href="/settings/tokens"{{if eq .Tab "tokens"}} aria-current="page"{{end}}>{{icon "key" "sm"}}{{t "API tokens"}}</a>
+    <a class="side-link" href="/settings/extension"{{if eq .Tab "extension"}} aria-current="page"{{end}}>{{icon "puzzle" "sm"}}{{t "Browser extension"}}</a>
+    <a class="side-link" href="/settings/data"{{if eq .Tab "data"}} aria-current="page"{{end}}>{{icon "arrow-down-up" "sm"}}{{t "Import & export"}}</a>
+  </nav>
+</div>
 {{end}}
 
 {{define "admin-nav"}}
-<nav class="tabs" aria-label="{{t "Admin"}}">
-  <a href="/admin/"{{if eq .AdminTab "settings"}} aria-current="page"{{end}}>{{t "Security"}}</a>
-  <a href="/admin/users"{{if eq .AdminTab "users"}} aria-current="page"{{end}}>{{t "Users"}}</a>
-  <a href="/admin/invites"{{if eq .AdminTab "invites"}} aria-current="page"{{end}}>{{t "Invites"}}</a>
-  <a href="/admin/spaces"{{if eq .AdminTab "spaces"}} aria-current="page"{{end}}>{{t "Spaces"}}</a>
-  <a href="/admin/branding"{{if eq .AdminTab "branding"}} aria-current="page"{{end}}>{{t "Branding"}}</a>
-</nav>
+<div class="manage-nav">
+  <h1>{{t "Admin"}}</h1>
+  <nav aria-label="{{t "Admin"}}">
+    <a class="side-link" href="/admin/"{{if eq .AdminTab "settings"}} aria-current="page"{{end}}>{{icon "shield" "sm"}}{{t "Security"}}</a>
+    <a class="side-link" href="/admin/users"{{if eq .AdminTab "users"}} aria-current="page"{{end}}>{{icon "users" "sm"}}{{t "Users"}}</a>
+    <a class="side-link" href="/admin/invites"{{if eq .AdminTab "invites"}} aria-current="page"{{end}}>{{icon "mail" "sm"}}{{t "Invites"}}</a>
+    <a class="side-link" href="/admin/spaces"{{if eq .AdminTab "spaces"}} aria-current="page"{{end}}>{{icon "space" "sm"}}{{t "Spaces"}}</a>
+    <a class="side-link" href="/admin/branding"{{if eq .AdminTab "branding"}} aria-current="page"{{end}}>{{icon "palette" "sm"}}{{t "Branding"}}</a>
+  </nav>
+</div>
 {{end}}
 
 {{/* A confirmation for an action that can't be undone. The page opens it with
