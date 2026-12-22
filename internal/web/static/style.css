@@ -718,6 +718,7 @@ legend { margin-bottom: 8px; padding: 0; font-size: var(--fs-md); font-weight: v
 /* A setting: its name, what it does, then the control. */
 legend + .hint { margin: -6px 0 10px; }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 721px) { .choices.pairs { display: grid; grid-template-columns: repeat(2, max-content); } } /* two by two */
 .choice {
   display: flex; align-items: center; gap: 10px; margin: 0; min-height: 44px; padding: 0 14px;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); font-weight: var(--fw-medium); cursor: pointer;

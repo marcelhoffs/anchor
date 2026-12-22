@@ -104,9 +104,9 @@
             <span class="setting-name" id="name-sort">{{t "Sort by"}}</span>
             <p class="hint" id="hint-sort">{{t "The order your bookmarks are listed in."}}</p>
           </div>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="sort" value="newest"{{if eq .Prefs.Sort "newest"}} checked{{end}}>{{t "Newest first"}}</label>
-            <label class="choice"><input type="radio" name="sort" value="title"{{if eq .Prefs.Sort "title"}} checked{{end}}>{{t "Title, A–Z"}}</label>
+          <div class="choices pairs">
+            {{range sorts}}<label class="choice"><input type="radio" name="sort" value="{{.}}"{{if eq . $.Prefs.Sort}} checked{{end}}>{{template "sort-label" .}}</label>
+            {{end}}
           </div>
         </div>
         <div class="setting" role="radiogroup" aria-labelledby="name-descriptions" aria-describedby="hint-descriptions">

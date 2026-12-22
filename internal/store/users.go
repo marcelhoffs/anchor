@@ -41,7 +41,7 @@ type Settings struct {
 	Language string `json:"language,omitempty"` // one of Languages; "" = the first
 	// Sidebar is where the views and tags sit next to the bookmark list.
 	Sidebar string `json:"sidebar,omitempty"` // one of Sidebars; "" = the first
-	// Sort is the bookmark list order: newest first or by title.
+	// Sort is the bookmark list order: by date or by title, either way.
 	Sort string `json:"sort,omitempty"` // one of Sorts; "" = the first
 	// Descriptions shows or hides bookmark descriptions in the list.
 	Descriptions string `json:"descriptions,omitempty"` // one of DescriptionModes; "" = the first
@@ -64,7 +64,7 @@ var (
 	Fonts            = []string{"inter", "system", "roboto", "open-sans"}
 	Languages        = languages()
 	Sidebars         = []string{"left", "right"}
-	Sorts            = []string{SortNewest, SortTitle}
+	Sorts            = []string{SortNewest, SortOldest, SortTitle, SortTitleDesc}
 	DescriptionModes = []string{"show", "hide"}
 	Toggles          = []string{"off", "on"}
 	Engines          = engines()

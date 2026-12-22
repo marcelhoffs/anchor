@@ -67,6 +67,7 @@ var funcs = template.FuncMap{
 	"themeColors":       themeColors,
 	"join":              strings.Join,
 	"display":           func(b store.Bookmark) string { return cmp.Or(b.Title, b.URL) },
+	"sorts":             func() []string { return store.Sorts },
 	// site is a bookmark's domain as the list shows it.
 	"site":       func(domain string) string { return strings.TrimPrefix(domain, "www.") },
 	"asset":      assetURL,

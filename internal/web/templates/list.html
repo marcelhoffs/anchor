@@ -217,12 +217,11 @@
     {{if .CanSort}}
     {{/* The same setting as Settings › Appearance. */}}
     <div class="list-sort">
-      <button type="button" class="sort-btn" popovertarget="sort-menu"><span class="visually-hidden">{{t "Sort by"}}: </span>{{if eq .Prefs.Sort "title"}}{{t "Title, A–Z"}}{{else}}{{t "Newest first"}}{{end}}{{icon "chevrons-up-down" "sm"}}</button>
+      <button type="button" class="sort-btn" popovertarget="sort-menu"><span class="visually-hidden">{{t "Sort by"}}: </span>{{template "sort-label" .Prefs.Sort}}{{icon "chevrons-up-down" "sm"}}</button>
       <div id="sort-menu" class="menu row-menu sort-menu" popover>
         <form method="post" action="/settings/sort" data-swap data-top>
           <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="next" value="{{.Nav.ListURL .Query}}">
-          <button name="sort" value="newest"{{if ne .Prefs.Sort "title"}} aria-current="true"{{end}}>{{t "Newest first"}}</button>
-          <button name="sort" value="title"{{if eq .Prefs.Sort "title"}} aria-current="true"{{end}}>{{t "Title, A–Z"}}</button>
+          {{range sorts}}<button name="sort" value="{{.}}"{{if eq . $.Prefs.Sort}} aria-current="true"{{end}}>{{template "sort-label" .}}</button>{{end}}
         </form>
       </div>
     </div>

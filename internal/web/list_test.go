@@ -67,6 +67,13 @@ func TestListSort(t *testing.T) {
 	if _, body, _ = c.get("/"); !alphaFirst(body) {
 		t.Error("not sorted by title")
 	}
+	c.post("/settings/sort", url.Values{"sort": {"title-desc"}})
+	if _, body, _ = c.get("/"); alphaFirst(body) || !strings.Contains(body, `value="title-desc" aria-current="true"`) {
+		t.Error("not sorted by title, Z–A")
+	}
+	if _, settings, _ := c.get("/settings"); !strings.Contains(settings, `value="title-desc" checked`) || !strings.Contains(settings, `value="oldest"`) {
+		t.Error("the settings don't have the same order")
+	}
 	if _, body, _ = c.get("/?q=example"); !strings.Contains(body, ">Alpha<") || strings.Contains(body, `id="sort-menu"`) {
 		t.Error("a sort menu on a search for words")
 	}

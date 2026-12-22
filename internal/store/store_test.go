@@ -333,6 +333,12 @@ func TestSearchSortAndTotal(t *testing.T) {
 	if got, _ := order(SortTitle, 10, 0); !slices.Equal(got, []string{"Apple", "banana", "https://c.com/"}) {
 		t.Fatalf("title = %v", got)
 	}
+	if got, _ := order(SortOldest, 10, 0); !slices.Equal(got, []string{"banana", "https://c.com/", "Apple"}) {
+		t.Fatalf("oldest = %v", got)
+	}
+	if got, _ := order(SortTitleDesc, 10, 0); !slices.Equal(got, []string{"https://c.com/", "banana", "Apple"}) {
+		t.Fatalf("title, descending = %v", got)
+	}
 	if got, total := order(SortTitle, 2, 2); !slices.Equal(got, []string{"https://c.com/"}) || total != 3 {
 		t.Fatalf("second page = %v (%d)", got, total)
 	}

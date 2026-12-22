@@ -51,7 +51,7 @@ A bookmark has a URL, a title, a description, your notes, tags, and two flags: f
 
 **Favourites and archive.** Favourites are a filter, not a separate list: they stay in the main list and also appear under Favourites. Archived bookmarks leave the main list and searches, and are found under Archive or with `!archived`. Archiving takes one click, and the list then offers to undo it.
 
-**The list.** Each row ends with a star, if it's a favourite, and the day it was saved. The menu above the list sorts it newest first or by title; a search for words shows the best matches first instead. Under Settings → Appearance you choose how the list looks: the same sort order, with or without descriptions (hiding them makes the list more compact), and the sidebar on the left or the right. On phones the views sit above the search box and the tags open from the Tags button in the top bar. Next to the list, the sidebar stays in view as you scroll. Tick bookmarks and a toolbar takes the place of the sort menu, to act on them: edit one, favourite, archive or delete them, or copy or move them to another space. The box in the toolbar selects them all, or none.
+**The list.** Each row ends with a star, if it's a favourite, and the day it was saved. The menu above the list sorts it by date (newest or oldest first) or by title (A–Z or Z–A); a search for words shows the best matches first instead. Under Settings → Appearance you choose how the list looks: the same sort order, with or without descriptions (hiding them makes the list more compact), and the sidebar on the left or the right. On phones the views sit above the search box and the tags open from the Tags button in the top bar. Next to the list, the sidebar stays in view as you scroll. Tick bookmarks and a toolbar takes the place of the sort menu, to act on them: edit one, favourite, archive or delete them, or copy or move them to another space. The box in the toolbar selects them all, or none.
 
 **Keyboard shortcuts.** On the list, `/` jumps to the search box (Esc leaves it), `n` adds a bookmark, and `j` and `k` move down and up the rows. On the current row, Enter opens it, `e` edits it, `f` toggles favourite and `a` archives or unarchives it. `x` ticks it for the toolbar. After archiving, `u` undoes it. The help in the search box lists them too.
 
@@ -88,7 +88,7 @@ The search box understands a small query language. Terms combine: every conditio
 | `after:2026-01-01` | Saved on or after this date (UTC) |
 | `before:2026-06-01` | Saved before this date (UTC) |
 
-Words are searched in titles, descriptions, notes, URLs and tags, ignoring case and accents (`cafe` finds `café`). Matches are ranked by relevance, with a match in the title counting three times as much as one elsewhere. Without search words, bookmarks are listed newest first, or by title if you chose that under Settings → Appearance.
+Words are searched in titles, descriptions, notes, URLs and tags, ignoring case and accents (`cafe` finds `café`). Matches are ranked by relevance, with a match in the title counting three times as much as one elsewhere. Without search words, bookmarks are listed newest first, or in the order you chose above the list or under Settings → Appearance.
 
 Search uses SQLite's full-text index (FTS5), which is kept up to date as bookmarks change.
 
