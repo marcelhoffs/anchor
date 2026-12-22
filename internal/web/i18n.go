@@ -93,6 +93,7 @@ func langFuncs(l i18n.Lang) template.FuncMap {
 		"ago":       func(t time.Time) string { return ago(l, t) },
 		"date":      func(t time.Time) string { return dateText(l, t, true) },
 		"dayMonth":  func(t time.Time) string { return dateText(l, t, false) },
+		"savedDay":  func(t time.Time) string { return savedDay(l, t, time.Now()) },
 		"roleLabel": func(r store.Role) string { return roleLabel(l, r) },
 	}
 }
@@ -171,6 +172,20 @@ func dateText(l i18n.Lang, t time.Time, year bool) string {
 		s += fmt.Sprintf(" %d", t.Year())
 	}
 	return s
+}
+
+// savedDay is the day a bookmark was saved, short enough for its row: today,
+// yesterday, or the date, with the year only when it isn't this one. Days are
+// t's own (UTC, from the store), as they are for after: and before: in a search.
+func savedDay(l i18n.Lang, t, now time.Time) string {
+	now = now.In(t.Location())
+	switch day := t.Format(time.DateOnly); day {
+	case now.Format(time.DateOnly):
+		return l.T("Today")
+	case now.AddDate(0, 0, -1).Format(time.DateOnly):
+		return l.T("Yesterday")
+	}
+	return dateText(l, t, t.Year() != now.Year())
 }
 
 // roleLabel names a space role for people.

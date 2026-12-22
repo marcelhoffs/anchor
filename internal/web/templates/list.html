@@ -53,6 +53,7 @@
       <div class="search-help">
         <button type="button" class="icon-btn" aria-label="{{t "Search syntax"}}" aria-describedby="search-tips">{{icon "help"}}</button>
         <div id="search-tips" class="tooltip" role="tooltip">
+          <div>
           <p class="tooltip-title">{{t "Search syntax"}}</p>
           <dl>
             <dt><code>kubernetes ingress</code></dt><dd>{{t "All of these words"}}</dd>
@@ -69,6 +70,24 @@
             <dt><code>before:2026-06-01</code></dt><dd>{{t "Saved before a date"}}</dd>
           </dl>
           <p class="tooltip-foot">{{t "Combine them, for example %s." (code "#go site:github.com")}}</p>
+          </div>
+          {{/* What keys.js does. Not shown on touch screens. */}}
+          <div class="tooltip-keys">
+            <p class="tooltip-title">{{t "Keyboard shortcuts"}}</p>
+            <dl>
+              <dt><kbd>/</kbd></dt><dd>{{t "Search"}}</dd>
+              <dt><kbd>n</kbd></dt><dd>{{t "Add bookmark"}}</dd>
+              <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>{{t "Next or previous bookmark"}}</dd>
+              <dt><kbd>Enter</kbd></dt><dd>{{t "Open it"}}</dd>
+              {{if .CanWrite}}
+              <dt><kbd>x</kbd></dt><dd>{{t "Select it"}}</dd>
+              <dt><kbd>e</kbd></dt><dd>{{t "Edit it"}}</dd>
+              <dt><kbd>f</kbd></dt><dd>{{t "Favourite on or off"}}</dd>
+              <dt><kbd>a</kbd></dt><dd>{{t "Archive or unarchive it"}}</dd>
+              <dt><kbd>u</kbd></dt><dd>{{t "Undo archiving"}}</dd>
+              {{end}}
+            </dl>
+          </div>
         </div>
       </div>
       <button class="btn btn-primary search-btn">{{icon "search" "sm"}}<span class="label-sm">{{t "Search"}}</span></button>
@@ -136,10 +155,14 @@
   <form id="bulk-form" method="post" action="/bookmarks/bulk" data-swap hidden>
     <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="next" value="{{.Here}}"><input type="hidden" name="from" value="{{.Space}}">
   </form>
-  <div class="bulk-bar" role="toolbar" aria-label="{{t "Selected bookmarks"}}">
+  {{end}}
+  {{if or .CanWrite .CanSort}}
+  <div class="bulk-bar">
+    {{if .CanWrite}}
     <button type="button" class="icon-btn bulk-all" title="{{t "Select all"}}" aria-label="{{t "Select all"}}" data-none="{{t "Select none"}}" hidden>{{icon "check-check"}}</button>
     <span class="bulk-count" aria-live="polite" data-single="{{tn 1 "%d selected" "%d selected"}}" data-plural="{{tn 2 "%d selected" "%d selected"}}"></span>
-    <div class="bulk-actions">
+    {{/* Shown while something is ticked; the sort order is the rest of the time. */}}
+    <div class="bulk-actions" role="toolbar" aria-label="{{t "Selected bookmarks"}}">
       <button class="icon-btn" form="bulk-form" name="action" value="edit" data-needs="one" title="{{t "Edit"}}" aria-label="{{t "Edit"}}">{{icon "pencil"}}</button>
       <button type="button" class="icon-btn" popovertarget="bulk-fav" title="{{t "Favourites"}}" aria-label="{{t "Favourites"}}">{{icon "star"}}</button>
       <div id="bulk-fav" class="menu row-menu" popover>
@@ -190,6 +213,20 @@
         {{end}}
       </div>
     </div>
+    {{end}}
+    {{if .CanSort}}
+    {{/* The same setting as Settings › Appearance. */}}
+    <div class="list-sort">
+      <button type="button" class="sort-btn" popovertarget="sort-menu"><span class="visually-hidden">{{t "Sort by"}}: </span>{{if eq .Prefs.Sort "title"}}{{t "Title, A–Z"}}{{else}}{{t "Newest first"}}{{end}}{{icon "chevrons-up-down" "sm"}}</button>
+      <div id="sort-menu" class="menu row-menu sort-menu" popover>
+        <form method="post" action="/settings/sort" data-swap data-top>
+          <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="next" value="{{.Nav.ListURL .Query}}">
+          <button name="sort" value="newest"{{if ne .Prefs.Sort "title"}} aria-current="true"{{end}}>{{t "Newest first"}}</button>
+          <button name="sort" value="title"{{if eq .Prefs.Sort "title"}} aria-current="true"{{end}}>{{t "Title, A–Z"}}</button>
+        </form>
+      </div>
+    </div>
+    {{end}}
   </div>
   {{end}}
   <ul class="bookmarks">
@@ -211,10 +248,14 @@
         </div>
         {{if ne $.Prefs.Descriptions "hide"}}<p class="bm-desc">{{.Description}}</p>{{end}}
         <div class="bm-meta">
-          <span class="domain">{{.Domain}}</span>
+          <span class="domain">{{site .Domain}}</span>
           {{if .IsArchived}}<span class="badge">{{t "Archived"}}</span>{{end}}
           {{if .IsShared}}<a class="badge" href="/bookmarks/{{.ID}}/edit?next={{$.Here}}#sharing">{{icon "link" "xs"}}{{t "Shared"}}</a>{{end}}
         </div>
+      </div>
+      <div class="bm-side">
+        {{if .IsFavourite}}<span class="bm-fav" title="{{t "Favourite"}}">{{icon "star" "sm filled"}}<span class="visually-hidden">{{t "Favourite"}}</span></span>{{end}}
+        <time datetime="{{.CreatedAt.Format "2006-01-02"}}" title="{{t "Saved on %s" (date .CreatedAt)}}">{{savedDay .CreatedAt}}</time>
       </div>
     </li>
   {{end}}

@@ -432,6 +432,24 @@ func (s *Server) saveAppearance(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/settings?done=appearance", http.StatusSeeOther)
 }
 
+// saveSort is the list's own sort menu: the same setting as under
+// Appearance, and then back to the list.
+func (s *Server) saveSort(w http.ResponseWriter, r *http.Request) {
+	u := currentUser(r)
+	st := u.Settings
+	st.Sort = r.PostFormValue("sort")
+	err := s.store.SaveSettings(r.Context(), u.ID, st)
+	if isValidation(err) {
+		http.Error(w, errMsg(err).In(langOf(r)), http.StatusUnprocessableEntity)
+		return
+	}
+	if err != nil {
+		s.serverError(w, r, err)
+		return
+	}
+	http.Redirect(w, r, safeNext(r.PostFormValue("next")), http.StatusSeeOther)
+}
+
 func (s *Server) searchSettings(w http.ResponseWriter, r *http.Request) {
 	s.renderSearchSettings(w, r, http.StatusOK, data{"Notice": settingsNotices[r.URL.Query().Get("done")]})
 }

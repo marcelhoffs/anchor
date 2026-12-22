@@ -49,7 +49,12 @@
     var typing = document.activeElement === input && input.value !== typed;
     if (!typing) input.value = fresh.querySelector("#q").value;
     fresh.replaceWith(row);
+    // Beside the list, the sidebar scrolls on its own: it stays where it was.
+    var side = main.querySelector(".sidebar");
+    var sideTop = side ? side.scrollTop : 0;
     main.replaceChildren(next.content);
+    side = main.querySelector(".sidebar");
+    if (side) side.scrollTop = sideTop;
     settled();
     var heading = main.querySelector(".list-head h1");
     document.title = heading.textContent + " · Anchor";
@@ -121,7 +126,8 @@
 
   // send posts a form as the browser would. The list it redirects to takes
   // this history entry's place, and the page and the keyboard's place in the
-  // rows stay where they are.
+  // rows stay where they are; a form marked data-top (a new sort order)
+  // starts at the top.
   function send(form, button) {
     var body = new URLSearchParams(new FormData(form));
     if (button && button.name) body.append(button.name, button.value);
@@ -135,7 +141,7 @@
       here = location.href;
       var row = rows()[Math.min(place, rows().length - 1)];
       if (place >= 0 && row && document.activeElement !== input) row.querySelector(".bm-title").focus({ preventScroll: true });
-      window.scrollTo(0, top); // the browser anchors the replaced page elsewhere
+      window.scrollTo(0, form.hasAttribute("data-top") ? 0 : top); // the browser anchors the replaced page elsewhere
     }).catch(function (err) {
       var res = err.response;
       if (res && res.ok) {

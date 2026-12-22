@@ -224,7 +224,7 @@ func TestSpaceSwitcher(t *testing.T) {
 	if !strings.Contains(body, "go.dev") {
 		t.Fatal("reader doesn't see the space's bookmarks")
 	}
-	for _, control := range []string{`/bookmarks/bulk`, `class="bm-check"`, `class="bulk-bar"`, `/bookmarks/` + bid + `/edit`} {
+	for _, control := range []string{`/bookmarks/bulk`, `class="bm-check"`, `class="bulk-actions"`, `/bookmarks/` + bid + `/edit`} {
 		if strings.Contains(body, control) {
 			t.Errorf("reader's list has %s", control)
 		}
