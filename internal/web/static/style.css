@@ -626,8 +626,6 @@ label { display: block; margin-bottom: 16px; font-size: var(--fs-md); font-weigh
 }
 textarea { resize: vertical; }
 .hint { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
-.field { margin-bottom: 16px; }
-.field > label { margin-bottom: 0; }
 /* Tag type-ahead (tags.js) */
 .combo { position: relative; }
 .suggestions {
@@ -647,7 +645,7 @@ textarea { resize: vertical; }
 .tag-chips { display: contents; }
 .tag-input .tag { padding-right: 2px; }
 .tag-input .tag:hover, .suggestions .tag:hover { text-decoration: none; }
-.tag-input input { flex: 1 1 120px; min-width: 120px; margin: 0; padding: 0 2px; border: 0; background: none; box-shadow: none; line-height: 28px; }
+.tag-input input { flex: 1 1 60px; min-width: 60px; margin: 0; padding: 0 2px; border: 0; background: none; box-shadow: none; line-height: 28px; }
 .tag-input input:focus { box-shadow: none; }
 .tag-input input::-webkit-search-cancel-button { display: none; }
 .tag-remove {
@@ -686,10 +684,6 @@ input.switch:checked::before { transform: translateX(16px); background: var(--on
 .form-narrow { max-width: 400px; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
 .mono { font-family: var(--mono); font-size: var(--fs-sm); }
-.edit-extra { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
-.edit-extra h2 { margin-bottom: 4px; }
-.edit-extra > .muted { margin-bottom: 12px; font-size: var(--fs-md); }
-.edit-extra > input { margin-bottom: 4px; }
 .danger-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
 .danger-zone > .btn-danger { margin-left: auto; } /* right, with or without a note */
 .row { display: flex; align-items: center; gap: 8px; }
@@ -940,6 +934,49 @@ form.panel > .setting:only-of-type { padding: 0; }
   .stack td.actions .link-btn { min-height: 40px; }
   .stack td[data-label] { display: flow-root; grid-column: 1 / -1; padding-left: 124px; font-size: var(--fs-sm); }
   .stack td[data-label]::before { content: attr(data-label); float: left; width: 116px; margin-left: -124px; color: var(--muted); }
+}
+
+/* Adding and editing a bookmark: the form, and on the edit page what's done
+   to the bookmark right away (sharing, fetching) beside it, or under it when
+   there's no room. The add page's form keeps the edit page's width. */
+.edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 20px; }
+.edit-new { grid-template-columns: minmax(0, 1fr); max-width: 812px; margin: 0 auto; }
+.edit-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.edit-site { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-sm); text-decoration: none; }
+.edit-site .domain { overflow-wrap: anywhere; }
+.edit-site:hover { text-decoration: underline; }
+.edit-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.edit-side .panel { padding: 20px; }
+.edit-side h2 { font-size: var(--fs-lg); }
+/* The copy button is an icon beside the link; "Copied" appears under them. */
+.edit-side .copy-row { flex-wrap: wrap; }
+.edit-side .copy-row .btn { width: 40px; padding: 0; }
+.edit-side .copy-status { flex-basis: 100%; }
+.edit-side .form-actions { gap: 8px; margin-top: 10px; }
+.edit-side .copy-status:empty { display: none; }
+/* The names take only the room they need; the fields get the rest. */
+.edit-form .setting, .edit-form .setting-actions { grid-template-columns: 112px minmax(0, 1fr); gap: 8px 24px; }
+.edit-form .setting input:not([type="checkbox"]) { max-width: none; }
+.edit-form :is(textarea, .tag-input) { margin-top: 0; }
+/* The fields grow with their text where the browser can. */
+.edit-form textarea { field-sizing: content; max-height: 60vh; }
+.edit-form #description { min-height: 68px; }
+.edit-form #notes { min-height: 140px; }
+.edit-form .switch { align-self: center; }
+.edit-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 12px; }
+.edit-actions .btn-danger { margin-left: auto; }
+/* Too narrow for both: the panels go under the form, side by side while they fit. */
+@media (max-width: 1099px) {
+  .edit { grid-template-columns: minmax(0, 1fr); }
+  .edit-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+}
+@media (max-width: 720px) {
+  .edit, .edit-side { gap: 16px; }
+  .edit-form .setting, .edit-form .setting-actions { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  /* The switch stays beside its name. */
+  .edit-form .setting:has(> .switch) { grid-template-columns: minmax(0, 1fr) auto; }
+  .edit-actions { grid-column: 1; padding-top: 6px; }
+  .edit-actions .btn { flex: 1 1 auto; } /* whole rows, whatever the language's words need */
 }
 .badge.on { border-color: transparent; background: var(--soft); color: var(--soft-text); }
 .badge.danger { border-color: var(--danger); color: var(--danger); }
