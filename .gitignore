@@ -9,3 +9,5 @@
 /licenses/
 /dist/
 /build/
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
