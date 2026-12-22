@@ -515,7 +515,7 @@ label.bm-icon .avatar { transition: background 120ms, filter 120ms; }
 .domain { font-family: var(--mono); }
 /* At the end of the row: the favourite's star and the day it was saved. */
 .bm-side { flex-shrink: 0; display: flex; align-items: center; gap: 8px; min-height: 22px; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bm-fav { display: flex; color: light-dark(#d97706, #fbbf24); }
+.bm-fav { display: flex; color: var(--accent); }
 .bookmark:has(.bm-check:checked) .bm-side { color: var(--soft-text); }
 .tag {
   display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
@@ -590,8 +590,9 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
   }
   .drawer-close { display: none; }
   /* It stays in view beside the list, and scrolls on its own when it's taller
-     than the window. */
-  .sidebar { position: sticky; top: calc(var(--top-h) + 14px); max-height: calc(100dvh - var(--top-h) - 28px); overflow-y: auto; scrollbar-width: thin; }
+     than the window: without a scrollbar, but the last tag in view fades out
+     (at the end, only the padding does). */
+  .sidebar { position: sticky; top: calc(var(--top-h) + 14px); max-height: calc(100dvh - var(--top-h) - 28px); padding-bottom: 32px; overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(to top, transparent, #000 32px); }
   .sidebar > * { flex-shrink: 0; }
   .sidebar :focus-visible { outline-offset: -2px; } /* it would be cut off */
 }
