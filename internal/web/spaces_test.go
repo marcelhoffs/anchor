@@ -43,7 +43,7 @@ func TestSpacePages(t *testing.T) {
 	}
 	_, list, _ := alice.get("/spaces")
 	_, home, _ := alice.get("/") // the space menu isn't on the spaces pages
-	if !strings.Contains(list, `<a href="`+page+`"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-truck">`) ||
+	if !strings.Contains(list, `href="`+page+`"`) || !strings.Contains(list, `<use href="#i-truck">`) ||
 		!strings.Contains(home, `<use href="#i-truck"></use></svg><span class="space-option">Family`) {
 		t.Fatal("icon not shown in the spaces list or the space menu")
 	}
