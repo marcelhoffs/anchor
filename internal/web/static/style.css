@@ -1078,6 +1078,9 @@ code, .secret { font-family: var(--mono); font-size: 0.92em; padding: 1px 6px; b
 .row-wrap label.check { margin: 0; }
 .store-badges { display: flex; flex-wrap: wrap; gap: 20px; }
 .store-badges a, .store-badges img { display: block; }
+.extension-connect { margin-top: 28px; }
+.extension-connect ~ .copy-row { flex-wrap: wrap; max-width: 560px; }
+#anchor-address { flex-basis: 220px; }
 /* A file box with its submit button beside it. */
 .file-row { display: flex; align-items: center; gap: 10px; }
 .file-row input[type="file"] { flex: 1 1 auto; min-width: 0; margin-top: 0; padding: 4px; color: var(--muted); font-size: var(--fs-md); cursor: pointer; }
@@ -1130,7 +1133,7 @@ fieldset[disabled] { opacity: 0.6; }
 :where(.secret-field) { font-family: var(--mono); font-size: var(--fs-md); }
 /* A once-shown value with its copy button (copy.js); the status announces "Copied". */
 .copy-row { display: flex; align-items: center; gap: 8px; }
-.copy-row .secret-field { flex: 1; min-width: 0; margin-top: 0; }
+.copy-row input { flex: 1; min-width: 0; margin-top: 0; }
 .copy-status { font-size: var(--fs-sm); color: var(--muted); }
 
 .jobs { margin: 0; padding: 0; list-style: none; }

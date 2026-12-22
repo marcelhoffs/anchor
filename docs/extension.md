@@ -29,7 +29,7 @@ The extension needs Chrome or Edge 123, or Firefox 140, or later.
 The settings page opens when the extension is installed, and later from the gear in its window or the browser's extension settings.
 
 1. In Anchor, create a token under **Settings → API tokens**, with *Read & write* access. Name it after the browser, so you know which one to revoke.
-2. Enter your Anchor address, such as `https://anchor.example.com`, and the token, then choose **Connect**.
+2. Enter your Anchor address, such as `https://anchor.example.com` (**Settings → Browser extension** in Anchor has it to copy), and the token, then choose **Connect**.
 3. The browser asks to let the extension reach that address. That's the only site it gets access to.
 
 The extension checks the token and says whose it is. The token is kept in this browser only, never synced. **Disconnect** removes it, and the access to the server; revoking the token in Anchor stops it working everywhere.

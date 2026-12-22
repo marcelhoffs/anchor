@@ -27,7 +27,7 @@ func (s *Server) renderTokens(w http.ResponseWriter, r *http.Request, status int
 }
 
 func (s *Server) extensionPage(w http.ResponseWriter, r *http.Request) {
-	s.render(w, r, http.StatusOK, "settings_extension", data{"Tab": "extension"})
+	s.render(w, r, http.StatusOK, "settings_extension", data{"Tab": "extension", "Address": s.cfg.BaseURL.String()})
 }
 
 func (s *Server) aboutPage(w http.ResponseWriter, r *http.Request) {

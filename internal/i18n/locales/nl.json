@@ -740,5 +740,9 @@
  "Undo archiving": "Archiveren ongedaan maken",
  "Saved on %s": "Opgeslagen op %s",
  "Today": "Vandaag",
- "Yesterday": "Gisteren"
+ "Yesterday": "Gisteren",
+ "Connect it": "Verbinden",
+ "After installing, the extension asks for this address and for an API token with read & write access. Create one under %s.": "Na de installatie vraagt de extensie om dit adres en om een API-token voor lezen en schrijven. Maak er een aan onder %s.",
+ "Anchor's address": "Adres van Anchor",
+ "Copy address": "Adres kopiëren"
 }
