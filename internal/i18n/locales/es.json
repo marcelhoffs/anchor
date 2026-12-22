@@ -740,5 +740,9 @@
  "Undo archiving": "Deshacer el archivado",
  "Saved on %s": "Guardado el %s",
  "Today": "Hoy",
- "Yesterday": "Ayer"
+ "Yesterday": "Ayer",
+ "Connect it": "Conéctala",
+ "After installing, the extension asks for this address and for an API token with read & write access. Create one under %s.": "Tras instalarla, la extensión pide esta dirección y un token de API de lectura y escritura. Crea uno en %s.",
+ "Anchor's address": "Dirección de Anchor",
+ "Copy address": "Copiar dirección"
 }

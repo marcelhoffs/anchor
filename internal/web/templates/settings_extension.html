@@ -11,7 +11,15 @@
         <a href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/" target="_blank" rel="noopener"><img src="{{asset "badges/firefox.svg"}}" width="172" height="60" alt="{{t "Get the add-on for Firefox"}}"></a>
         <a href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc" target="_blank" rel="noopener"><img src="{{asset "badges/chrome.png"}}" width="198" height="60" alt="{{t "Available in the Chrome Web Store"}}"></a>
       </div>
+      <h2 class="extension-connect">{{t "Connect it"}}</h2>
+      <p class="muted">{{t "After installing, the extension asks for this address and for an API token with read & write access. Create one under %s." (link "/settings/tokens" (t "API tokens"))}}</p>
+      <div class="copy-row">
+        <input id="anchor-address" readonly value="{{.Address}}" aria-label="{{t "Anchor's address"}}">
+        <button type="button" class="btn" data-copy="anchor-address" data-copied="{{t "Copied"}}" hidden>{{icon "copy" "sm"}}{{t "Copy address"}}</button>
+        <span class="copy-status" role="status" data-copy-status></span>
+      </div>
     </section>
   </div>
 </div>
 {{end}}
+{{define "scripts"}}<script src="{{asset "copy.js"}}"></script>{{end}}

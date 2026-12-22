@@ -15,7 +15,7 @@
     "message": "Enregistrer le lien dans Anchor"
   },
   "saved": {
-    "message": "Enregistré."
+    "message": "Enregistré"
   },
   "savedLink": {
     "message": "Lien enregistré."
@@ -26,8 +26,11 @@
   "errNotConnected": {
     "message": "Connectez-vous d'abord à votre serveur Anchor."
   },
-  "notConnected": {
-    "message": "Pas encore connecté à un serveur Anchor."
+  "welcomeTitle": {
+    "message": "Connectez-vous à votre Anchor"
+  },
+  "welcomeText": {
+    "message": "Ajoutez une seule fois l'adresse de votre serveur et un jeton d'API, puis enregistrez toute page d'ici."
   },
   "errNetwork": {
     "message": "Impossible de joindre $1."
@@ -99,19 +102,22 @@
     "message": "Désarchiver"
   },
   "archivedDone": {
-    "message": "Archivé."
+    "message": "Archivé"
   },
   "unarchivedDone": {
-    "message": "Sorti des archives."
+    "message": "Sorti des archives"
   },
   "delete": {
     "message": "Supprimer"
+  },
+  "deleteAsk": {
+    "message": "Supprimer ?"
   },
   "deleteConfirm": {
     "message": "Cliquez à nouveau pour supprimer"
   },
   "deleted": {
-    "message": "Supprimé."
+    "message": "Supprimé"
   },
   "settings": {
     "message": "Paramètres"
@@ -171,10 +177,10 @@
     "message": "Une coche verte sur le bouton de la barre d'outils indique que la page consultée est déjà enregistrée, dans le dernier espace utilisé. Pour le savoir, l'extension interroge votre serveur Anchor sur chaque page ouverte ; les adresses ne vont nulle part ailleurs."
   },
   "favouriteDone": {
-    "message": "Ajouté aux favoris."
+    "message": "Ajouté aux favoris"
   },
   "unfavouriteDone": {
-    "message": "Retiré des favoris."
+    "message": "Retiré des favoris"
   },
   "errNoToken": {
     "message": "Collez un jeton d'API."

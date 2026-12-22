@@ -974,6 +974,9 @@ func TestExtensionPage(t *testing.T) {
 	for _, want := range []string{
 		`href="https://chromewebstore.google.com/detail/anchor-bookmarks/blnphehpgbaccpbkmpgkdmmhhkeeaehc"`,
 		`href="https://addons.mozilla.org/en-US/firefox/addon/anchor-bookmarks/"`,
+		// What the extension asks for: the address, and where tokens are made.
+		`id="anchor-address" readonly value="http://localhost:`,
+		`href="/settings/tokens"`,
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("no %s", want)

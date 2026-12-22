@@ -12,7 +12,7 @@ async function init() {
   $("server").value = c.server;
   $("token").value = c.token;
   updateTokensLink();
-  $("disconnect").hidden = !c.server;
+  setConnected(!!c.server);
   if (c.server && c.token) check(c.server, c.token);
   // Firefox for Android has no keyboard shortcuts.
   const cmds = chrome.commands ? await chrome.commands.getAll().catch(() => []) : [];
@@ -59,7 +59,7 @@ $("form").addEventListener("submit", async (e) => {
   await chrome.storage.local.set({ server, token, space: same ? old.space : 0 });
   if (old.server && anchor.originPattern(old.server) !== anchor.originPattern(server)) anchor.removePermission(old.server);
   $("server").value = server;
-  $("disconnect").hidden = false;
+  setConnected(true);
   const u = new URL(server);
   if (u.protocol === "http:" && !isLocal(u.hostname)) show(`${$("message").textContent} ${t("warnHttp")}`, true);
 });
@@ -69,9 +69,16 @@ $("disconnect").addEventListener("click", async () => {
   await chrome.storage.local.remove(["server", "token", "space"]);
   if (c.server) anchor.removePermission(c.server);
   $("token").value = "";
-  $("disconnect").hidden = true;
+  setConnected(false);
   show(t("disconnected"));
 });
+
+// setConnected: once there's a connection the button saves changes to it, and
+// Disconnect removes it.
+function setConnected(on) {
+  $("save").textContent = t(on ? "save" : "connect");
+  $("disconnect").hidden = !on;
+}
 
 // check calls GET /user with the token and says who it belongs to, and
 // whether it can save (a read-only token can't).
@@ -83,7 +90,7 @@ async function check(server, token) {
     if (!scopes.includes("write")) {
       show(t("connectedReadOnly", [me.username]), true);
     } else {
-      show(t("connectedAs", [me.username, new URL(server).host]));
+      show(t("connectedAs", [me.username, new URL(server).host]), false, true);
     }
     return true;
   } catch (e) {
@@ -100,9 +107,12 @@ function isLocal(host) {
     /^172\.(1[6-9]|2\d|3[01])\./.test(host) || host.endsWith(".local") || host.endsWith(".lan") || host === "[::1]";
 }
 
-function show(text, error) {
+// show puts a message beside the buttons: red for an error, green (ok) when
+// connected.
+function show(text, error, ok) {
   const m = $("message");
   m.textContent = text;
   m.classList.toggle("error", !!error);
+  m.classList.toggle("ok", !!ok);
   m.hidden = false;
 }

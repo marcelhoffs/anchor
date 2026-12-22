@@ -18,7 +18,7 @@ start();
 async function start() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   cfg = await anchor.config();
-  if (!cfg.server || !cfg.token) return off(t("notConnected"));
+  if (!cfg.server || !cfg.token) return welcome();
   if (!(await anchor.hasPermission(cfg.server))) return off(t("errPermission", [new URL(cfg.server).host]));
   if (!tab || !anchor.savable(tab.url)) return show(t("errNotSavable"));
   try {
@@ -45,7 +45,7 @@ async function start() {
   $("space-field").hidden = spaces.length < 2;
   select.addEventListener("change", async () => {
     await chrome.storage.local.set({ space: spaceParam() });
-    load();
+    load(!bookmark);
   });
   $("url").textContent = tab.url;
   $("url").title = tab.url;
@@ -60,8 +60,9 @@ function spaceParam() {
 }
 
 // load reads the space's tags and whether tab.url is saved there, and fills
-// in the form.
-async function load() {
+// in the form. keep leaves what was typed for a new page in place, unless the
+// page turns out to be saved in this space.
+async function load(keep) {
   busy(true);
   hideMessage();
   try {
@@ -71,7 +72,8 @@ async function load() {
       anchor.request("GET", "/bookmarks/check", { space, query: { url: tab.url } }),
     ]);
     tags = tagList.results;
-    fill(check.bookmark);
+    if (keep && !check.bookmark) renderTags(); // the tags' colours differ per space
+    else fill(check.bookmark);
   } catch (e) {
     show(e.message, true);
   } finally {
@@ -86,17 +88,24 @@ function fill(b) {
   setFavourite(b ? b.is_favourite : false);
   chosen = b ? [...b.tags] : [];
   renderTags();
-  $("state").hidden = !b;
-  $("state").textContent = b ? (b.is_archived ? t("archived") : t("alreadySaved")) : "";
-  $("save").textContent = t(b ? "saveChanges" : "save");
   for (const id of ["archive", "delete"]) $(id).hidden = !b;
-  if (b) {
-    $("archive").classList.toggle("is-archived", b.is_archived);
-    label($("archive"), t(b.is_archived ? "unarchive" : "archive"));
-  }
+  showState();
   resetDelete();
   $("title").focus();
   $("title").select();
+}
+
+// showState says beside the name whether the page is saved or archived, and
+// sets the archive button to match.
+function showState() {
+  clearTimeout(doneTimer);
+  const b = bookmark;
+  $("state").classList.remove("ok");
+  $("state").hidden = !b;
+  $("state").textContent = b ? t(b.is_archived ? "archived" : "alreadySaved") : "";
+  if (!b) return;
+  $("archive").classList.toggle("is-archived", b.is_archived);
+  label($("archive"), t(b.is_archived ? "unarchive" : "archive"));
 }
 
 // Tags: typed into the input, Enter or a comma adds one; a tag the space
@@ -268,12 +277,16 @@ $("form").addEventListener("submit", async (e) => {
   }
 });
 
+// Archiving leaves the rest of the form as it is, so edits that aren't saved
+// yet stay.
 $("archive").addEventListener("click", async () => {
   busy(true);
+  hideMessage();
   try {
-    fill(await anchor.request("POST", `/bookmarks/${bookmark.id}/archive`, {
+    bookmark = await anchor.request("POST", `/bookmarks/${bookmark.id}/archive`, {
       space: spaceParam(), body: { archived: !bookmark.is_archived },
-    }));
+    });
+    showState();
     done(t(bookmark.is_archived ? "archivedDone" : "unarchivedDone"));
   } catch (err) {
     show(err.message, true);
@@ -282,7 +295,7 @@ $("archive").addEventListener("click", async () => {
   }
 });
 
-// The star: hollow, or filled yellow for a favourite. On a saved bookmark
+// The star: hollow, or filled in the accent for a favourite. On a saved bookmark
 // a click saves it straight away, like archive and delete, and leaves the
 // rest of the form as it is; on a new page it's saved with the bookmark.
 const favourite = () => $("favourite").getAttribute("aria-pressed") === "true";
@@ -314,20 +327,22 @@ function label(btn, text) {
 }
 
 // Delete asks for a second click instead of a confirm dialog, which
-// popups can't show everywhere: the first turns the button red for a few
-// seconds.
+// popups can't show everywhere: the first turns the button red and has it ask
+// "Delete?" for a few seconds.
 let armed = false;
 let disarm;
 function resetDelete() {
   armed = false;
   clearTimeout(disarm);
   $("delete").classList.remove("armed");
+  $("save").textContent = t(bookmark ? "saveChanges" : "save");
   label($("delete"), t("delete"));
 }
 $("delete").addEventListener("click", async () => {
   if (!armed) {
     armed = true;
     $("delete").classList.add("armed");
+    $("save").textContent = t("save"); // the short form: makes room for the question
     label($("delete"), t("deleteConfirm"));
     disarm = setTimeout(resetDelete, 4000);
     return;
@@ -359,26 +374,38 @@ function busy(on) {
   document.body.toggleAttribute("aria-busy", on);
 }
 
-// show puts a message above the form: blue for information, red for an
-// error, green (done) when something was saved, archived or deleted.
-function show(text, error, ok) {
+// show puts a message above the form: blue for information, red for an error.
+function show(text, error) {
   const m = $("message");
   m.textContent = text;
   m.classList.toggle("error", !!error);
-  m.classList.toggle("ok", !!ok);
   m.hidden = false;
 }
 
+// done says in green, beside the name, that something was saved, archived or
+// deleted, for a few seconds. There it doesn't push the form down, which would
+// move the buttons from under the pointer.
+let doneTimer;
 function done(text) {
-  show(text, false, true);
+  clearTimeout(doneTimer);
+  $("state").textContent = text;
+  $("state").classList.add("ok");
+  $("state").hidden = false;
+  doneTimer = setTimeout(showState, 3000);
 }
 
 function hideMessage() {
   $("message").hidden = true;
 }
 
-// off: not connected, or the connection doesn't work; point to settings.
+// welcome: not connected yet, which is no error.
+function welcome() {
+  $("welcome").hidden = false;
+  $("connect").hidden = false;
+}
+
+// off: the connection doesn't work; point to settings.
 function off(text) {
   show(text, true);
-  $("actions-off").hidden = false;
+  $("connect").hidden = false;
 }
