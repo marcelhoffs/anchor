@@ -5,10 +5,9 @@
 // Without this script the form posts and the page reloads with the notice
 // on top, and so it does if saving this way fails.
 //
-// The browser's theme colour, which Vivaldi gives its whole window, follows
-// once saved: it comes with the server's answer.
-//
-// shortcut: the tab icon stays as it was until the next page load.
+// shortcut: the browser's theme colour and the tab icon stay as they were
+// until the next page load, and setting them here is more code than a page
+// load's wait is worth.
 (function () {
   "use strict";
 
@@ -35,16 +34,12 @@
         if (res.status !== 422 && !/[?&]done=/.test(res.url)) throw new Error(res.status);
         return res.text().then(function (html) { return { html: html, url: res.url }; });
       }).then(function (page) {
-        var answer = new DOMParser().parseFromString(page.html, "text/html");
-        var message = answer.querySelector("main [data-toast]");
+        var message = new DOMParser().parseFromString(page.html, "text/html").querySelector("main [data-toast]");
         if (!message) throw new Error("no message");
         if (message.matches(".notice") && language(form) !== savedLanguage) {
           location.href = page.url; // it says so in the new language
           return;
         }
-        var themeColors = 'meta[name="theme-color"]';
-        document.querySelectorAll(themeColors).forEach(function (meta) { meta.remove(); });
-        document.head.append(...answer.querySelectorAll(themeColors));
         document.querySelector("main").append(message);
         document.dispatchEvent(new CustomEvent("anchor:content-swapped")); // menus.js shows it
       }).catch(function () {

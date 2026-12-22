@@ -243,7 +243,6 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, page
 	d["GroupAdmins"] = s.groupAdmins()
 	d["CSRF"] = csrfToken(r)
 	d["Path"] = r.URL.Path
-	d["Handheld"] = isHandheld(r) // picks the theme-color, see themeColors
 	d["Bare"] = u == nil && authPages[page]
 	d["Manage"] = managePages[page]
 	d["ErrorInForm"] = formErrorPages[page]

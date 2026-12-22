@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{{range themeColors .Prefs.Accent .Prefs.Theme .Handheld}}<meta name="theme-color" content="{{.Color}}"{{with .Media}} media="{{.}}"{{end}}>
+{{range themeColors .Prefs.Accent .Prefs.Theme}}<meta name="theme-color" content="{{.Color}}"{{with .Media}} media="{{.}}"{{end}}>
 {{end}}<meta name="csrf-token" content="{{.CSRF}}">
 {{if .Refresh}}<meta http-equiv="refresh" content="2">{{end}}
 <title>{{template "title" .}} · {{.Brand.Name}}</title>
