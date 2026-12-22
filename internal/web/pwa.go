@@ -32,33 +32,14 @@ var pageBackgrounds = map[string][2]string{
 	"bordeaux":   {"#f6f1f3", "#120c10"},
 }
 
-// darkAccents are each accent's --accent in dark mode (see style.css); the
-// light ones are in iconColours.
-var darkAccents = map[string]string{
-	"violet":     "#a78bfa",
-	"terracotta": "#fb8b4f",
-	"emerald":    "#34d399",
-	"ocean":      "#38bdf8",
-	"forest":     "#95c9a8",
-	"rose":       "#fb7185",
-	"graphite":   "#e2e8f0",
-	"sapphire":   "#60a5fa",
-	"bordeaux":   "#e092ac",
-}
-
 // themeColor is one <meta name="theme-color">; Media is empty when it
 // applies whatever the colour scheme.
 type themeColor struct{ Color, Media string }
 
 // themeColors follows the theme setting: one colour for light or dark, both
-// with a media query for system. On a computer it's the accent, which
-// browsers such as Vivaldi give their window; on phones and tablets it's the
-// page background, so the system bars blend with the page.
-func themeColors(accent, theme string, handheld bool) []themeColor {
-	c := [2]string{iconColours[accent][0], darkAccents[accent]}
-	if handheld {
-		c = pageBackgrounds[accent]
-	}
+// with a media query for system.
+func themeColors(accent, theme string) []themeColor {
+	c := pageBackgrounds[accent]
 	switch theme {
 	case "light":
 		return []themeColor{{Color: c[0]}}
@@ -69,13 +50,6 @@ func themeColors(accent, theme string, handheld bool) []themeColor {
 		{c[0], "(prefers-color-scheme: light)"},
 		{c[1], "(prefers-color-scheme: dark)"},
 	}
-}
-
-// isHandheld tells phones and tablets from computers. An iPad asking for
-// desktop sites, its default, says it's a Mac and counts as a computer.
-func isHandheld(r *http.Request) bool {
-	ua := r.UserAgent()
-	return strings.Contains(ua, "Android") || strings.Contains(ua, "Mobile")
 }
 
 // manifestURL has no asset version: the manifest is built in Go, so it can

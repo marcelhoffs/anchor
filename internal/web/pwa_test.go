@@ -137,8 +137,8 @@ func TestHeadTags(t *testing.T) {
 	for _, want := range []string{
 		`<link rel="manifest" href="/app.webmanifest?accent=ocean&amp;lang=en&amp;theme=system">`,
 		`<link rel="apple-touch-icon" href="/static/icons/apple-touch-ocean.png?v=`,
-		`<meta name="theme-color" content="#0369a1" media="(prefers-color-scheme: light)">`,
-		`<meta name="theme-color" content="#38bdf8" media="(prefers-color-scheme: dark)">`,
+		`<meta name="theme-color" content="#f0f5f7" media="(prefers-color-scheme: light)">`,
+		`<meta name="theme-color" content="#040f16" media="(prefers-color-scheme: dark)">`,
 		`viewport-fit=cover`,
 	} {
 		if !strings.Contains(body, want) {
@@ -146,37 +146,8 @@ func TestHeadTags(t *testing.T) {
 		}
 	}
 	c.post("/settings/appearance", url.Values{"accent": {"rose"}, "theme": {"dark"}})
-	if _, body, _ := c.get("/"); !strings.Contains(body, `<meta name="theme-color" content="#fb7185">`) {
+	if _, body, _ := c.get("/"); !strings.Contains(body, `<meta name="theme-color" content="#14090c">`) {
 		t.Error("dark theme should have one dark theme colour")
-	}
-}
-
-// Computers get the accent for the browser's window, phones and tablets the
-// page background for their system bars.
-func TestThemeColorByDevice(t *testing.T) {
-	e := newEnv(t)
-	for _, tc := range []struct{ name, ua, light, dark string }{
-		{"Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36", "#1d4ed8", "#60a5fa"},
-		{"Android phone", "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", "#f1f3fa", "#080d16"},
-		{"Android tablet", "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36", "#f1f3fa", "#080d16"},
-		{"iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1", "#f1f3fa", "#080d16"},
-	} {
-		req, _ := http.NewRequest("GET", e.srv.URL+"/login", nil)
-		req.Header.Set("User-Agent", tc.ua)
-		res, err := http.DefaultClient.Do(req)
-		if err != nil {
-			t.Fatal(err)
-		}
-		b, _ := io.ReadAll(res.Body)
-		res.Body.Close()
-		for _, want := range []string{
-			`<meta name="theme-color" content="` + tc.light + `" media="(prefers-color-scheme: light)">`,
-			`<meta name="theme-color" content="` + tc.dark + `" media="(prefers-color-scheme: dark)">`,
-		} {
-			if !strings.Contains(string(b), want) {
-				t.Errorf("%s: missing %s", tc.name, want)
-			}
-		}
 	}
 }
 
