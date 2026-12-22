@@ -623,7 +623,6 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
   border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow);
 }
 .card > h1 { margin-bottom: 20px; }
-.card > h1 + .intro { margin: -12px 0 20px; font-size: var(--fs-md); }
 .card section + section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
 .card section > h2 { margin-bottom: 4px; }
 .card section > .muted { margin-bottom: 16px; font-size: var(--fs-md); }
@@ -1047,9 +1046,24 @@ form.panel > .setting:only-of-type { padding: 0; }
 .field-row .picker { min-width: 0; }
 .icon-menu { width: min(332px, calc(100vw - 32px)); max-height: min(480px, 70vh); padding: 12px; overflow-y: auto; }
 .icon-menu .icon-choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Tags and saved searches: the same rows, with buttons beside the link. */
+.page-head { flex-direction: column; align-items: flex-start; }
+.row-list li { display: flex; align-items: center; gap: 2px; }
+.row-list .space-link { flex: 1; min-width: 0; min-height: 44px; margin: 4px 0; padding-block: 8px; overflow-wrap: anywhere; }
+.row-list .space-link > .muted { flex-shrink: 0; margin: 0 0 0 auto; font-variant-numeric: tabular-nums; }
+.row-list strong { font-weight: var(--fw-semibold); }
+.row-list .icon-btn { flex-shrink: 0; }
+/* The colour button is at the start of the row, so its menu opens to the right. */
+.row-list .row-menu { position-area: bottom span-right; }
+.row-dot { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; }
+.row-dot .tag-dot { width: 14px; height: 14px; }
+.row-delete:hover { color: var(--danger); }
 @media (max-width: 720px) {
   .space-list { padding: 4px; }
   .space-link { gap: 12px; padding: 8px; }
+  /* The count goes under the tag's name. */
+  .row-list .space-link:has(> .muted) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .row-list .space-link > .muted { margin: 0; }
 }
 
 .badge.on { border-color: transparent; background: var(--soft); color: var(--soft-text); }
@@ -1160,10 +1174,9 @@ progress { width: 100%; height: 8px; margin: 6px 0; accent-color: var(--accent);
 .tag-menu .tag[aria-pressed="false"] { opacity: .45; }
 .tag-menu .tag[aria-pressed="false"]:is(:hover, :focus-visible) { opacity: 1; }
 /* The button stays beside the field, even on phones. */
-.new-tag { margin-bottom: 24px; flex-wrap: nowrap; }
+.new-tag { margin-top: 16px; flex-wrap: nowrap; }
 .new-tag input { min-width: 0; }
 .new-tag .btn { flex-shrink: 0; }
-.new-tag + .intro { margin-bottom: 12px; font-size: var(--fs-md); }
 .add-member { margin: 12px 0 16px; }
 .add-member .combo { flex: 1 1 220px; }
 .add-member .combo input[role="combobox"] { width: 100%; }

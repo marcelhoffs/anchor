@@ -174,7 +174,7 @@ func TestSavedSearchesFlow(t *testing.T) {
 	if code, _, _ := c.post("/saved-searches/"+id+"/rename", url.Values{"name": {"Go"}}); code != http.StatusSeeOther {
 		t.Fatalf("rename: %d", code)
 	}
-	if _, body, _ := c.get("/saved-searches"); !strings.Contains(body, `">Go</a>`) || !strings.Contains(body, q) {
+	if _, body, _ := c.get("/saved-searches"); !strings.Contains(body, `<strong>Go</strong>`) || !strings.Contains(body, q) {
 		t.Fatal("rename not shown")
 	}
 	api := apiClient{t, e.srv.URL, apiToken(t, c, "read")}
