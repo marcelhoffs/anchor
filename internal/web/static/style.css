@@ -158,14 +158,14 @@ body::before {
   --font-open-sans: "Open Sans", var(--font-system);
   --font: var(--font-inter);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* Type scale: every font-size and weight maps onto these. */
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-lg: 16px;
-  --fs-xl: 18px;
-  --fs-2xl: 22px;
-  --fs-3xl: 24px;
+  /* Type scale: every font-size and weight maps onto these. In rem, so text
+     follows the size set in the browser; the comments are at its default. */
+  --fs-xs: 0.75rem; /* 12px */
+  --fs-sm: 0.8125rem; /* 13px */
+  --fs-md: 0.875rem; /* 14px */
+  --fs-lg: 1rem; /* 16px */
+  --fs-xl: 1.125rem; /* 18px */
+  --fs-2xl: 1.5rem; /* 24px */
   --fw-medium: 500;
   --fw-semibold: 600;
   --radius: 12px;
@@ -188,7 +188,6 @@ body {
   background: var(--bg);
   color: var(--text);
   font: var(--fs-md)/1.5 var(--font);
-  font-feature-settings: "cv11";
   -webkit-font-smoothing: antialiased;
 }
 /* The icon sprite in each page (see iconSprite in render.go). */
@@ -198,6 +197,10 @@ a:hover { color: var(--accent-text-hover); }
 h1 { margin: 0; line-height: 1.25; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
 h2 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-semibold); letter-spacing: -0.01em; }
 p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+p, .hint { text-wrap: pretty; } /* no lone word on the last line */
+strong, b { font-weight: var(--fw-semibold); }
+::placeholder { color: var(--muted); opacity: 1; }
 .muted { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -326,7 +329,7 @@ html { scroll-padding-top: var(--top-h); scrollbar-gutter: stable; }
 /* Page layout */
 main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc(56px + env(safe-area-inset-bottom, 0px)) var(--gutter-left); }
 .columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 32px; }
-.sidebar { flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; }
+.sidebar { flex: 1 1 clamp(200px, 12.5rem, 22vw); max-width: 15rem; display: flex; flex-direction: column; gap: 2px; }
 /* Sidebar on the right: same markup (navigation first for keyboard and
    screen-reader users), shown after the list. */
 :root[data-sidebar="right"] .sidebar { order: 2; }
@@ -512,13 +515,12 @@ label.bm-icon .avatar { transition: background 120ms, filter 120ms; }
 .bm-desc { color: var(--muted); font-size: var(--fs-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bm-desc:empty { display: none; }
 .bm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 1px; color: var(--muted); font-size: var(--fs-sm); }
-.domain { font-family: var(--mono); }
 /* At the end of the row: the favourite's star and the day it was saved. */
 .bm-side { flex-shrink: 0; display: flex; align-items: center; gap: 8px; min-height: 22px; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bm-fav { display: flex; color: var(--accent); }
 .bookmark:has(.bm-check:checked) .bm-side { color: var(--soft-text); }
 .tag {
-  display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 1.375rem; padding: 0 8px; border-radius: 999px;
   background: var(--soft); color: var(--soft-text); font-size: var(--fs-xs); font-weight: var(--fw-medium); text-decoration: none;
   white-space: nowrap; /* tag names can have spaces; a chip stays one line */
 }
@@ -538,7 +540,7 @@ label.bm-icon .avatar { transition: background 120ms, filter 120ms; }
 [data-color="rose"] { --tag-text: light-dark(#9f1239, #fecdd3); --tag-tint: light-dark(#ffe4e6, rgb(244 63 94 / 0.18)); --tag-dot: light-dark(#e11d48, #fb7185); }
 [data-color="purple"] { --tag-text: light-dark(#6b21a8, #e9d5ff); --tag-tint: light-dark(#f3e8ff, rgb(168 85 247 / 0.2)); --tag-dot: light-dark(#9333ea, #c084fc); }
 [data-color="slate"] { --tag-text: light-dark(#334155, #cbd5e1); --tag-tint: light-dark(#e2e8f0, rgb(148 163 184 / 0.2)); --tag-dot: light-dark(#64748b, #94a3b8); }
-.badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 1.375rem; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
 a.badge { text-decoration: none; }
 a.badge:hover { border-color: var(--accent); color: var(--text); }
 .pager { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
@@ -653,7 +655,7 @@ label { display: block; margin-bottom: 16px; font-size: var(--fs-md); font-weigh
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft);
 }
 textarea { resize: vertical; }
-.hint { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+.hint { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-md); font-weight: 400; }
 /* Tag type-ahead (tags.js) */
 .combo { position: relative; }
 .suggestions {
@@ -765,7 +767,7 @@ legend + .hint { margin: -6px 0 10px; }
 .font-sample.roboto { font-family: var(--font-roboto); }
 .font-sample.open-sans { font-family: var(--font-open-sans); }
 /* A dropdown whose options are radios (settings.html). */
-.picker { min-width: 200px; justify-content: space-between; }
+.picker { min-width: 200px; justify-content: space-between; font-weight: var(--fw-medium); }
 .picker-current { display: flex; align-items: center; gap: 10px; }
 .picker-menu { min-width: 200px; max-height: min(360px, 60vh); overflow-y: auto; }
 /* A dropdown's visible caption, where a <label> can't point at a button. */
@@ -856,7 +858,7 @@ td.actions { text-align: right; white-space: nowrap; }
   /* The star and the date sit at the end of the address line, so the title
      and tags keep the whole width. */
   .bm-side { position: absolute; right: 10px; bottom: 10px; min-height: 19px; gap: 6px; }
-  .bm-meta { margin-right: 112px; }
+  .bm-meta { margin-right: 7rem; }
   /* Header buttons shrink to icons; the label stays for screen readers. */
   .label-sm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .top-ctl { width: 40px; padding: 0; }
