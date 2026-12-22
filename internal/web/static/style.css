@@ -721,7 +721,6 @@ legend { margin-bottom: 8px; padding: 0; font-size: var(--fs-md); font-weight: v
 /* A setting: its name, what it does, then the control. */
 legend + .hint { margin: -6px 0 10px; }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; }
-@media (min-width: 721px) { .choices.pairs { display: grid; grid-template-columns: repeat(2, max-content); } } /* two by two */
 .choice {
   display: flex; align-items: center; gap: 10px; margin: 0; min-height: 44px; padding: 0 14px;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); font-weight: var(--fw-medium); cursor: pointer;
@@ -915,7 +914,7 @@ td.actions { text-align: right; white-space: nowrap; }
 .setting { align-items: start; padding: 18px 0; }
 .setting + .setting, .setting-group + .setting { border-top: 1px solid var(--border); }
 form.panel > .setting:only-of-type { padding: 0; }
-.setting > :not(.picker) { min-width: 0; }
+.setting > :not(.picker, .picker-menu) { min-width: 0; }
 .setting-name { display: block; margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
 .setting-text .hint { margin-top: 2px; }
 .setting > .setting-name, .setting-text:not(:has(.hint)):has(+ .choices) { line-height: 40px; } /* beside a button or field */
