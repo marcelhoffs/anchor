@@ -593,6 +593,9 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
      than the window: without a scrollbar, but the last tag in view fades out
      (at the end, only the padding does). */
   .sidebar { position: sticky; top: calc(var(--top-h) + 14px); max-height: calc(100dvh - var(--top-h) - 28px); padding-bottom: 32px; overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(to top, transparent, #000 32px); }
+  /* It may reach into the space under the list, down to 14px from the window's
+     edge. Otherwise the end of the page would push it up. */
+  .sidebar { margin-bottom: calc(-42px - env(safe-area-inset-bottom, 0px)); }
   .sidebar > * { flex-shrink: 0; }
   .sidebar :focus-visible { outline-offset: -2px; } /* it would be cut off */
 }
