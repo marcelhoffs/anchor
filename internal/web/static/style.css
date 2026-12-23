@@ -329,11 +329,8 @@ html { scroll-padding-top: var(--top-h); scrollbar-gutter: stable; }
 /* Page layout */
 main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc(56px + env(safe-area-inset-bottom, 0px)) var(--gutter-left); }
 .columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 32px; }
-.sidebar { flex: 1 1 clamp(200px, 12.5rem, 22vw); max-width: 15rem; display: flex; flex-direction: column; gap: 2px; }
-/* Sidebar on the right: same markup (navigation first for keyboard and
-   screen-reader users), shown after the list. */
-:root[data-sidebar="right"] .sidebar { order: 2; }
-.content { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.sidebar { display: flex; flex-direction: column; gap: 2px; }
+.content { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .side-link {
   display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; border-radius: 9px;
   color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-medium); text-decoration: none;
@@ -362,9 +359,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
 .side-empty { padding: 0 12px; font-size: var(--fs-md); color: var(--muted); }
 
 /* Search */
-/* The view bar and the search box each take a whole row above the sidebar
-   and the list. */
-.search-row { position: relative; display: flex; gap: 8px; flex-basis: 100%; margin: 8px 0 12px; }
+/* Beside the sidebar the search box is as wide as the list under it.
+   Otherwise the view bar and the search box each take a whole row. */
+.search-row { position: relative; display: flex; gap: 8px; flex-basis: 100%; }
 .search-row .search { flex-grow: 1; min-width: 0; }
 .view-bar { display: none; flex-basis: 100%; gap: 20px; margin: 0 2px -2px; overflow-x: auto; scrollbar-width: none; }
 .view-bar a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
@@ -401,6 +398,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
 /* With room, the shortcuts go beside the search syntax, so it all fits in the window. */
 @media (hover: hover) and (min-width: 900px) {
   .tooltip { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; width: 700px; }
+  /* Wider than the search box can be: it reaches over the sidebar. */
+  :root[data-sidebar="right"] .tooltip { left: 0; right: auto; }
   .tooltip-keys { margin: 0; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--border); }
 }
 kbd { display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--raised); font: inherit; font-size: var(--fs-xs); line-height: 20px; text-align: center; }
@@ -586,6 +585,15 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
    JavaScript needed). Next to the list they're shown in place: this undoes
    the popover's own hiding and placement. */
 @media (min-width: 900px) {
+  /* The sidebar starts level with the search box. The 1fr row takes up what
+     a sidebar taller than the list needs, not the search box's row. */
+  .columns { display: grid; grid-template: "side search" auto "side list" 1fr / clamp(200px, 12.5rem, 22vw) minmax(0, 1fr); }
+  /* Sidebar on the right: same markup (navigation first for keyboard and
+     screen-reader users), shown after the list. */
+  :root[data-sidebar="right"] .columns { grid-template: "search side" auto "list side" 1fr / minmax(0, 1fr) clamp(200px, 12.5rem, 22vw); }
+  .search-row { grid-area: search; margin-bottom: 12px; }
+  .sidebar { grid-area: side; }
+  .content { grid-area: list; }
   .side-tags[popover] {
     display: block; position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0;
     border: 0; background: none; color: inherit; overflow: visible;
@@ -834,13 +842,12 @@ td.actions { text-align: right; white-space: nowrap; }
    under the list and the tags into the drawer that the Tags button in the
    top bar opens. */
 @media (max-width: 899px) {
-  .sidebar { flex-basis: 100%; max-width: none; order: 2; margin-top: 18px; }
+  .sidebar { flex-basis: 100%; order: 2; margin-top: 18px; }
   .side-views { display: none; }
   /* Not display: none, which would hide the tags drawer inside it too. */
   .sidebar:not(:has(.side-searches)) { display: contents; }
   .side-searches .side-heading { margin-top: 0; }
   .view-bar { display: flex; }
-  .search-row { margin: 0; }
   .tags-btn { display: inline-flex; }
   /* The search box is narrower here, so the help spans the whole row. */
   .search { position: static; }

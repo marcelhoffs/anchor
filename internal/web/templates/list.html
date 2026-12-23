@@ -27,8 +27,8 @@
 </p>
 {{end}}
 <div class="columns">
-  {{/* The search box spans the sidebar and the list. Without room for the
-     sidebar, the views sit above it. */}}
+  {{/* The search box sits above the list, beside the sidebar. Without room
+     for the sidebar, the views sit above it. */}}
   <nav class="view-bar" aria-label="{{t "Views"}}">
     <a href="{{.Nav.ListURL ""}}"{{if eq .View "all"}} aria-current="page"{{end}} data-swap>{{icon "list" "sm"}}{{t "All bookmarks"}}</a>
     <a href="{{.Nav.ListURL "!fav"}}"{{if eq .View "fav"}} aria-current="page"{{end}} data-swap>{{icon "star" "sm"}}{{t "Favourites"}}</a>
