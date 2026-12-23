@@ -621,7 +621,7 @@ func TestSidebarPreference(t *testing.T) {
 		t.Fatalf("unknown sidebar: %d", code)
 	}
 	css, _ := assets.ReadFile("static/style.css")
-	if !strings.Contains(string(css), `:root[data-sidebar="right"] .sidebar { order: 2; }`) {
+	if !strings.Contains(string(css), `:root[data-sidebar="right"] .columns { grid-template: "search side"`) {
 		t.Fatal("no CSS for the right-hand sidebar")
 	}
 }

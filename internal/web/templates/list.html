@@ -27,8 +27,8 @@
 </p>
 {{end}}
 <div class="columns">
-  {{/* The search box spans the sidebar and the list. Without room for the
-     sidebar, the views sit above it. */}}
+  {{/* The search box sits above the list, beside the sidebar. Without room
+     for the sidebar, the views sit above it. */}}
   <nav class="view-bar" aria-label="{{t "Views"}}">
     <a href="{{.Nav.ListURL ""}}"{{if eq .View "all"}} aria-current="page"{{end}} data-swap>{{icon "list" "sm"}}{{t "All bookmarks"}}</a>
     <a href="{{.Nav.ListURL "!fav"}}"{{if eq .View "fav"}} aria-current="page"{{end}} data-swap>{{icon "star" "sm"}}{{t "Favourites"}}</a>
@@ -37,56 +37,59 @@
   <div class="search-row">
     <form class="search" method="get" action="/" role="search" data-swap>
       <input type="hidden" name="space" value="{{.Space}}">
-      {{with .WebSearch}}
-      {{/* What to search: the bookmarks or the web. search.js swaps the
-         placeholder and goes to the engine; the help is for bookmarks only. */}}
-      <button type="button" class="icon-btn picker search-in" popovertarget="search-in-menu" aria-label="{{t "Search in"}}">
-        <span class="picker-current">{{icon "search"}}<span class="visually-hidden">{{t "Bookmarks"}}</span></span>
-      </button>
-      <div id="search-in-menu" class="menu row-menu picker-menu search-in-menu" popover>
-        <label class="picker-option"><input type="radio" name="in" value="" checked data-placeholder="{{t "Search titles, notes, URLs and tags"}}">{{icon "search"}}<span>{{t "Bookmarks"}}</span></label>
-        <label class="picker-option"><input type="radio" name="in" value="{{.ID}}" data-placeholder="{{t "Search the web with %s" .Name}}" data-url="{{.URL}}">{{template "engine-mark" .Engine}}<span>{{.Name}}</span></label>
-      </div>
-      {{else}}{{icon "search"}}{{end}}
-      <label class="visually-hidden" for="q">{{t "Search bookmarks"}}</label>
-      <input id="q" type="search" name="q" value="{{.Query}}" placeholder="{{t "Search titles, notes, URLs and tags"}}">
-      <div class="search-help">
-        <button type="button" class="icon-btn" aria-label="{{t "Search syntax"}}" aria-describedby="search-tips">{{icon "help"}}</button>
-        <div id="search-tips" class="tooltip" role="tooltip">
-          <div>
-          <p class="tooltip-title">{{t "Search syntax"}}</p>
-          <dl>
-            <dt><code>kubernetes ingress</code></dt><dd>{{t "All of these words"}}</dd>
-            <dt><code>"exact phrase"</code></dt><dd>{{t "This exact phrase"}}</dd>
-            <dt><code>#homelab</code></dt><dd>{{t "Has the tag"}}</dd>
-            <dt><code>-#homelab</code></dt><dd>{{t "Doesn't have the tag"}}</dd>
-            <dt><code>#"home lab"</code></dt><dd>{{t "A tag with spaces"}}</dd>
-            <dt><code>site:github.com</code></dt><dd>{{t "On this site, including subdomains"}}</dd>
-            <dt><code>!fav</code></dt><dd>{{t "Favourites"}}</dd>
-            <dt><code>!shared</code></dt><dd>{{t "Shared with a public link"}}</dd>
-            <dt><code>!archived</code></dt><dd>{{t "Search the archive instead"}}</dd>
-            <dt><code>!untagged</code></dt><dd>{{t "Has no tags"}}</dd>
-            <dt><code>after:2026-01-01</code></dt><dd>{{t "Saved on or after a date"}}</dd>
-            <dt><code>before:2026-06-01</code></dt><dd>{{t "Saved before a date"}}</dd>
-          </dl>
-          <p class="tooltip-foot">{{t "Combine them, for example %s." (code "#go site:github.com")}}</p>
-          </div>
-          {{/* What keys.js does. Not shown on touch screens. */}}
-          <div class="tooltip-keys">
-            <p class="tooltip-title">{{t "Keyboard shortcuts"}}</p>
+      {{/* The part you type in: on desktop, a framed field beside the button. */}}
+      <div class="search-field">
+        {{with .WebSearch}}
+        {{/* What to search: the bookmarks or the web. search.js swaps the
+           placeholder and goes to the engine; the help is for bookmarks only. */}}
+        <button type="button" class="icon-btn picker search-in" popovertarget="search-in-menu" aria-label="{{t "Search in"}}">
+          <span class="picker-current">{{icon "search"}}<span class="visually-hidden">{{t "Bookmarks"}}</span></span>
+        </button>
+        <div id="search-in-menu" class="menu row-menu picker-menu search-in-menu" popover>
+          <label class="picker-option"><input type="radio" name="in" value="" checked data-placeholder="{{t "Search titles, notes, URLs and tags"}}">{{icon "search"}}<span>{{t "Bookmarks"}}</span></label>
+          <label class="picker-option"><input type="radio" name="in" value="{{.ID}}" data-placeholder="{{t "Search the web with %s" .Name}}" data-url="{{.URL}}">{{template "engine-mark" .Engine}}<span>{{.Name}}</span></label>
+        </div>
+        {{else}}{{icon "search"}}{{end}}
+        <label class="visually-hidden" for="q">{{t "Search bookmarks"}}</label>
+        <input id="q" type="search" name="q" value="{{.Query}}" placeholder="{{t "Search titles, notes, URLs and tags"}}">
+        <div class="search-help">
+          <button type="button" class="icon-btn" aria-label="{{t "Search syntax"}}" aria-describedby="search-tips">{{icon "help"}}</button>
+          <div id="search-tips" class="tooltip" role="tooltip">
+            <div>
+            <p class="tooltip-title">{{t "Search syntax"}}</p>
             <dl>
-              <dt><kbd>/</kbd></dt><dd>{{t "Search"}}</dd>
-              <dt><kbd>n</kbd></dt><dd>{{t "Add bookmark"}}</dd>
-              <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>{{t "Next or previous bookmark"}}</dd>
-              <dt><kbd>Enter</kbd></dt><dd>{{t "Open it"}}</dd>
-              {{if .CanWrite}}
-              <dt><kbd>x</kbd></dt><dd>{{t "Select it"}}</dd>
-              <dt><kbd>e</kbd></dt><dd>{{t "Edit it"}}</dd>
-              <dt><kbd>f</kbd></dt><dd>{{t "Favourite on or off"}}</dd>
-              <dt><kbd>a</kbd></dt><dd>{{t "Archive or unarchive it"}}</dd>
-              <dt><kbd>u</kbd></dt><dd>{{t "Undo archiving"}}</dd>
-              {{end}}
+              <dt><code>kubernetes ingress</code></dt><dd>{{t "All of these words"}}</dd>
+              <dt><code>"exact phrase"</code></dt><dd>{{t "This exact phrase"}}</dd>
+              <dt><code>#homelab</code></dt><dd>{{t "Has the tag"}}</dd>
+              <dt><code>-#homelab</code></dt><dd>{{t "Doesn't have the tag"}}</dd>
+              <dt><code>#"home lab"</code></dt><dd>{{t "A tag with spaces"}}</dd>
+              <dt><code>site:github.com</code></dt><dd>{{t "On this site, including subdomains"}}</dd>
+              <dt><code>!fav</code></dt><dd>{{t "Favourites"}}</dd>
+              <dt><code>!shared</code></dt><dd>{{t "Shared with a public link"}}</dd>
+              <dt><code>!archived</code></dt><dd>{{t "Search the archive instead"}}</dd>
+              <dt><code>!untagged</code></dt><dd>{{t "Has no tags"}}</dd>
+              <dt><code>after:2026-01-01</code></dt><dd>{{t "Saved on or after a date"}}</dd>
+              <dt><code>before:2026-06-01</code></dt><dd>{{t "Saved before a date"}}</dd>
             </dl>
+            <p class="tooltip-foot">{{t "Combine them, for example %s." (code "#go site:github.com")}}</p>
+            </div>
+            {{/* What keys.js does. Not shown on touch screens. */}}
+            <div class="tooltip-keys">
+              <p class="tooltip-title">{{t "Keyboard shortcuts"}}</p>
+              <dl>
+                <dt><kbd>/</kbd></dt><dd>{{t "Search"}}</dd>
+                <dt><kbd>n</kbd></dt><dd>{{t "Add bookmark"}}</dd>
+                <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>{{t "Next or previous bookmark"}}</dd>
+                <dt><kbd>Enter</kbd></dt><dd>{{t "Open it"}}</dd>
+                {{if .CanWrite}}
+                <dt><kbd>x</kbd></dt><dd>{{t "Select it"}}</dd>
+                <dt><kbd>e</kbd></dt><dd>{{t "Edit it"}}</dd>
+                <dt><kbd>f</kbd></dt><dd>{{t "Favourite on or off"}}</dd>
+                <dt><kbd>a</kbd></dt><dd>{{t "Archive or unarchive it"}}</dd>
+                <dt><kbd>u</kbd></dt><dd>{{t "Undo archiving"}}</dd>
+                {{end}}
+              </dl>
+            </div>
           </div>
         </div>
       </div>
