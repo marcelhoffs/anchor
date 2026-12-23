@@ -593,20 +593,17 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
      screen-reader users), shown after the list. */
   :root[data-sidebar="right"] .columns { grid-template: "search side" auto "list side" 1fr / minmax(0, 1fr) clamp(200px, 12.5rem, 22vw); }
   .search-row { grid-area: search; margin-bottom: 12px; }
-  /* The search box stands out: a frame in a soft accent around the field,
-     which the Search button is part of. The gap is the padding plus the
-     border, so the button has the same space on every side. */
-  .search {
-    --frame: light-dark(color-mix(in srgb, var(--tint-light) 20%, #ffffff), color-mix(in srgb, var(--tint-dark) 32%, #08070c));
-    gap: 4px; padding: 3px; border-color: transparent; background: var(--frame);
-  }
+  /* The search field stands out: a frame in a soft accent goes around it.
+     The Search button is beside it, as tall as the field inside the frame. */
+  .search { gap: 10px; padding: 0; border: 0; background: none; box-shadow: none; }
   .search-field {
-    display: flex; flex: 1; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 6px 0 14px;
-    border-radius: 11px; background: var(--surface);
+    display: flex; flex: 1; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 4px 0 12px;
+    border: 4px solid light-dark(color-mix(in srgb, var(--tint-light) 20%, #ffffff), color-mix(in srgb, var(--tint-dark) 32%, #08070c));
+    border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
   }
+  .search-field:focus-within { outline: 1px solid var(--accent); outline-offset: -1px; }
   .search-field > .icon { color: var(--accent-text); }
-  .search .search-btn { align-self: stretch; padding: 0 20px; border: 0; border-radius: 11px; background: transparent; color: var(--soft-text); }
-  .search .search-btn:hover { background: var(--accent); color: var(--on-accent); }
+  .search .search-btn { min-height: 44px; padding: 0 24px; border-radius: 10px; box-shadow: var(--shadow); }
   .sidebar { grid-area: side; }
   .content { grid-area: list; }
   .side-tags[popover] {
