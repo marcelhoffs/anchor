@@ -373,6 +373,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
   border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); color: var(--muted);
 }
 .search { position: relative; }
+.search-field { display: contents; }
 .search:focus-within { border-color: var(--accent); }
 /* No clear button: the browser's own would only empty the box. */
 .search input::-webkit-search-cancel-button { display: none; }
@@ -592,6 +593,19 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
      screen-reader users), shown after the list. */
   :root[data-sidebar="right"] .columns { grid-template: "search side" auto "list side" 1fr / minmax(0, 1fr) clamp(200px, 12.5rem, 22vw); }
   .search-row { grid-area: search; margin-bottom: 12px; }
+  /* The search box stands out: a frame in a soft accent around the field,
+     which the Search button is part of. */
+  .search {
+    --frame: light-dark(color-mix(in srgb, var(--tint-light) 20%, #ffffff), color-mix(in srgb, var(--tint-dark) 32%, #08070c));
+    gap: 0; padding: 3px; border-color: transparent; background: var(--frame);
+  }
+  .search-field {
+    display: flex; flex: 1; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 6px 0 14px;
+    border-radius: 11px; background: var(--surface);
+  }
+  .search-field > .icon { color: var(--accent-text); }
+  .search .search-btn { align-self: stretch; padding: 0 20px; border: 0; border-radius: 11px; background: transparent; color: var(--soft-text); }
+  .search .search-btn:hover { background: var(--accent); color: var(--on-accent); }
   .sidebar { grid-area: side; }
   .content { grid-area: list; }
   .side-tags[popover] {
@@ -893,7 +907,7 @@ td.actions { text-align: right; white-space: nowrap; }
   .space-ctl { padding: 0 8px; font-size: var(--fs-lg); }
   .hide-sm { display: none; }
   /* The search button becomes the field's only magnifier. */
-  .search > .icon { display: none; }
+  .search-field > .icon { display: none; }
   .search-btn { width: 36px; padding: 0; }
   .search-btn .icon { display: inline; }
 }
