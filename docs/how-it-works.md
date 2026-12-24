@@ -51,7 +51,7 @@ A bookmark has a URL, a title, a description, your notes, tags, and two flags: f
 
 **Favourites and archive.** Favourites are a filter, not a separate list: they stay in the main list and also appear under Favourites. Archived bookmarks leave the main list and searches, and are found under Archive or with `!archived`. Archiving takes one click, and the list then offers to undo it.
 
-**The list.** Each row ends with a star, if it's a favourite, and the day it was saved. The menu above the list sorts it by date (newest or oldest first) or by title (A–Z or Z–A); a search for words shows the best matches first instead. Under Settings → Appearance you choose how the list looks: the same sort order, with or without descriptions (hiding them makes the list more compact), and the sidebar on the left or the right. On phones the views sit above the search box and the tags open from the Tags button in the top bar. Next to the list, the sidebar stays in view as you scroll. Tick bookmarks and a toolbar takes the place of the sort menu, to act on them: edit one, favourite, archive or delete them, or copy or move them to another space. The box in the toolbar selects them all, or none.
+**The list.** Each row ends with a star, if it's a favourite, and the day it was saved. The menu above the list sorts it by date (newest or oldest first) or by title (A–Z or Z–A); a search for words shows the best matches first instead. Under Settings → Appearance you choose how the list looks: the same sort order, with or without descriptions (hiding them makes the list more compact), and the sidebar on the left or the right. On phones the views sit above the search box and the saved searches and tags open from the Tags button in the top bar. Next to the list, the sidebar stays in view as you scroll. Tick bookmarks and a toolbar takes the place of the sort menu, to act on them: edit one, favourite, archive or delete them, or copy or move them to another space. The box in the toolbar selects them all, or none.
 
 **Keyboard shortcuts.** On the list, `/` jumps to the search box (Esc leaves it), `n` adds a bookmark, and `j` and `k` move down and up the rows. On the current row, Enter opens it, `e` edits it, `f` toggles favourite and `a` archives or unarchives it. `x` ticks it for the toolbar. After archiving, `u` undoes it. The help in the search box lists them too.
 
@@ -61,7 +61,7 @@ A bookmark has a URL, a title, a description, your notes, tags, and two flags: f
 
 Each space has its own tags. They are created on the Tags page before bookmarks can use them, which keeps typos from turning into new tags. Names may contain spaces but not commas or double quotes.
 
-To tag a bookmark from the list, drag its icon onto a tag in the sidebar. With `!untagged` in the search box you find the bookmarks that still need one.
+To tag a bookmark from the list, drag its icon onto a tag in the sidebar. Bookmarks that still need one are under Untagged, above the tags in the sidebar, or with `!untagged` in the search box.
 
 Every tag has a colour, shown as a dot in the sidebar and on its chips. A new tag gets one picked from its name; choose another on the Tags page. There are eight: blue, teal, green, amber, orange, rose, purple and slate.
 

@@ -254,6 +254,9 @@ func TestDragToTag(t *testing.T) {
 		!strings.Contains(body, "dragtag.js") {
 		t.Fatal("list page lacks the drag and drop hooks")
 	}
+	if !strings.Contains(body, `class="side-link untagged" href="`+e.listLink("root", "!untagged")+`"`) {
+		t.Fatal("the sidebar doesn't list the untagged bookmarks")
+	}
 	tagJSON := func(c *client, bookmark, tag string) (int, string) {
 		req, _ := http.NewRequest(http.MethodPost, e.srv.URL+"/bookmarks/"+bookmark+"/tags", strings.NewReader("tag="+tag))
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -268,8 +271,11 @@ func TestDragToTag(t *testing.T) {
 	}
 	code, out := tagJSON(c, "1", "2") // "home lab"
 	link, _ := json.Marshal(listURL(personal(e.store, e.userID("root")).SpaceID(), `#"home lab"`))
-	if code != http.StatusOK || out != `{"tags":[{"name":"home lab","url":`+string(link)+`,"color":"`+store.TagColor("home lab", "")+`"}],"count":1}`+"\n" {
+	if code != http.StatusOK || out != `{"tags":[{"name":"home lab","url":`+string(link)+`,"color":"`+store.TagColor("home lab", "")+`"}],"count":1,"untagged":0}`+"\n" {
 		t.Fatalf("tag: %d %s", code, out)
+	}
+	if _, body, _ := c.get("/"); strings.Contains(body, `class="side-link untagged"`) {
+		t.Fatal("Untagged listed with every bookmark tagged")
 	}
 	if _, body, _ := c.get("/?q=%21untagged"); strings.Contains(body, ">Go</a>") || !strings.Contains(body, "Untagged bookmarks") {
 		t.Fatal("tagged bookmark still listed as untagged")

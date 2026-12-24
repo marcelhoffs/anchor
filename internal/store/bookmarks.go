@@ -507,15 +507,18 @@ type Counts struct {
 	All        int // not archived
 	Favourites int // favourites, not archived
 	Archived   int
+	Untagged   int // without tags, not archived
 }
 
 func (s *Store) CountBookmarks(ctx context.Context, sc Scope) (Counts, error) {
 	var c Counts
-	// Three counts, each a range of bookmarks_space_flags, rather than one
+	// Separate counts, each a range of bookmarks_space_flags, rather than one
 	// pass that reads every row's flags.
 	err := s.r.QueryRowContext(ctx,
 		`SELECT (SELECT count(*) FROM bookmarks WHERE space_id = ?1 AND is_archived = 0),
 		        (SELECT count(*) FROM bookmarks WHERE space_id = ?1 AND is_archived = 0 AND is_favourite = 1),
-		        (SELECT count(*) FROM bookmarks WHERE space_id = ?1 AND is_archived = 1)`, sc.spaceID).Scan(&c.All, &c.Favourites, &c.Archived)
+		        (SELECT count(*) FROM bookmarks WHERE space_id = ?1 AND is_archived = 1),
+		        (SELECT count(*) FROM bookmarks b WHERE space_id = ?1 AND is_archived = 0
+		           AND NOT EXISTS (SELECT 1 FROM bookmark_tags bt WHERE bt.bookmark_id = b.id))`, sc.spaceID).Scan(&c.All, &c.Favourites, &c.Archived, &c.Untagged)
 	return c, err
 }

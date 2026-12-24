@@ -76,6 +76,8 @@
   --on-accent: light-dark(#ffffff, #0c0d11);
   /* Highlights (the current view, a ticked row) from the tint too. */
   --soft: light-dark(color-mix(in srgb, var(--tint-light) 10%, #ffffff), color-mix(in srgb, var(--tint-dark) 18%, #08070c));
+  /* A stronger one, for the current view on the bare page, where --soft hardly shows. */
+  --soft-strong: light-dark(color-mix(in srgb, var(--tint-light) 17%, #ffffff), color-mix(in srgb, var(--tint-dark) 30%, #08070c));
   --soft-text: light-dark(color-mix(in srgb, var(--tint-light) 75%, #000000), color-mix(in srgb, var(--tint-dark) 55%, #ffffff));
   /* The accent as a text colour on the page; only violet needs another. */
   --accent-text: var(--accent);
@@ -343,6 +345,14 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
 /* A tag's dot stands in for the other links' icons, in the same width. */
 .side-link .tag-dot { margin: 0 4px; }
 .side-link[aria-current="page"] .count { color: var(--soft-text); }
+/* On the list page the icons are quieter than the names beside them. */
+.sidebar .side-link .icon { color: var(--muted); }
+.sidebar .side-link[aria-current="page"] { background: var(--soft-strong); }
+.sidebar .side-link[aria-current="page"] .icon { color: var(--accent-text); }
+/* Not a tag, but the bookmarks without one: an empty dot. */
+.side-link.untagged:not([aria-current="page"]) { color: var(--muted); }
+.side-link.untagged[hidden] { display: none; }
+.side-link.untagged .tag-dot { border: 1.5px dashed currentColor; background: none; }
 /* Dragging a bookmark's icon onto a tag tags it (dragtag.js): the tags that
    take a drop show it while one is dragged, and the one under it lights up.
    The icon keeps the link's pointer: a click opens the bookmark. */
@@ -354,8 +364,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
 }
 .side-heading { margin: 20px 12px 6px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .side-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.side-manage { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -6px -8px -6px 0; border-radius: var(--radius); color: var(--muted); transition: background-color 120ms, color 120ms; }
-.side-manage:hover { background: var(--raised); color: var(--text); }
+.side-manage { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -6px -8px -6px 0; border-radius: var(--radius); color: var(--muted); opacity: 0.75; transition: background-color 120ms, color 120ms, opacity 120ms; }
+.side-manage:is(:hover, :focus-visible) { background: var(--raised); color: var(--text); opacity: 1; }
 .side-empty { padding: 0 12px; font-size: var(--fs-md); color: var(--muted); }
 
 /* Search */
@@ -363,10 +373,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
    Otherwise the view bar and the search box each take a whole row. */
 .search-row { position: relative; display: flex; gap: 8px; flex-basis: 100%; }
 .search-row .search { flex-grow: 1; min-width: 0; }
-.view-bar { display: none; flex-basis: 100%; gap: 20px; margin: 0 2px -2px; overflow-x: auto; scrollbar-width: none; }
-.view-bar a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
+.view-bar { display: none; flex-basis: 100%; margin: -8px 0 -6px; overflow-x: auto; scrollbar-width: none; }
+/* 44px to tap; the current one's background is a little lower than that. */
+.view-bar a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; border-block: 4px solid transparent; border-radius: 13px; background-clip: padding-box; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
 .view-bar a:hover { color: var(--text); }
-.view-bar a[aria-current="page"] { color: var(--accent-text); font-weight: var(--fw-semibold); }
+.view-bar a[aria-current="page"] { background-color: var(--soft-strong); color: var(--soft-text); font-weight: var(--fw-semibold); }
 .tags-btn { display: none; }
 /* The search field stands out: a frame in a soft accent goes around it.
    The Search button is beside it, as tall as the field inside the frame. */
@@ -585,7 +596,7 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
   @keyframes confirm-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 }
 
-/* The sidebar's tags, which on phones are a drawer (HTML popover, no
+/* The sidebar's saved searches and tags, which on phones are a drawer (HTML popover, no
    JavaScript needed). Next to the list they're shown in place: this undoes
    the popover's own hiding and placement. */
 @media (min-width: 900px) {
@@ -602,7 +613,7 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
     display: block; position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0;
     border: 0; background: none; color: inherit; overflow: visible;
   }
-  .drawer-close { display: none; }
+  .drawer-head { display: none; }
   /* It stays in view beside the list, and scrolls on its own when it's taller
      than the window: without a scrollbar, but the last tag in view fades out
      (at the end, only the padding does). It sticks where it starts, main's
@@ -624,9 +635,13 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
     box-shadow: -24px 0 64px rgb(0 0 0 / 0.24); overflow-y: auto;
   }
   .drawer::backdrop { background: rgb(15 23 42 / 0.45); backdrop-filter: blur(2px); }
-  .drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-  .drawer-head .side-heading { margin: 0 12px; }
-  .drawer-head .side-heading-row { flex: 1; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; }
+  .drawer-title { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-semibold); }
+  .drawer .side-heading { margin: 12px 12px 0; }
+  .drawer .side-manage { width: 44px; height: 44px; margin: -6px -10px -6px 0; }
+  .drawer .side-link { min-height: 44px; }
+  /* A tag or saved search is what the list shows: its button says so. */
+  :root:has(.drawer [aria-current="page"]) .tags-btn { border-color: transparent; background: var(--soft-strong); color: var(--soft-text); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .drawer:popover-open { animation: drawer-in 180ms ease-out; }
@@ -846,15 +861,12 @@ td.actions { text-align: right; white-space: nowrap; }
 
 /* The list and the sidebar need about 840px side by side (560 + 200 + gaps
    and margins). Below that, as on tablets in portrait and phones in
-   landscape, the views move to a bar under the search box, the saved searches
-   under the list and the tags into the drawer that the Tags button in the
-   top bar opens. */
+   landscape, the views move to a bar above the search box, and the saved searches
+   and tags into the drawer that the Tags button in the top bar opens. */
 @media (max-width: 899px) {
-  .sidebar { flex-basis: 100%; order: 2; margin-top: 18px; }
   .side-views { display: none; }
-  /* Not display: none, which would hide the tags drawer inside it too. */
-  .sidebar:not(:has(.side-searches)) { display: contents; }
-  .side-searches .side-heading { margin-top: 0; }
+  /* Not display: none, which would hide the drawer inside it too. */
+  .sidebar { display: contents; }
   .view-bar { display: flex; }
   .tags-btn { display: inline-flex; }
   /* The search box is narrower here, so the help spans the whole row. */

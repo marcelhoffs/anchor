@@ -10,7 +10,7 @@
     {{range .SavedSearchList}}
     <li>
       <a class="space-link" href="{{$.Nav.ListURL .Query}}">
-        {{icon "layers"}}
+        {{icon "search-plus"}}
         <span class="space-text"><strong>{{.Name}}</strong><span class="muted mono">{{.Query}}</span></span>
       </a>
       <button type="button" class="icon-btn" popovertarget="rename-search-{{.ID}}" title="{{t "Rename"}}" aria-label="{{t "Rename saved search %s" .Name}}">{{icon "pencil"}}</button>
@@ -33,7 +33,7 @@
   </ul>
   {{else}}
   <div class="empty-state">
-    <span class="badge-icon">{{icon "layers"}}</span>
+    <span class="badge-icon">{{icon "search-plus"}}</span>
     <p class="title">{{t "No saved searches yet"}}</p>
     <p>{{t "Search your bookmarks, for example %s, then choose Save search to keep it in the sidebar." (strong "#homelab site:github.com")}}</p>
     <a class="btn btn-primary" href="{{.Nav.ListURL ""}}">{{t "Go to bookmarks"}}</a>

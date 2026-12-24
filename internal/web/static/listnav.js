@@ -19,6 +19,22 @@
     history.replaceState(history.state, "", shown.href);
   }
 
+  // reveal scrolls box, the sidebar or the drawer, just enough to show the
+  // current tag or saved search when it's out of view.
+  function reveal(box) {
+    var link = box && box.querySelector('[aria-current="page"]');
+    if (!link || !link.offsetParent) return;
+    var b = box.getBoundingClientRect(), l = link.getBoundingClientRect();
+    var above = b.top + 8 - l.top;
+    var below = l.bottom - Math.min(b.bottom, window.innerHeight) + 40; // clear of the sidebar's fade
+    if (above > 0) box.scrollTop -= above;
+    else if (below > 0) box.scrollTop += below;
+  }
+  reveal(document.querySelector(".sidebar"));
+  document.addEventListener("toggle", function (e) {
+    if (e.target.id === "tag-drawer" && e.newState === "open") reveal(e.target);
+  }, true); // it doesn't bubble
+
   // It closes popovers, and an older browser can't even ask about them:
   // there, the links and forms just load the page.
   if (!HTMLElement.prototype.showPopover) return;
@@ -49,12 +65,14 @@
     var typing = document.activeElement === input && input.value !== typed;
     if (!typing) input.value = fresh.querySelector("#q").value;
     fresh.replaceWith(row);
-    // Beside the list, the sidebar scrolls on its own: it stays where it was.
+    // Beside the list, the sidebar scrolls on its own: it stays where it was,
+    // unless that hides the tag just opened from the list.
     var side = main.querySelector(".sidebar");
     var sideTop = side ? side.scrollTop : 0;
     main.replaceChildren(next.content);
     side = main.querySelector(".sidebar");
     if (side) side.scrollTop = sideTop;
+    reveal(side);
     settled();
     var heading = main.querySelector(".list-head h1");
     document.title = heading.textContent + " · Anchor";
