@@ -127,7 +127,7 @@
   <div class="list-head">
     <h1>{{.Heading}}</h1>
     <div class="list-actions">
-      {{if and .Query (eq .View "")}}<button class="btn" popovertarget="save-search">{{icon "layers" "sm"}}<span class="label-sm">{{t "Save search"}}</span></button>{{end}}
+      {{if and .Query (eq .View "")}}<button class="btn" popovertarget="save-search">{{icon "search-plus" "sm"}}<span class="label-sm">{{t "Save search"}}</span></button>{{end}}
       {{template "pager" .}}
     </div>
   </div>

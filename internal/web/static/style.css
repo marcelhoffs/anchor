@@ -626,11 +626,6 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
      edge. Otherwise the end of the page would push it up. */
   .sidebar { margin-bottom: calc(-42px - env(safe-area-inset-bottom, 0px)); }
   .sidebar > * { flex-shrink: 0; }
-  /* A mouse needs less height than a finger, and more tags fit. */
-  @media (pointer: fine) {
-    .sidebar .side-link { min-height: 32px; }
-    .sidebar .side-heading { margin: 16px 12px 4px; }
-  }
   .sidebar :focus-visible { outline-offset: -2px; } /* it would be cut off */
 }
 @media (max-width: 899px) {
