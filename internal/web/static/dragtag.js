@@ -4,8 +4,9 @@
 //   <… data-drag-bookmark="<id>" draggable="true">  the icon, in li.bookmark
 //   <a data-tag-drop="<tag id>"><span class="count">  a tag in the sidebar
 //   <a data-flag-drop="favourite|archived">          a view in the sidebar
-// POST /bookmarks/<id>/tags answers {tags: [{name, url}], count}; the row's
-// tags and the tag's count are redrawn from it. A flag changes the row's
+//   <a class="untagged"><span class="count">         the untagged bookmarks
+// POST /bookmarks/<id>/tags answers {tags: [{name, url}], count, untagged};
+// the row's tags and the two counts are redrawn from it. A flag changes the row's
 // star, the counts and whether it's listed at all, so it goes through the
 // toolbar's form. Dragging a ticked row (select.js) does this to every
 // ticked row, with a tag request per row. Without
@@ -77,13 +78,18 @@
         return res.json();
       }).then(function (data) {
         redrawTags(row, data.tags);
-        return data.count;
+        return data;
       });
-    })).then(function (counts) {
+    })).then(function (answers) {
       // The last request to finish saw them all tagged.
-      var count = Math.max.apply(null, counts);
-            document.querySelectorAll('[data-tag-drop="' + tagID + '"] .count').forEach(function (c) {
+      var count = Math.max.apply(null, answers.map(function (a) { return a.count; }));
+      var untagged = Math.min.apply(null, answers.map(function (a) { return a.untagged; }));
+      document.querySelectorAll('[data-tag-drop="' + tagID + '"] .count').forEach(function (c) {
         c.textContent = count;
+      });
+      document.querySelectorAll(".side-link.untagged").forEach(function (link) {
+        link.querySelector(".count").textContent = untagged || "";
+        link.hidden = !untagged && !link.hasAttribute("aria-current");
       });
       document.dispatchEvent(new CustomEvent("anchor:list-changed")); // listnav.js
     }).catch(function () {

@@ -137,7 +137,7 @@ func newPager(page, pages, total int, pageURL func(int) string) pager {
 }
 
 // listView names the sidebar entry a query corresponds to ("all", "fav",
-// "archive", "#<tag>", "search:<id>", or "" for any other search) and the
+// "archive", "untagged", "#<tag>", "search:<id>", or "" for any other search) and the
 // page heading.
 func listView(q string, searches []store.SavedSearch) (view string, heading i18n.Msg) {
 	switch q = strings.TrimSpace(q); {
@@ -148,7 +148,7 @@ func listView(q string, searches []store.SavedSearch) (view string, heading i18n
 	case q == "!archived":
 		return "archive", i18n.M("Archive")
 	case q == "!untagged":
-		return "", i18n.M("Untagged bookmarks")
+		return "untagged", i18n.M("Untagged bookmarks")
 	}
 	if p := search.Parse(q); len(p.Tags) == 1 && search.TagQuery(p.Tags[0]) == q {
 		return "#" + p.Tags[0], i18n.Raw(p.Tags[0])
@@ -677,7 +677,7 @@ func tagURL(space int64, name string) string { return listURL(space, search.TagQ
 
 // tagBookmark adds a tag to a bookmark: the list page calls it when a
 // bookmark's icon is dropped on a tag. It answers with the bookmark's tags,
-// to redraw them, and the tag's new count.
+// to redraw them, the tag's new count and that of the untagged bookmarks.
 func (s *Server) tagBookmark(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	tagID, err := strconv.ParseInt(r.PostFormValue("tag"), 10, 64)
@@ -702,15 +702,21 @@ func (s *Server) tagBookmark(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
+	counts, err := s.store.CountBookmarks(r.Context(), sc)
+	if err != nil {
+		s.serverError(w, r, err)
+		return
+	}
 	type tagLink struct {
 		Name  string `json:"name"`
 		URL   string `json:"url"`
 		Color string `json:"color"`
 	}
 	out := struct {
-		Tags  []tagLink `json:"tags"`
-		Count int       `json:"count"`
-	}{Tags: []tagLink{}}
+		Tags     []tagLink `json:"tags"`
+		Count    int       `json:"count"`
+		Untagged int       `json:"untagged"`
+	}{Tags: []tagLink{}, Untagged: counts.Untagged}
 	colors := tagColors(tags)
 	for _, name := range b.Tags {
 		out.Tags = append(out.Tags, tagLink{name, tagURL(sc.SpaceID(), name), colors[name]})

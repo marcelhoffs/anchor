@@ -351,13 +351,16 @@ func TestCountBookmarks(t *testing.T) {
 	ctx := context.Background()
 	s := newTestStore(t)
 	u, other := newUser(t, s, "alice"), newUser(t, s, "bob")
+	if _, err := s.CreateTag(ctx, personal(s, u.ID), "go"); err != nil {
+		t.Fatal(err)
+	}
 	s.CreateBookmark(ctx, personal(s, u.ID), BookmarkInput{URL: "https://a.com", IsFavourite: true})
-	s.CreateBookmark(ctx, personal(s, u.ID), BookmarkInput{URL: "https://b.com"})
+	s.CreateBookmark(ctx, personal(s, u.ID), BookmarkInput{URL: "https://b.com", Tags: []string{"go"}})
 	c, _, _ := s.CreateBookmark(ctx, personal(s, u.ID), BookmarkInput{URL: "https://c.com", IsFavourite: true})
 	s.SetFlag(ctx, personal(s, u.ID), c.ID, FlagArchived, true)
 	s.CreateBookmark(ctx, personal(s, other.ID), BookmarkInput{URL: "https://d.com"})
 	got, err := s.CountBookmarks(ctx, personal(s, u.ID))
-	if err != nil || got != (Counts{All: 2, Favourites: 1, Archived: 1}) {
+	if err != nil || got != (Counts{All: 2, Favourites: 1, Archived: 1, Untagged: 1}) {
 		t.Fatalf("counts = %+v, %v", got, err)
 	}
 }

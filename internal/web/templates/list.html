@@ -1,5 +1,5 @@
 {{define "title"}}{{.Heading}}{{end}}
-{{/* On phones the tags open from the top bar, next to Add bookmark. */}}
+{{/* On phones the saved searches and tags open from the top bar, next to Add bookmark. */}}
 {{define "top-actions"}}<button class="top-ctl tags-btn" popovertarget="tag-drawer">{{icon "tag" "sm"}}<span class="label-sm">{{t "Tags"}}</span></button>{{end}}
 {{define "content"}}
 {{/* Archiving takes one click; this undoes it. */}}
@@ -98,28 +98,27 @@
   </div>
 <aside class="sidebar">
   <nav class="side-views" aria-label="{{t "Views"}}">
-    <a class="side-link" href="{{.Nav.ListURL ""}}" data-swap{{if eq .View "all"}} aria-current="page"{{end}}>{{icon "list"}}<span class="label">{{t "All bookmarks"}}</span><span class="count">{{.Counts.All}}</span></a>
-    <a class="side-link" href="{{.Nav.ListURL "!fav"}}" data-swap{{if eq .View "fav"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="favourite"{{end}}>{{icon "star"}}<span class="label">{{t "Favourites"}}</span><span class="count">{{.Counts.Favourites}}</span></a>
-    <a class="side-link" href="{{.Nav.ListURL "!archived"}}" data-swap{{if eq .View "archive"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="archived"{{end}}>{{icon "archive"}}<span class="label">{{t "Archive"}}</span><span class="count">{{.Counts.Archived}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL ""}}" data-swap{{if eq .View "all"}} aria-current="page"{{end}}>{{icon "list"}}<span class="label">{{t "All bookmarks"}}</span><span class="count">{{with .Counts.All}}{{.}}{{end}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL "!fav"}}" data-swap{{if eq .View "fav"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="favourite"{{end}}>{{icon "star"}}<span class="label">{{t "Favourites"}}</span><span class="count">{{with .Counts.Favourites}}{{.}}{{end}}</span></a>
+    <a class="side-link" href="{{.Nav.ListURL "!archived"}}" data-swap{{if eq .View "archive"}} aria-current="page"{{end}}{{if .CanWrite}} data-flag-drop="archived"{{end}}>{{icon "archive"}}<span class="label">{{t "Archive"}}</span><span class="count">{{with .Counts.Archived}}{{.}}{{end}}</span></a>
   </nav>
-  {{if .SavedSearches}}
-  <div class="side-searches">
-  <h2 class="side-heading side-heading-row">{{t "Saved searches"}}<a href="/saved-searches" class="side-manage" title="{{t "Manage saved searches"}}" aria-label="{{t "Manage saved searches"}}">{{icon "pencil" "sm"}}</a></h2>
-  <nav aria-label="{{t "Saved searches"}}">
-    {{range .SavedSearches}}
-    <a class="side-link" href="{{$.Nav.ListURL .Query}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "layers"}}<span class="label">{{.Name}}</span></a>
-    {{end}}
-  </nav>
-  </div>
-  {{end}}
-  {{/* One list of tags: in the sidebar, or on phones the drawer that slides
-     in from the right (an HTML popover; the CSS shows it in place when the
-     sidebar is). */}}
+  {{/* The saved searches and tags: in the sidebar, or on phones the drawer
+     that slides in from the right (an HTML popover; the CSS shows it in
+     place when the sidebar is). */}}
   <div id="tag-drawer" class="side-tags drawer" popover>
     <div class="drawer-head">
-      <h2 class="side-heading side-heading-row">{{t "Tags"}}<a href="/tags" class="side-manage" title="{{t "Manage tags"}}" aria-label="{{t "Manage tags"}}">{{icon "pencil" "sm"}}</a></h2>
-      <button class="icon-btn drawer-close" popovertarget="tag-drawer" popovertargetaction="hide" aria-label="{{t "Close tags"}}">{{icon "x"}}</button>
+      <p class="drawer-title">{{t "Browse"}}</p>
+      <button class="icon-btn drawer-close" popovertarget="tag-drawer" popovertargetaction="hide" aria-label="{{t "Close"}}">{{icon "x"}}</button>
     </div>
+    {{if .SavedSearches}}
+    <h2 class="side-heading side-heading-row">{{t "Saved searches"}}<a href="/saved-searches" class="side-manage" title="{{t "Manage saved searches"}}" aria-label="{{t "Manage saved searches"}}">{{icon "pencil" "sm"}}</a></h2>
+    <nav aria-label="{{t "Saved searches"}}">
+      {{range .SavedSearches}}
+      <a class="side-link" href="{{$.Nav.ListURL .Query}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "search"}}<span class="label">{{.Name}}</span></a>
+      {{end}}
+    </nav>
+    {{end}}
+    <h2 class="side-heading side-heading-row">{{t "Tags"}}<a href="/tags" class="side-manage" title="{{t "Manage tags"}}" aria-label="{{t "Manage tags"}}">{{icon "pencil" "sm"}}</a></h2>
     {{template "tag-links" .}}
   </div>
 </aside>
@@ -301,8 +300,11 @@
 
 {{define "tag-links"}}
 <nav aria-label="{{t "Tags"}}">
+  {{if or (and .Tags .Counts.Untagged) (eq .View "untagged")}}
+  <a class="side-link untagged" href="{{.Nav.ListURL "!untagged"}}" data-swap{{if eq .View "untagged"}} aria-current="page"{{end}}><span class="tag-dot" aria-hidden="true"></span><span class="label">{{t "Untagged"}}</span><span class="count">{{with .Counts.Untagged}}{{.}}{{end}}</span></a>
+  {{end}}
   {{range .Tags}}
-  <a class="side-link" href="{{$.Nav.TagURL .Name}}" data-swap{{if eq $.View (print "#" .Name)}} aria-current="page"{{end}}{{if $.CanWrite}} data-tag-drop="{{.ID}}"{{end}}><span class="tag-dot" data-color="{{.Color}}" aria-hidden="true"></span><span class="label">{{.Name}}</span><span class="count">{{.Count}}</span></a>
+  <a class="side-link" href="{{$.Nav.TagURL .Name}}" data-swap{{if eq $.View (print "#" .Name)}} aria-current="page"{{end}}{{if $.CanWrite}} data-tag-drop="{{.ID}}"{{end}}><span class="tag-dot" data-color="{{.Color}}" aria-hidden="true"></span><span class="label">{{.Name}}</span><span class="count">{{with .Count}}{{.}}{{end}}</span></a>
   {{else}}
   <p class="side-empty">{{t "No tags yet"}}</p>
   {{end}}
