@@ -368,13 +368,16 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter-right) calc
 .view-bar a:hover { color: var(--text); }
 .view-bar a[aria-current="page"] { color: var(--accent-text); font-weight: var(--fw-semibold); }
 .tags-btn { display: none; }
-.search {
-  display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 8px 0 16px;
-  border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); color: var(--muted);
+/* The search field stands out: a frame in a soft accent goes around it.
+   The Search button is beside it, as tall as the field inside the frame. */
+.search { position: relative; display: flex; align-items: center; gap: 10px; height: 52px; color: var(--muted); }
+.search-field {
+  display: flex; flex: 1; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 4px 0 12px;
+  border: 4px solid light-dark(color-mix(in srgb, var(--tint-light) 20%, #ffffff), color-mix(in srgb, var(--tint-dark) 32%, #08070c));
+  border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
 }
-.search { position: relative; }
-.search-field { display: contents; }
-.search:focus-within { border-color: var(--accent); }
+.search-field:focus-within { outline: 1px solid var(--accent); outline-offset: -1px; }
+.search-field > .icon { color: var(--accent-text); }
 /* No clear button: the browser's own would only empty the box. */
 .search input::-webkit-search-cancel-button { display: none; }
 /* Search syntax help: shown while the ? button is hovered or focused, and
@@ -421,7 +424,7 @@ kbd { display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid 
 .engine-mark.google { background: #4285f4; }
 .engine-mark.qwant { background: #5c4ee5; }
 .search input { flex-grow: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; box-shadow: none; color: var(--text); font: inherit; font-size: var(--fs-lg); }
-.search .btn { min-height: 36px; }
+.search .search-btn { min-height: 44px; padding: 0 24px; border-radius: 10px; box-shadow: var(--shadow); }
 .search-btn .icon { display: none; } /* phones show it instead of the label */
 .list-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-top: 6px; } /* as tall as the pager, so the list stays put without one */
@@ -593,17 +596,6 @@ a.badge:hover { border-color: var(--accent); color: var(--text); }
      screen-reader users), shown after the list. */
   :root[data-sidebar="right"] .columns { grid-template: "search side" auto "list side" 1fr / minmax(0, 1fr) clamp(200px, 12.5rem, 22vw); }
   .search-row { grid-area: search; margin-bottom: 12px; }
-  /* The search field stands out: a frame in a soft accent goes around it.
-     The Search button is beside it, as tall as the field inside the frame. */
-  .search { gap: 10px; padding: 0; border: 0; background: none; box-shadow: none; }
-  .search-field {
-    display: flex; flex: 1; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 4px 0 12px;
-    border: 4px solid light-dark(color-mix(in srgb, var(--tint-light) 20%, #ffffff), color-mix(in srgb, var(--tint-dark) 32%, #08070c));
-    border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
-  }
-  .search-field:focus-within { outline: 1px solid var(--accent); outline-offset: -1px; }
-  .search-field > .icon { color: var(--accent-text); }
-  .search .search-btn { min-height: 44px; padding: 0 24px; border-radius: 10px; box-shadow: var(--shadow); }
   .sidebar { grid-area: side; }
   .content { grid-area: list; }
   .side-tags[popover] {
@@ -872,7 +864,8 @@ td.actions { text-align: right; white-space: nowrap; }
 @media (max-width: 720px) {
   :root { --gutter: 16px; }
   main { padding-top: 20px; padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
-  .search { gap: 8px; padding-left: 12px; }
+  .search { gap: 8px; }
+  .search-field { gap: 8px; padding-left: 10px; }
   .bookmark { padding: 10px; gap: 10px; }
   .avatar { width: 32px; height: 32px; margin-top: 0; }
   .bm-icon { margin-top: 0; }
@@ -909,7 +902,7 @@ td.actions { text-align: right; white-space: nowrap; }
   .hide-sm { display: none; }
   /* The search button becomes the field's only magnifier. */
   .search-field > .icon { display: none; }
-  .search-btn { width: 36px; padding: 0; }
+  .search .search-btn { width: 44px; padding: 0; }
   .search-btn .icon { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
