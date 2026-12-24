@@ -114,7 +114,7 @@
     <h2 class="side-heading side-heading-row">{{t "Saved searches"}}<a href="/saved-searches" class="side-manage" title="{{t "Manage saved searches"}}" aria-label="{{t "Manage saved searches"}}">{{icon "pencil" "sm"}}</a></h2>
     <nav aria-label="{{t "Saved searches"}}">
       {{range .SavedSearches}}
-      <a class="side-link" href="{{$.Nav.ListURL .Query}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "search"}}<span class="label">{{.Name}}</span></a>
+      <a class="side-link" href="{{$.Nav.ListURL .Query}}" data-swap{{if eq $.View (print "search:" .ID)}} aria-current="page"{{end}}>{{icon "search-plus"}}<span class="label">{{.Name}}</span></a>
       {{end}}
     </nav>
     {{end}}
