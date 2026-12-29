@@ -12,7 +12,7 @@
         <div class="setting">
           <div class="setting-text">
             <label class="setting-name" for="keep-statistics">{{t "Keep statistics"}}</label>
-            <p class="hint" id="hint-statistics">{{t "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu."}}</p>
+            <p class="hint" id="hint-statistics">{{t "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops."}}</p>
           </div>
           <input type="checkbox" class="switch" id="keep-statistics" name="statistics" value="1" aria-describedby="hint-statistics"{{if eq .Prefs.Statistics "on"}} checked{{end}}>
         </div>
