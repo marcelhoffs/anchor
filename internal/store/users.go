@@ -53,11 +53,16 @@ type Settings struct {
 	SafeSearch string `json:"safe_search,omitempty"` // one of SafeSearchModes; "" = the first
 	// SearchLocale is the region the engine searches in; "auto" follows the browser.
 	SearchLocale string `json:"search_locale,omitempty"` // one of SearchLocales; "" = the first
+	// Statistics counts the bookmarks the user opens, for their Statistics page.
+	Statistics string `json:"statistics,omitempty"` // one of StatisticsModes; "" = the first
+	// StatisticsSince is when Statistics was last turned back on (Unix time):
+	// opens before it may be missing. 0 if it was never off.
+	StatisticsSince int64 `json:"statistics_since,omitempty"`
 }
 
 // Accents, Themes, Fonts, Languages, Sidebars, Sorts, DescriptionModes,
-// Toggles, Engines, SafeSearchModes and SearchLocales list the allowed
-// values, the default first.
+// Toggles, Engines, SafeSearchModes, SearchLocales and StatisticsModes list
+// the allowed values, the default first.
 var (
 	Accents          = []string{"ocean", "sapphire", "violet", "terracotta", "emerald", "forest", "rose", "bordeaux", "graphite"}
 	Themes           = []string{"system", "light", "dark"}
@@ -70,6 +75,7 @@ var (
 	Engines          = engines()
 	SafeSearchModes  = []string{"on", "off"}
 	SearchLocales    = searchLocales()
+	StatisticsModes  = []string{"on", "off"}
 )
 
 func engines() []string {
@@ -115,6 +121,7 @@ func (st Settings) Normalized() Settings {
 		Sidebar:  pick(st.Sidebar, Sidebars), Sort: pick(st.Sort, Sorts), Descriptions: pick(st.Descriptions, DescriptionModes),
 		WebSearch: pick(st.WebSearch, Toggles), Engine: pick(st.Engine, Engines),
 		SafeSearch: pick(st.SafeSearch, SafeSearchModes), SearchLocale: pick(st.SearchLocale, SearchLocales),
+		Statistics: pick(st.Statistics, StatisticsModes), StatisticsSince: st.StatisticsSince,
 	}
 }
 

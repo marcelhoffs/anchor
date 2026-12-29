@@ -1,0 +1,151 @@
+{{define "title"}}{{t "Statistics"}}{{end}}
+{{define "content"}}
+<div class="st-head">
+  <div>
+    <h1>{{t "Statistics"}}</h1>
+    <p class="st-lock">{{icon "lock" "sm"}}{{t "Only you can see this page"}}</p>
+  </div>
+  {{if or (not .Stats.Since.IsZero) (gt (len .StatSpaces) 1)}}
+  <form class="st-filter" method="get" action="/statistics">
+    {{if gt (len .StatSpaces) 1}}{{template "dropdown" dict "ID" "st-space" "Name" "in" "Label" (t "Space") "Options" .StatSpaces "Selected" .In "Submit" true}}{{end}}
+    {{if not .Stats.Since.IsZero}}{{template "dropdown" dict "ID" "st-period" "Name" "period" "Label" (t "Period") "Options" .Periods "Selected" .Period "Submit" true}}{{end}}
+    <noscript><button class="btn">{{t "Show"}}</button></noscript>
+  </form>
+  {{end}}
+</div>
+<div class="st-grid">
+  <section class="panel st-wide" aria-labelledby="st-saved">
+    <h2 id="st-saved">{{t "Your bookmarks"}}</h2>
+    <dl class="st-figs">
+      <div><dt>{{t "Bookmarks"}}</dt><dd>{{.Saved.Total}}</dd></div>
+      <div><dt>{{t "Added in the last 30 days"}}</dt><dd>{{.Saved.Recent}}</dd></div>
+      <div><dt>{{t "Favourites"}}</dt><dd>{{.Saved.Favourites}}</dd></div>
+      <div><dt>{{t "Tags in use"}}</dt><dd>{{.Saved.Tags}}</dd></div>
+      <div><dt>{{t "Untagged"}}</dt><dd>{{.Saved.Untagged}}</dd></div>
+      <div><dt>{{t "Archived"}}</dt><dd>{{.Saved.Archived}}</dd></div>
+    </dl>
+  </section>
+{{if .Stats.Since.IsZero}}
+  <div class="empty-state st-wide">
+    <span class="badge-icon">{{icon "chart"}}</span>
+    <p class="title">{{t "Nothing counted yet"}}</p>
+    <p>{{t "Open a few bookmarks from Anchor and come back. The ones you use most show up here."}}</p>
+  </div>
+{{else}}
+  {{if .Stats.Total}}
+  <section class="panel st-most" aria-labelledby="st-most">
+    <h2 id="st-most">{{t "Most opened"}}</h2>
+    <ol class="st-rank">
+      {{range .Top}}
+      <li>
+        {{template "st-icon" .}}
+        <div class="st-name">
+          <span class="st-title"><a class="bm-title" href="{{.Bookmark.URL}}" data-open="{{.Bookmark.ID}}" rel="noopener noreferrer" target="_blank">{{display .Bookmark}}</a>{{if .IsFavourite}}<span class="bm-fav" title="{{t "Favourite"}}">{{icon "star" "sm filled"}}<span class="visually-hidden">{{t "Favourite"}}</span></span>{{end}}</span>
+          <span class="st-sub">{{site .Domain}}{{with .Space}} · {{.}}{{end}}<span class="st-last"> · {{.Last}}</span></span>
+        </div>
+        {{template "st-bar" .X}}
+        <span class="st-n">{{.N}}</span>
+      </li>
+      {{end}}
+    </ol>
+  </section>
+  <div class="st-side">
+    <section class="panel" aria-labelledby="st-chart">
+      <h2 id="st-chart">{{if eq .Stats.Unit "day"}}{{t "Opened per day"}}{{else if eq .Stats.Unit "month"}}{{t "Opened per month"}}{{else}}{{t "Opened per year"}}{{end}}</h2>
+      <p class="st-sum">{{tn .Stats.Total "%s opened" "%s opened" (strong .Stats.Total)}}{{with .Compared}}, {{.}}{{end}}</p>
+      <div class="st-chart">
+        <div class="st-y" aria-hidden="true"><span>{{.AxisTop}}</span><span>0</span></div>
+        <ol class="st-cols">
+          {{range .Bars}}<li class="st-col" data-tip="{{.Tip}}"><svg aria-hidden="true"><rect y="{{.Y}}" width="100%" height="100%" rx="3"/></svg><span class="visually-hidden">{{.Tip}}</span></li>{{end}}
+        </ol>
+        <div class="st-x{{if .AxisEach}} st-each{{end}}" aria-hidden="true">{{range .AxisLabels}}<span>{{.}}</span>{{end}}</div>
+      </div>
+      <p class="st-note">{{.Busiest}}</p>
+    </section>
+    <section class="panel" aria-labelledby="st-tags">
+      <h2 id="st-tags">{{t "Tags you use most"}}</h2>
+      {{if .TopTags}}
+      <ol class="st-tags">
+        {{range .TopTags}}
+        <li>
+          <span class="tag-dot" data-color="{{.Tag.Color}}" aria-hidden="true"></span>
+          <a class="st-tag" href="{{.URL}}" title="{{.Tag.Name}}{{with .Tag.Space}} · {{.}}{{end}}">{{.Tag.Name}}{{with .Tag.Space}}<span class="muted"> · {{.}}</span>{{end}}</a>
+          {{template "st-bar" .X}}
+          <span class="st-n">{{.N}}</span>
+        </li>
+        {{end}}
+      </ol>
+      {{else}}<p class="muted">{{t "The bookmarks you opened have no tags."}}</p>{{end}}
+    </section>
+  </div>
+  {{else}}
+  <div class="empty-state st-wide">
+    <span class="badge-icon">{{icon "chart"}}</span>
+    <p class="title">{{t "Nothing opened in this period"}}</p>
+    <p>{{t "Choose a longer period or another space."}}</p>
+  </div>
+  {{end}}
+  <section class="panel{{if not .Stats.Total}} st-wide{{end}}" aria-labelledby="st-forgotten">
+    <h2 id="st-forgotten">{{t "Worth another look"}}</h2>
+    <p class="muted">{{t "Bookmarks you never opened, or used to open and stopped."}}</p>
+    {{if .Stats.Forgotten}}
+    <ul class="st-rank st-plain">
+      {{range .Stats.Forgotten}}
+      <li>
+        {{template "st-icon" .}}
+        <div class="st-name">
+          <a class="bm-title" href="{{.Bookmark.URL}}" data-open="{{.Bookmark.ID}}" rel="noopener noreferrer" target="_blank">{{display .Bookmark}}</a>
+          <span class="st-sub">{{with .Space}}{{.}} · {{end}}{{if .Opens}}{{tn .Opens "Opened %d time, not since %s" "Opened %d times, not since %s" .Opens (date .Last)}}{{else}}{{t "Saved on %s, never opened" (date .CreatedAt)}}{{end}}</span>
+        </div>
+      </li>
+      {{end}}
+    </ul>
+    <p class="st-all">
+      {{- if eq (len .ForgottenLinks) 1}}{{with index .ForgottenLinks 0}}<a href="{{.URL}}">{{t "Show all %d in the list" .N}}{{icon "chevron-right" "sm"}}</a>{{end}}
+      {{- else}}{{t "Show all %d in the list:" .ForgottenTotal}} {{range .ForgottenLinks}}<a href="{{.URL}}">{{.Name}} ({{.N}})</a>{{end}}{{end -}}
+    </p>
+    {{else if .Stats.ForgottenReady}}
+    <p>{{t "Nothing here: you use what you save."}}</p>
+    {{else}}
+    <p>{{t "Anchor needs a month of statistics before it can tell. Come back later."}}</p>
+    {{end}}
+  </section>
+  {{if .Stats.Total}}
+  <section class="panel" aria-labelledby="st-week">
+    <h2 id="st-week">{{t "When you open them"}}</h2>
+    <p class="muted">{{.WeekPeak}}</p>
+    {{/* The sentence above says what it shows; the numbers are in the tips. */}}
+    <div class="st-heat" aria-hidden="true">
+      {{range .Week}}<span class="st-wd">{{.Name}}</span>{{range .Cells}}<span class="st-cell st-l{{.Level}}" data-tip="{{.Tip}}"></span>{{end}}{{end}}
+      <span></span><span class="st-hr">00</span><span class="st-hr">06</span><span class="st-hr">12</span><span class="st-hr">18</span>
+    </div>
+    <div class="st-key" aria-hidden="true"><span>{{t "Less"}}</span><span class="st-cell st-l0"></span><span class="st-cell st-l1"></span><span class="st-cell st-l2"></span><span class="st-cell st-l3"></span><span class="st-cell st-l4"></span><span>{{t "More"}}</span></div>
+  </section>
+  {{end}}
+{{end}}
+{{if .Saved.Total}}
+  <section class="panel st-wide" aria-labelledby="st-latest">
+    <h2 id="st-latest">{{t "Latest added"}}</h2>
+    <ol class="st-rank st-plain st-two">
+      {{range .Saved.Latest}}
+      <li>
+        {{template "st-icon" .}}
+        <div class="st-name">
+          <a class="bm-title" href="{{.Bookmark.URL}}" data-open="{{.Bookmark.ID}}" rel="noopener noreferrer" target="_blank">{{display .Bookmark}}</a>
+          <span class="st-sub">{{site .Domain}}{{with .Space}} · {{.}}{{end}} · {{t "Saved on %s" (date .CreatedAt)}}</span>
+        </div>
+      </li>
+      {{end}}
+    </ol>
+  </section>
+{{end}}
+<p class="st-foot">{{if not .Stats.Since.IsZero}}{{t "Counting since %s." (date .Stats.Since)}} {{end}}{{t "Admins and other members of your spaces can't see this page."}} <a href="/settings/statistics">{{t "Turn statistics off or clear them in Settings"}}</a></p>
+</div>
+{{end}}
+
+{{define "st-icon"}}<span class="bm-icon">{{if .FaviconID}}<img class="avatar favicon" src="/favicons/{{.FaviconID}}" alt="" width="40" height="40" loading="lazy">{{else}}<span class="avatar" aria-hidden="true">{{initial .Domain}}</span>{{end}}</span>{{end}}
+
+{{/* A full-width bar moved left by x, so only its end is round. */}}
+{{define "st-bar"}}<svg class="st-bar" aria-hidden="true"><rect x="{{.}}" width="100%" height="100%" rx="4"/></svg>{{end}}
+
+{{define "scripts"}}<script src="{{asset "picker.js"}}"></script>{{end}}

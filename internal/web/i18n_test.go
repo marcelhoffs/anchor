@@ -180,6 +180,7 @@ func TestEveryPageInEveryLanguage(t *testing.T) {
 	c.post("/admin/settings", url.Values{"signup": {"invite"}})
 	c.post("/admin/invites", url.Values{"note": {"friend"}})
 	c.post("/settings/search", url.Values{"web_search": {"1"}})
+	c.post("/bookmarks/1/open", url.Values{"offset": {"60"}})
 	ctx := context.Background()
 	uid := e.userID("root")
 	e.store.CreateAPIToken(ctx, uid, "script", []byte("hash"), []string{"read"}, time.Now().Add(time.Hour))
@@ -189,7 +190,7 @@ func TestEveryPageInEveryLanguage(t *testing.T) {
 	b, _ := e.store.GetBookmark(ctx, personal(e.store, uid), 1)
 
 	pages := []string{"/", "/?q=%23go", "/?q=nothing", "/?q=%21archived", "/tags", "/saved-searches", "/bookmarks/new",
-		"/bookmarks/1/edit", "/settings", "/settings/search", "/settings/security", "/settings/tokens", "/settings/extension", "/settings/data", "/settings/about", "/spaces",
+		"/bookmarks/1/edit", "/settings", "/settings/search", "/settings/statistics", "/statistics", "/statistics?period=12m", "/settings/security", "/settings/tokens", "/settings/extension", "/settings/data", "/settings/about", "/spaces",
 		spaceURL(spaces[0].ID), "/admin/", "/admin/users", "/admin/invites", "/admin/spaces", "/admin/branding",
 		"/s/" + b.ShareToken, "/no-such-page"}
 	anon := e.client()

@@ -85,6 +85,7 @@ The search box understands a small query language. Terms combine: every conditio
 | `!shared` | Bookmarks with a public link |
 | `!archived` | Search the archive instead of the main list |
 | `!untagged` | Bookmarks without any tag |
+| `!forgotten` | Bookmarks you never opened, or used to open and stopped (see [Statistics](#statistics)) |
 | `after:2026-01-01` | Saved on or after this date (UTC) |
 | `before:2026-06-01` | Saved before this date (UTC) |
 
@@ -111,6 +112,20 @@ The query goes straight from your browser to the engine: Anchor never contacts t
 **Saved searches** keep a search one click away. Run a search, choose "Save search", and it appears in the sidebar. It stores the query, not a list of bookmarks, so new bookmarks that match show up in it automatically. The Saved searches page lists them with their queries, to rename or delete them.
 
 **Public links** make one bookmark readable by anyone with the link, at `/s/<token>`. The page shows the bookmark's title, site and description; never your notes, tags or other bookmarks. The token is random and unguessable. Turning sharing off breaks the link for good; turning it on again makes a new one. Links from a personal space stop working when its owner's account is disabled; links from a shared space work as long as the space exists.
+
+## Statistics
+
+Statistics, in the account menu, shows which bookmarks you use most: your top 10, how often you open bookmarks over time, the tags you use most, the days and hours you open them, and bookmarks worth another look. Choose the period (7 or 30 days, 12 months or everything) and, if you're in shared spaces, the space; the page opens on the space you're in.
+
+It also shows what you have saved, from the first visit on: how many bookmarks, how many you added in the last 30 days, favourites, tags in use, untagged and archived ones, and the latest added. These follow the chosen space but not the period, and leave archived bookmarks out, except for their own number.
+
+**What counts.** Opening a bookmark from Anchor: from the list, its edit page or the Statistics page itself, with a click, a middle click or Enter. "Open in new tab" from the browser's own menu can't be counted, and neither can opening the site outside Anchor. For each one Anchor stores which bookmark, when, and your clock's distance from UTC, so days and hours are your own. The link goes straight to the site, as always. Counts disappear with a deleted bookmark, and those of a space you leave are no longer shown.
+
+**Worth another look** lists bookmarks saved more than 30 days ago that you never opened, and ones you opened at least 3 times but not in the last 60 days. It starts once a month has been counted. `!forgotten` in the search box finds them all.
+
+**Privacy.** Statistics are per user: only you see yours, in shared spaces too. There is no admin page for them, and they aren't in exports or the API. They're stored in Anchor's own database (`bookmark_opens`) and never sent anywhere; whoever can read the database file or its backups can read them there.
+
+**Turning them off.** Statistics are on by default. Under Settings → Statistics you can turn them off: nothing is counted anymore and the menu option goes away. What was counted stays until you choose Clear there.
 
 ## Page details and icons
 

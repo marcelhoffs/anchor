@@ -1238,3 +1238,102 @@ html { -webkit-tap-highlight-color: transparent; }
 a:active, .bm-title:active { color: var(--accent-text-hover); }
 .view-bar a:active { color: var(--text); }
 .tag:active { color: var(--soft-text); text-decoration: underline; }
+
+/* The Statistics page: who can see it and the filters on top, then panels in
+   two columns. Bars are SVGs, as the Content-Security-Policy allows no
+   inline styles to size them with. */
+.st-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+.st-lock { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); }
+.st-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-filter .picker { min-width: 168px; }
+.st-filter .picker-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+.st-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.st-side .panel:last-child { flex-grow: 1; }
+.st-wide, .st-foot { grid-column: 1 / -1; }
+.st-rank, .st-tags, .st-cols { margin: 0; padding: 0; list-style: none; }
+.st-rank { margin-top: 10px; }
+.st-rank li { display: grid; grid-template-columns: 34px minmax(0, 3fr) minmax(0, 2fr) minmax(28px, auto); align-items: center; gap: 14px; padding: 9px 0; }
+.st-rank li + li { border-top: 1px solid var(--border); }
+.st-plain li { grid-template-columns: 34px minmax(0, 1fr); }
+.st-rank .bm-icon { margin: 0; }
+.st-name { display: flex; flex-direction: column; min-width: 0; }
+.st-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.st-name .bm-title { font-size: var(--fs-md); }
+.st-sub { color: var(--muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-bar { display: block; width: 100%; height: 8px; overflow: hidden; fill: var(--accent); }
+.st-n { text-align: right; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.st-sum { margin-top: 4px; color: var(--muted); }
+.st-sum strong { margin-right: 2px; color: var(--text); font-size: var(--fs-2xl); letter-spacing: -0.015em; }
+.st-chart { display: grid; grid-template: 132px auto / auto minmax(0, 1fr); gap: 6px 8px; margin-top: 14px; }
+.st-y { display: flex; flex-direction: column; justify-content: space-between; min-width: 18px; margin: -9px 0; color: var(--muted); font-size: var(--fs-xs); text-align: right; font-variant-numeric: tabular-nums; }
+.st-cols { display: flex; border-block: 1px solid var(--border); }
+.st-col { position: relative; flex: 1; min-width: 0; padding: 0 1px; }
+.st-col svg { display: block; width: 100%; max-width: 24px; height: 100%; margin: 0 auto; overflow: hidden; fill: var(--accent); }
+.st-col:hover svg { fill: var(--accent-hover); }
+.st-x { display: flex; grid-column: 2; color: var(--muted); font-size: var(--fs-xs); }
+.st-x span { display: flex; flex: 1; justify-content: center; min-width: 0; white-space: nowrap; }
+.st-x:not(.st-each) span:first-child { justify-content: flex-start; }
+.st-x:not(.st-each) span:last-child { justify-content: flex-end; }
+.st-note { margin-top: 12px; color: var(--muted); font-size: var(--fs-sm); }
+/* What a bar or a cell stands for, on hover or a tap. */
+[data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 5px 9px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); font-size: var(--fs-xs); white-space: nowrap; pointer-events: none;
+}
+/* Near a side of the panel, the tip stays inside it. */
+.st-col:nth-child(-n+5)::after, .st-heat .st-cell:is(:nth-child(13n + 2), :nth-child(13n + 3), :nth-child(13n + 4))::after { left: 0; transform: none; }
+.st-col:nth-child(n+8):nth-last-child(-n+5)::after, .st-heat .st-cell:is(:nth-child(13n), :nth-child(13n + 12), :nth-child(13n + 11))::after { left: auto; right: 0; transform: none; }
+.st-tags { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.st-tags li { display: grid; grid-template-columns: 10px minmax(0, 2fr) minmax(0, 3fr) minmax(28px, auto); align-items: center; gap: 10px; min-height: 34px; }
+/* Side by side, in the order of reading, as the panel is as wide as the page. */
+@media (min-width: 900px) {
+  .st-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .st-two li:nth-child(2) { border-top: 0; }
+}
+.st-figs { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 16px 24px; margin: 14px 0 0; }
+.st-figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
+.st-figs dt { color: var(--muted); }
+.st-figs dd { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.st-tag { overflow: hidden; color: var(--text); font-weight: var(--fw-medium); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.st-tag .muted { font-weight: 400; }
+.st-tag:hover { text-decoration: underline; }
+.st-all { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 40px; margin: 6px 0 -10px; color: var(--muted); }
+.st-all a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; font-weight: var(--fw-semibold); text-decoration: none; }
+.st-all a:hover { text-decoration: underline; }
+.st-heat { display: grid; grid-template-columns: 34px repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: 14px; }
+.st-wd, .st-hr { color: var(--muted); font-size: var(--fs-xs); }
+.st-wd { align-self: center; }
+.st-hr { grid-column: span 3; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.st-cell { position: relative; height: 24px; border-radius: 4px; }
+.st-cell:hover { outline: 2px solid var(--text); outline-offset: -2px; }
+.st-l0 { background: light-dark(color-mix(in srgb, var(--tint-light) 6%, #ffffff), color-mix(in srgb, var(--tint-dark) 9%, #0a0a10)); }
+.st-l1 { background: light-dark(color-mix(in srgb, var(--tint-light) 26%, #ffffff), color-mix(in srgb, var(--tint-dark) 30%, #0a0a10)); }
+.st-l2 { background: light-dark(color-mix(in srgb, var(--tint-light) 48%, #ffffff), color-mix(in srgb, var(--tint-dark) 50%, #0a0a10)); }
+.st-l3 { background: light-dark(color-mix(in srgb, var(--tint-light) 74%, #ffffff), color-mix(in srgb, var(--tint-dark) 74%, #0a0a10)); }
+.st-l4 { background: light-dark(var(--tint-light), var(--tint-dark)); }
+.st-key { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 12px; color: var(--muted); font-size: var(--fs-xs); }
+.st-key .st-cell { width: 14px; height: 14px; outline: 0; }
+.st-key span:first-child { margin-right: 4px; }
+.st-key span:last-child { margin-left: 4px; }
+.st-foot { color: var(--muted); font-size: var(--fs-sm); }
+.st-set .btn-danger { justify-self: start; }
+.st-set form + .setting { border-top: 1px solid var(--border); }
+.st-privacy { padding-top: 16px; border-top: 1px solid var(--border); }
+.st-privacy h3 { display: flex; align-items: center; gap: 6px; margin: 0; }
+.st-privacy p { max-width: 70ch; margin: 6px 0 0; color: var(--muted); font-size: var(--fs-md); }
+@media (max-width: 899px) { .st-grid { grid-template-columns: minmax(0, 1fr); } .st-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; } }
+@media (max-width: 720px) {
+  .st-grid, .st-side { gap: 16px; }
+  .st-filter { flex-wrap: nowrap; width: 100%; }
+  .st-filter .picker { flex: 1; min-width: 0; padding: 0 12px; }
+  /* The bar goes under the name. */
+  .st-rank:not(.st-plain) li { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .st-rank:not(.st-plain) .bm-icon { grid-row: span 2; }
+  .st-rank .st-bar { grid-column: 2 / 4; grid-row: 2; height: 6px; }
+  .st-rank .st-n { grid-column: 3; grid-row: 1; }
+  .st-last { display: none; }
+  .st-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-plain .st-sub { white-space: normal; }
+  .st-set .setting:has(> .switch) { grid-template-columns: minmax(0, 1fr) auto; }
+}
