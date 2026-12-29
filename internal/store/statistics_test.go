@@ -111,6 +111,40 @@ func TestStatistics(t *testing.T) {
 		t.Fatalf("year: %d bars", len(st.Chart))
 	}
 
+	// What's saved counts without being opened, archived bookmarks apart.
+	at(3*day, func() {
+		if _, _, err := s.CreateBookmark(ctx, own, BookmarkInput{URL: "https://new.example", Tags: []string{"work"}}); err != nil {
+			t.Fatal(err)
+		}
+	})
+	if err := s.SetFlag(ctx, own, never, FlagArchived, true); err != nil {
+		t.Fatal(err)
+	}
+	saved := func(user, space int64) Collection {
+		t.Helper()
+		c, err := s.Collection(ctx, user, space)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	c := saved(alice.ID, 0)
+	if c.Total != 4 || c.Recent != 1 || c.Untagged != 2 || c.Archived != 1 || c.Favourites != 0 {
+		t.Fatalf("collection: %+v", c)
+	}
+	if len(c.Latest) != 4 || c.Latest[0].URL != "https://new.example/" || len(c.Tags) != 1 || c.Tags[0].Count != 2 {
+		t.Fatalf("latest and tags: %+v, %+v", c.Latest, c.Tags)
+	}
+	if c := saved(bob.ID, 0); c.Total != 1 || c.Latest[0].Space != "Team" {
+		t.Fatalf("bob's collection: %+v", c)
+	}
+	if c := saved(bob.ID, own.SpaceID()); c.Total != 0 || c.Archived != 0 || len(c.Latest) != 0 {
+		t.Fatalf("bob sees alice's collection: %+v", c)
+	}
+	if err := s.SetFlag(ctx, own, never, FlagArchived, false); err != nil {
+		t.Fatal(err)
+	}
+
 	// Everyone has their own, and only of spaces they're still in.
 	if st := stats(bob.ID, 0, PeriodMonth); st.Total != 1 || st.ForgottenReady {
 		t.Fatalf("bob: %+v", st)

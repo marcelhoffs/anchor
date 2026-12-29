@@ -5,15 +5,26 @@
     <h1>{{t "Statistics"}}</h1>
     <p class="st-lock">{{icon "lock" "sm"}}{{t "Only you can see this page"}}</p>
   </div>
-  {{if not .Stats.Since.IsZero}}
+  {{if or (not .Stats.Since.IsZero) (gt (len .StatSpaces) 1)}}
   <form class="st-filter" method="get" action="/statistics">
     {{if gt (len .StatSpaces) 1}}{{template "dropdown" dict "ID" "st-space" "Name" "in" "Label" (t "Space") "Options" .StatSpaces "Selected" .In "Submit" true}}{{end}}
-    {{template "dropdown" dict "ID" "st-period" "Name" "period" "Label" (t "Period") "Options" .Periods "Selected" .Period "Submit" true}}
+    {{if not .Stats.Since.IsZero}}{{template "dropdown" dict "ID" "st-period" "Name" "period" "Label" (t "Period") "Options" .Periods "Selected" .Period "Submit" true}}{{end}}
     <noscript><button class="btn">{{t "Show"}}</button></noscript>
   </form>
   {{end}}
 </div>
 <div class="st-grid">
+  <section class="panel st-wide" aria-labelledby="st-saved">
+    <h2 id="st-saved">{{t "Your bookmarks"}}</h2>
+    <dl class="st-figs">
+      <div><dt>{{t "Bookmarks"}}</dt><dd>{{.Saved.Total}}</dd></div>
+      <div><dt>{{t "Added in the last 30 days"}}</dt><dd>{{.Saved.Recent}}</dd></div>
+      <div><dt>{{t "Favourites"}}</dt><dd>{{.Saved.Favourites}}</dd></div>
+      <div><dt>{{t "Tags in use"}}</dt><dd>{{len .Saved.Tags}}</dd></div>
+      <div><dt>{{t "Untagged"}}</dt><dd>{{.Saved.Untagged}}</dd></div>
+      <div><dt>{{t "Archived"}}</dt><dd>{{.Saved.Archived}}</dd></div>
+    </dl>
+  </section>
 {{if .Stats.Since.IsZero}}
   <div class="empty-state st-wide">
     <span class="badge-icon">{{icon "chart"}}</span>
@@ -55,14 +66,7 @@
       <h2 id="st-tags">{{t "Tags you use most"}}</h2>
       {{if .TopTags}}
       <ol class="st-tags">
-        {{range .TopTags}}
-        <li>
-          <span class="tag-dot" data-color="{{.Tag.Color}}" aria-hidden="true"></span>
-          <a class="st-tag" href="{{.URL}}" title="{{.Tag.Name}}{{with .Tag.Space}} · {{.}}{{end}}">{{.Tag.Name}}{{with .Tag.Space}}<span class="muted"> · {{.}}</span>{{end}}</a>
-          {{template "st-bar" .X}}
-          <span class="st-n">{{.N}}</span>
-        </li>
-        {{end}}
+        {{range .TopTags}}{{template "st-tagrow" .}}{{end}}
       </ol>
       {{else}}<p class="muted">{{t "The bookmarks you opened have no tags."}}</p>{{end}}
     </section>
@@ -112,11 +116,52 @@
   </section>
   {{end}}
 {{end}}
+{{if .Saved.Total}}
+  <section class="panel" aria-labelledby="st-latest">
+    <h2 id="st-latest">{{t "Latest added"}}</h2>
+    <ol class="st-rank st-plain">
+      {{range .Saved.Latest}}
+      <li>
+        {{template "st-icon" .}}
+        <div class="st-name">
+          <a class="bm-title" href="{{.Bookmark.URL}}" data-open="{{.Bookmark.ID}}" rel="noopener noreferrer" target="_blank">{{display .Bookmark}}</a>
+          <span class="st-sub">{{site .Domain}}{{with .Space}} · {{.}}{{end}} · {{t "Saved on %s" (date .CreatedAt)}}</span>
+        </div>
+      </li>
+      {{end}}
+    </ol>
+  </section>
+  <section class="panel" aria-labelledby="st-pertag">
+    <h2 id="st-pertag">{{t "Bookmarks per tag"}}</h2>
+    {{if .PerTag}}
+    <ol class="st-tags">
+      {{range .PerTag}}{{template "st-tagrow" .}}{{end}}
+    </ol>
+    {{if .MoreTags}}
+    <details class="fold st-more">
+      <summary>{{tn (len .MoreTags) "%d more tag" "%d more tags" (len .MoreTags)}}{{icon "chevron-down" "sm chev"}}</summary>
+      <ol class="st-tags">
+        {{range .MoreTags}}{{template "st-tagrow" .}}{{end}}
+      </ol>
+    </details>
+    {{end}}
+    {{else}}<p class="muted">{{t "Your bookmarks have no tags yet."}}</p>{{end}}
+  </section>
+{{end}}
 <p class="st-foot">{{if not .Stats.Since.IsZero}}{{t "Counting since %s." (date .Stats.Since)}} {{end}}{{t "Admins and other members of your spaces can't see this page."}} <a href="/settings/statistics">{{t "Turn statistics off or clear them in Settings"}}</a></p>
 </div>
 {{end}}
 
 {{define "st-icon"}}<span class="bm-icon">{{if .FaviconID}}<img class="avatar favicon" src="/favicons/{{.FaviconID}}" alt="" width="40" height="40" loading="lazy">{{else}}<span class="avatar" aria-hidden="true">{{initial .Domain}}</span>{{end}}</span>{{end}}
+
+{{define "st-tagrow"}}
+<li>
+  <span class="tag-dot" data-color="{{.Tag.Color}}" aria-hidden="true"></span>
+  <a class="st-tag" href="{{.URL}}" title="{{.Tag.Name}}{{with .Tag.Space}} · {{.}}{{end}}">{{.Tag.Name}}{{with .Tag.Space}}<span class="muted"> · {{.}}</span>{{end}}</a>
+  {{template "st-bar" .X}}
+  <span class="st-n">{{.N}}</span>
+</li>
+{{end}}
 
 {{/* A full-width bar moved left by x, so only its end is round. */}}
 {{define "st-bar"}}<svg class="st-bar" aria-hidden="true"><rect x="{{.}}" width="100%" height="100%" rx="4"/></svg>{{end}}

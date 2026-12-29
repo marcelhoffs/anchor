@@ -33,6 +33,7 @@
 
 **Statistics**
 - See which bookmarks and tags you use most, when you open them, and which ones you forgot about.
+- How many bookmarks you have, how many per tag, and the latest you added.
 - Private to each user and kept on your own server, and you can turn them off.
 
 **Spaces**

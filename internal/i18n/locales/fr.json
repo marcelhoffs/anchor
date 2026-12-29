@@ -806,5 +806,12 @@
  "About your privacy": "À propos de ta vie privée",
  "Your statistics are private": "Tes statistiques sont privées",
  "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't.": "Chacun a ses propres statistiques et toi seul peux voir les tiennes. Les administrateurs et les autres membres de tes espaces ne le peuvent pas.",
- "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Elles ne sont conservées que dans la base de données de ton propre serveur Anchor et ne sont jamais partagées avec personne. Seule une personne pouvant ouvrir ce fichier de base de données pourrait les y lire."
+ "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Elles ne sont conservées que dans la base de données de ton propre serveur Anchor et ne sont jamais partagées avec personne. Seule une personne pouvant ouvrir ce fichier de base de données pourrait les y lire.",
+ "Your bookmarks": "Tes signets",
+ "Added in the last 30 days": "Ajoutés ces 30 derniers jours",
+ "Tags in use": "Étiquettes utilisées",
+ "Latest added": "Derniers ajouts",
+ "Bookmarks per tag": "Signets par étiquette",
+ "%d more tag|%d more tags": ["%d étiquette de plus", "%d étiquettes de plus"],
+ "Your bookmarks have no tags yet.": "Tes signets n'ont pas encore d'étiquettes."
 }

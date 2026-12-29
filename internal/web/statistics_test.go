@@ -27,8 +27,8 @@ func TestStatisticsPage(t *testing.T) {
 			t.Errorf("list lacks %s", want)
 		}
 	}
-	if _, body, _ := c.get("/statistics"); !strings.Contains(body, "Nothing counted yet") {
-		t.Error("no empty state")
+	if _, body, _ := c.get("/statistics"); !strings.Contains(body, "Nothing counted yet") || !strings.Contains(body, "Latest added") || !strings.Contains(body, "Go site") {
+		t.Error("no empty state, or no collection next to it")
 	}
 	if code, _, _ := c.post("/bookmarks/1/open", url.Values{"offset": {"60"}}); code != http.StatusNoContent || opens() != 1 {
 		t.Fatalf("open: %d, %d counted", code, opens())

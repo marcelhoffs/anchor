@@ -68,6 +68,9 @@ type spaceLink struct {
 	N         int
 }
 
+// tagsShown is how many tags show their bookmarks before "Show all".
+const tagsShown = 8
+
 func (s *Server) statistics(w http.ResponseWriter, r *http.Request) {
 	u, l, q := currentUser(r), langOf(r), r.URL.Query()
 	if u.Settings.Statistics != "on" {
@@ -108,11 +111,21 @@ func (s *Server) statistics(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	d := data{"Stats": st, "Periods": periods, "Period": period, "StatSpaces": spaces, "In": in}
+	saved, err := s.store.Collection(r.Context(), u.ID, space)
+	if err != nil {
+		s.serverError(w, r, err)
+		return
+	}
+	perTag := statTags(saved.Tags)
+	shown := min(len(perTag), tagsShown)
+	if len(perTag) == shown+1 { // no fold for just one
+		shown++
+	}
+	d := data{"Stats": st, "Saved": saved, "PerTag": perTag[:shown], "MoreTags": perTag[shown:], "Periods": periods, "Period": period, "StatSpaces": spaces, "In": in}
 	if st.Total > 0 {
 		statChart(l, st, d)
 		statWeek(l, st, d)
-		d["Top"], d["TopTags"] = statTop(l, st), statTags(st)
+		d["Top"], d["TopTags"] = statTop(l, st), statTags(st.Tags)
 	}
 	var links []spaceLink
 	forgotten := 0
@@ -238,10 +251,10 @@ func statTop(l i18n.Lang, st store.Statistics) []statRow {
 	return out
 }
 
-func statTags(st store.Statistics) []statRow {
-	out := make([]statRow, len(st.Tags))
-	for i, t := range st.Tags {
-		out[i] = statRow{Tag: t, URL: tagURL(t.SpaceID, t.Name), N: t.Count, X: "-" + percent(st.Tags[0].Count-t.Count, st.Tags[0].Count)}
+func statTags(tags []store.OpenedTag) []statRow {
+	out := make([]statRow, len(tags))
+	for i, t := range tags {
+		out[i] = statRow{Tag: t, URL: tagURL(t.SpaceID, t.Name), N: t.Count, X: "-" + percent(tags[0].Count-t.Count, tags[0].Count)}
 	}
 	return out
 }

@@ -806,5 +806,12 @@
  "About your privacy": "Over je privacy",
  "Your statistics are private": "Je statistieken zijn privé",
  "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't.": "Iedereen heeft eigen statistieken, en alleen jij kunt die van jou zien. Beheerders en andere leden van je ruimtes kunnen dat niet.",
- "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Ze staan alleen in de database op je eigen Anchor-server en worden nooit met iemand gedeeld. Alleen iemand die dat databasebestand kan openen, zou ze daar kunnen lezen."
+ "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Ze staan alleen in de database op je eigen Anchor-server en worden nooit met iemand gedeeld. Alleen iemand die dat databasebestand kan openen, zou ze daar kunnen lezen.",
+ "Your bookmarks": "Je bladwijzers",
+ "Added in the last 30 days": "Toegevoegd in de laatste 30 dagen",
+ "Tags in use": "Gebruikte tags",
+ "Latest added": "Laatst toegevoegd",
+ "Bookmarks per tag": "Bladwijzers per tag",
+ "%d more tag|%d more tags": ["Nog %d tag", "Nog %d tags"],
+ "Your bookmarks have no tags yet.": "Je bladwijzers hebben nog geen tags."
 }

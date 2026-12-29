@@ -806,5 +806,12 @@
  "About your privacy": "Sobre tu privacidad",
  "Your statistics are private": "Tus estadísticas son privadas",
  "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't.": "Cada persona tiene sus propias estadísticas y solo tú puedes ver las tuyas. Los administradores y los demás miembros de tus espacios no pueden.",
- "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Solo se guardan en la base de datos de tu propio servidor de Anchor y nunca se comparten con nadie. Solo alguien que pueda abrir ese archivo de base de datos podría leerlas allí."
+ "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Solo se guardan en la base de datos de tu propio servidor de Anchor y nunca se comparten con nadie. Solo alguien que pueda abrir ese archivo de base de datos podría leerlas allí.",
+ "Your bookmarks": "Tus marcadores",
+ "Added in the last 30 days": "Añadidos en los últimos 30 días",
+ "Tags in use": "Etiquetas en uso",
+ "Latest added": "Últimos añadidos",
+ "Bookmarks per tag": "Marcadores por etiqueta",
+ "%d more tag|%d more tags": ["%d etiqueta más", "%d etiquetas más"],
+ "Your bookmarks have no tags yet.": "Tus marcadores aún no tienen etiquetas."
 }

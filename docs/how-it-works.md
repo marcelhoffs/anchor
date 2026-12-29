@@ -117,6 +117,8 @@ The query goes straight from your browser to the engine: Anchor never contacts t
 
 Statistics, in the account menu, shows which bookmarks you use most: your top 10, how often you open bookmarks over time, the tags you use most, the days and hours you open them, and bookmarks worth another look. Choose the period (7 or 30 days, 12 months or everything) and, if you're in shared spaces, the space.
 
+It also shows what you have saved, from the first visit on: how many bookmarks, how many you added in the last 30 days, favourites, tags in use, untagged and archived ones, the latest added, and the bookmarks per tag. These follow the chosen space but not the period, and leave archived bookmarks out, except for their own number.
+
 **What counts.** Opening a bookmark from Anchor: from the list, its edit page or the Statistics page itself, with a click, a middle click or Enter. "Open in new tab" from the browser's own menu can't be counted, and neither can opening the site outside Anchor. For each one Anchor stores which bookmark, when, and your clock's distance from UTC, so days and hours are your own. The link goes straight to the site, as always. Counts disappear with a deleted bookmark, and those of a space you leave are no longer shown.
 
 **Worth another look** lists bookmarks saved more than 30 days ago that you never opened, and ones you opened at least 3 times but not in the last 60 days. It starts once a month has been counted. `!forgotten` in the search box finds them all.
