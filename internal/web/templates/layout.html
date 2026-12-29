@@ -65,10 +65,10 @@
       <summary class="top-ctl" aria-label="{{t "Account: %s" .User.Username}}"><span class="avatar-sm" aria-hidden="true">{{initial .User.Username}}</span>{{icon "chevron-down" "sm chev"}}</summary>
       <div class="menu">
         <p class="menu-title">{{.User.Username}}</p>
-        {{if eq .Prefs.Statistics "on"}}<a href="/statistics">{{icon "chart" "sm"}}{{t "Statistics"}}</a>{{end}}
         <a href="/settings">{{icon "settings" "sm"}}{{t "Settings"}}</a>
         <a href="/settings/security">{{icon "shield" "sm"}}{{t "Security"}}</a>
         <a href="/spaces">{{icon "space" "sm"}}{{t "Spaces"}}</a>
+        {{if eq .Prefs.Statistics "on"}}<a href="/statistics">{{icon "chart" "sm"}}{{t "Statistics"}}</a>{{end}}
         {{if .IsAdmin}}<a href="/admin/">{{icon "users" "sm"}}{{t "Admin"}}</a>{{end}}
         <form method="post" action="/logout">
           <input type="hidden" name="csrf" value="{{.CSRF}}">
