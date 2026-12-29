@@ -770,7 +770,7 @@
  "opened yesterday": "ouvert hier",
  "opened %d day ago|opened %d days ago": ["ouvert il y a %d jour", "ouvert il y a %d jours"],
  "opened on %s": "ouvert le %s",
- "See which bookmarks you use most. Only you can see your statistics.": "Vois quels signets tu utilises le plus. Toi seul peux voir tes statistiques.",
+ "Collect bookmark usage statistics.": "Recueille des statistiques sur l'utilisation de tes signets.",
  "Keep statistics": "Tenir des statistiques",
  "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu.": "Anchor enregistre quels signets tu ouvres et quand. Si tu désactives cette option, le suivi s'arrête et Statistiques disparaît du menu.",
  "Clear statistics": "Effacer les statistiques",

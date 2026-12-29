@@ -5,7 +5,7 @@
   <div class="manage-body">
     <section class="panel st-set" aria-labelledby="statistics">
       <h2 id="statistics">{{t "Statistics"}}</h2>
-      <p class="muted">{{t "See which bookmarks you use most. Only you can see your statistics."}}</p>
+      <p class="muted">{{t "Collect bookmark usage statistics."}}</p>
       {{/* Not data-save: the page has to load again, as the menu changes. */}}
       <form method="post" action="/settings/statistics" data-submit>
         <input type="hidden" name="csrf" value="{{.CSRF}}">

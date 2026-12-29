@@ -770,7 +770,7 @@
  "opened yesterday": "gisteren geopend",
  "opened %d day ago|opened %d days ago": ["%d dag geleden geopend", "%d dagen geleden geopend"],
  "opened on %s": "geopend op %s",
- "See which bookmarks you use most. Only you can see your statistics.": "Bekijk welke bladwijzers je het meest gebruikt. Alleen jij kunt je statistieken zien.",
+ "Collect bookmark usage statistics.": "Verzamel statistieken over het gebruik van je bladwijzers.",
  "Keep statistics": "Statistieken bijhouden",
  "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu.": "Anchor houdt bij welke bladwijzers je opent en wanneer. Als je dit uitzet, stopt het bijhouden en verdwijnt Statistieken uit het menu.",
  "Clear statistics": "Statistieken wissen",
