@@ -1286,8 +1286,11 @@ a:active, .bm-title:active { color: var(--accent-text-hover); }
 .st-col:nth-child(n+8):nth-last-child(-n+5)::after, .st-heat .st-cell:is(:nth-child(13n), :nth-child(13n + 12), :nth-child(13n + 11))::after { left: auto; right: 0; transform: none; }
 .st-tags { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .st-tags li { display: grid; grid-template-columns: 10px minmax(0, 2fr) minmax(0, 3fr) minmax(28px, auto); align-items: center; gap: 10px; min-height: 34px; }
-.st-more > summary { min-height: 40px; margin-top: 4px; font-weight: var(--fw-semibold); }
-.st-more .st-tags { margin-top: 0; }
+/* Side by side, in the order of reading, as the panel is as wide as the page. */
+@media (min-width: 900px) {
+  .st-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .st-two li:nth-child(2) { border-top: 0; }
+}
 .st-figs { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 16px 24px; margin: 14px 0 0; }
 .st-figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
 .st-figs dt { color: var(--muted); }

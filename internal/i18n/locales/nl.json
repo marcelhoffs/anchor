@@ -809,8 +809,5 @@
  "Your bookmarks": "Je bladwijzers",
  "Added in the last 30 days": "Toegevoegd in de laatste 30 dagen",
  "Tags in use": "Gebruikte tags",
- "Latest added": "Laatst toegevoegd",
- "Bookmarks per tag": "Bladwijzers per tag",
- "%d more tag|%d more tags": ["Nog %d tag", "Nog %d tags"],
- "Your bookmarks have no tags yet.": "Je bladwijzers hebben nog geen tags."
+ "Latest added": "Laatst toegevoegd"
 }

@@ -75,7 +75,7 @@ type OpenedBookmark struct {
 
 // OpenedTag is a tag with how often the user opened a bookmark that has it.
 type OpenedTag struct {
-	Tag     // Count is the opens, or in a Collection the bookmarks
+	Tag     // Count is the opens
 	SpaceID int64
 	Space   string // as in OpenedBookmark
 }
@@ -269,7 +269,7 @@ func (s *Store) topBookmarks(ctx context.Context, userID, spaceID int64, start t
 }
 
 func (s *Store) topTags(ctx context.Context, userID, spaceID int64, start time.Time) ([]OpenedTag, error) {
-	return s.countedTags(ctx,
+	rows, err := s.r.QueryContext(ctx,
 		`SELECT t.id, t.name, t.color, sp.id, sp.name, count(*) AS opens
 		 FROM bookmark_opens o
 		 JOIN bookmarks b ON b.id = o.bookmark_id
@@ -280,12 +280,6 @@ func (s *Store) topTags(ctx context.Context, userID, spaceID int64, start time.T
 		 WHERE o.user_id = ?1 AND (?2 = 0 OR b.space_id = ?2) AND o.opened_at + o.utc_offset * 60 >= ?3
 		 GROUP BY t.id ORDER BY opens DESC, t.name COLLATE NOCASE, t.id LIMIT ?4`,
 		userID, spaceID, unix(start), topTags)
-}
-
-// countedTags runs a query for a tag's id, name and colour, its space's id
-// and name, and a count.
-func (s *Store) countedTags(ctx context.Context, query string, args ...any) ([]OpenedTag, error) {
-	rows, err := s.r.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err
 	}

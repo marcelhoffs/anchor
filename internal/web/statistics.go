@@ -68,9 +68,6 @@ type spaceLink struct {
 	N         int
 }
 
-// tagsShown is how many tags show their bookmarks before "Show all".
-const tagsShown = 8
-
 func (s *Server) statistics(w http.ResponseWriter, r *http.Request) {
 	u, l, q := currentUser(r), langOf(r), r.URL.Query()
 	if u.Settings.Statistics != "on" {
@@ -99,8 +96,13 @@ func (s *Server) statistics(w http.ResponseWriter, r *http.Request) {
 		for _, sp := range shared {
 			spaces = append(spaces, choice{strconv.FormatInt(sp.ID, 10), sp.Name})
 		}
+		// It opens on the space the user is in; "All spaces" sends an empty in.
+		want := q.Get("in")
+		if !q.Has("in") {
+			want = strconv.FormatInt(currentScope(r).SpaceID(), 10)
+		}
 		for _, c := range spaces[1:] {
-			if c.Value == q.Get("in") {
+			if c.Value == want {
 				in = c.Value
 				space, _ = strconv.ParseInt(in, 10, 64)
 			}
@@ -116,16 +118,11 @@ func (s *Server) statistics(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	perTag := statTags(saved.Tags)
-	shown := min(len(perTag), tagsShown)
-	if len(perTag) == shown+1 { // no fold for just one
-		shown++
-	}
-	d := data{"Stats": st, "Saved": saved, "PerTag": perTag[:shown], "MoreTags": perTag[shown:], "Periods": periods, "Period": period, "StatSpaces": spaces, "In": in}
+	d := data{"Stats": st, "Saved": saved, "Periods": periods, "Period": period, "StatSpaces": spaces, "In": in}
 	if st.Total > 0 {
 		statChart(l, st, d)
 		statWeek(l, st, d)
-		d["Top"], d["TopTags"] = statTop(l, st), statTags(st.Tags)
+		d["Top"], d["TopTags"] = statTop(l, st), statTags(st)
 	}
 	var links []spaceLink
 	forgotten := 0
@@ -251,10 +248,10 @@ func statTop(l i18n.Lang, st store.Statistics) []statRow {
 	return out
 }
 
-func statTags(tags []store.OpenedTag) []statRow {
-	out := make([]statRow, len(tags))
-	for i, t := range tags {
-		out[i] = statRow{Tag: t, URL: tagURL(t.SpaceID, t.Name), N: t.Count, X: "-" + percent(tags[0].Count-t.Count, tags[0].Count)}
+func statTags(st store.Statistics) []statRow {
+	out := make([]statRow, len(st.Tags))
+	for i, t := range st.Tags {
+		out[i] = statRow{Tag: t, URL: tagURL(t.SpaceID, t.Name), N: t.Count, X: "-" + percent(st.Tags[0].Count-t.Count, st.Tags[0].Count)}
 	}
 	return out
 }

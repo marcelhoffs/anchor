@@ -132,8 +132,8 @@ func TestStatistics(t *testing.T) {
 	if c.Total != 4 || c.Recent != 1 || c.Untagged != 2 || c.Archived != 1 || c.Favourites != 0 {
 		t.Fatalf("collection: %+v", c)
 	}
-	if len(c.Latest) != 4 || c.Latest[0].URL != "https://new.example/" || len(c.Tags) != 1 || c.Tags[0].Count != 2 {
-		t.Fatalf("latest and tags: %+v, %+v", c.Latest, c.Tags)
+	if len(c.Latest) != 4 || c.Latest[0].URL != "https://new.example/" || c.Tags != 1 {
+		t.Fatalf("latest and tags: %+v, %d", c.Latest, c.Tags)
 	}
 	if c := saved(bob.ID, 0); c.Total != 1 || c.Latest[0].Space != "Team" {
 		t.Fatalf("bob's collection: %+v", c)

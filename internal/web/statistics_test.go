@@ -84,6 +84,34 @@ func TestStatisticsPage(t *testing.T) {
 	}
 }
 
+// The page opens on the space the user is in, and shows another or all on request.
+func TestStatisticsSpace(t *testing.T) {
+	e := newEnv(t)
+	e.user("alice")
+	alice := e.userID("alice")
+	team, err := e.store.CreateSpace(context.Background(), alice, "Team")
+	if err != nil {
+		t.Fatal(err)
+	}
+	own, _ := e.store.PersonalScope(context.Background(), alice)
+	c := e.login("alice")
+	c.post("/bookmarks", url.Values{"url": {"https://own.example/"}, "title": {"Own site"}})
+	c.post("/bookmarks?space="+itoa(team.SpaceID()), url.Values{"url": {"https://team.example/"}, "title": {"Team site"}})
+	check := func(path string, wantOwn, wantTeam bool) {
+		t.Helper()
+		_, body, _ := c.get(path)
+		if strings.Contains(body, "Own site") != wantOwn || strings.Contains(body, "Team site") != wantTeam {
+			t.Errorf("%s: wrong bookmarks", path)
+		}
+	}
+	check("/statistics", true, false)
+	check("/statistics?in="+itoa(team.SpaceID()), false, true)
+	check("/statistics?in=", true, true)
+	c.get("/?space=" + itoa(team.SpaceID()))
+	check("/statistics", false, true)
+	check("/statistics?in="+itoa(own.SpaceID()), true, false)
+}
+
 func TestAxisTop(t *testing.T) {
 	for n, want := range map[int]int{0: 5, 3: 5, 13: 15, 50: 50, 51: 60, 120: 150, 1234: 1500} {
 		if got := axisTop(n); got != want {

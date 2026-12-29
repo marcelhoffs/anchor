@@ -9,8 +9,8 @@ import (
 // Archived bookmarks only count in Archived.
 type Collection struct {
 	Total, Recent, Favourites, Untagged, Archived int // Recent was added in recentlyAdded
+	Tags                                          int // that are on a bookmark
 
-	Tags   []OpenedTag // Count is the bookmarks; most first
 	Latest []OpenedBookmark
 }
 
@@ -48,11 +48,8 @@ func (s *Store) Collection(ctx context.Context, userID, spaceID int64) (Collecti
 	if err != nil {
 		return c, err
 	}
-	c.Tags, err = s.countedTags(ctx,
-		"SELECT t.id, t.name, t.color, sp.id, sp.name, count(*) AS n"+collectionFrom+`
-		 JOIN bookmark_tags bt ON bt.bookmark_id = b.id
-		 JOIN tags t ON t.id = bt.tag_id`+inCollection+
-			" AND b.is_archived = 0 GROUP BY t.id ORDER BY n DESC, t.name COLLATE NOCASE, t.id",
-		userID, spaceID)
+	err = s.r.QueryRowContext(ctx,
+		"SELECT count(DISTINCT bt.tag_id)"+collectionFrom+" JOIN bookmark_tags bt ON bt.bookmark_id = b.id"+inCollection+" AND b.is_archived = 0",
+		userID, spaceID).Scan(&c.Tags)
 	return c, err
 }

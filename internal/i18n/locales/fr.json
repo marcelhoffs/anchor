@@ -809,8 +809,5 @@
  "Your bookmarks": "Tes signets",
  "Added in the last 30 days": "Ajoutés ces 30 derniers jours",
  "Tags in use": "Étiquettes utilisées",
- "Latest added": "Derniers ajouts",
- "Bookmarks per tag": "Signets par étiquette",
- "%d more tag|%d more tags": ["%d étiquette de plus", "%d étiquettes de plus"],
- "Your bookmarks have no tags yet.": "Tes signets n'ont pas encore d'étiquettes."
+ "Latest added": "Derniers ajouts"
 }

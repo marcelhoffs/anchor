@@ -809,8 +809,5 @@
  "Your bookmarks": "Tus marcadores",
  "Added in the last 30 days": "Añadidos en los últimos 30 días",
  "Tags in use": "Etiquetas en uso",
- "Latest added": "Últimos añadidos",
- "Bookmarks per tag": "Marcadores por etiqueta",
- "%d more tag|%d more tags": ["%d etiqueta más", "%d etiquetas más"],
- "Your bookmarks have no tags yet.": "Tus marcadores aún no tienen etiquetas."
+ "Latest added": "Últimos añadidos"
 }
