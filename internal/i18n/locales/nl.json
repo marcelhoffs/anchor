@@ -803,7 +803,6 @@
  "Counting since %s.": "Geteld sinds %s.",
  "Admins and other members of your spaces can't see this page.": "Beheerders en andere leden van je ruimtes kunnen deze pagina niet zien.",
  "Turn statistics off or clear them in Settings": "Zet statistieken uit of wis ze bij Instellingen",
- "About your privacy": "Over je privacy",
  "Your statistics are private": "Je statistieken zijn privé",
  "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't.": "Iedereen heeft eigen statistieken, en alleen jij kunt die van jou zien. Beheerders en andere leden van je ruimtes kunnen dat niet.",
  "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there.": "Ze staan alleen in de database op je eigen Anchor-server en worden nooit met iemand gedeeld. Alleen iemand die dat databasebestand kan openen, zou ze daar kunnen lezen.",

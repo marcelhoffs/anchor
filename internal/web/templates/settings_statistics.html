@@ -11,17 +11,7 @@
         <input type="hidden" name="csrf" value="{{.CSRF}}">
         <div class="setting">
           <div class="setting-text">
-            <div class="help-row">
-              <label class="setting-name" for="keep-statistics">{{t "Keep statistics"}}</label>
-              <div class="help">
-                <button type="button" class="icon-btn" aria-label="{{t "About your privacy"}}" aria-describedby="statistics-privacy">{{icon "help"}}</button>
-                <div id="statistics-privacy" class="tooltip" role="tooltip">
-                  <p class="tooltip-title">{{t "Your statistics are private"}}</p>
-                  <p>{{t "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't."}}</p>
-                  <p>{{t "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there."}}</p>
-                </div>
-              </div>
-            </div>
+            <label class="setting-name" for="keep-statistics">{{t "Keep statistics"}}</label>
             <p class="hint" id="hint-statistics">{{t "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu."}}</p>
           </div>
           <input type="checkbox" class="switch" id="keep-statistics" name="statistics" value="1" aria-describedby="hint-statistics"{{if eq .Prefs.Statistics "on"}} checked{{end}}>
@@ -37,6 +27,11 @@
         <button type="button" class="btn btn-danger" popovertarget="confirm-clear">{{t "Clear"}}</button>
       </div>
       {{end}}
+      <div class="st-privacy">
+        <h3 class="setting-name">{{icon "lock" "sm"}}{{t "Your statistics are private"}}</h3>
+        <p>{{t "Everyone has their own statistics, and only you can see yours. Admins and other members of your spaces can't."}}</p>
+        <p>{{t "They are only stored in the database on your own Anchor server and are never shared with anyone. Only someone who can open that database file could read them there."}}</p>
+      </div>
     </section>
     {{if not .Since.IsZero}}{{template "confirm" dict "ID" "confirm-clear" "Title" (t "Clear your statistics?") "Text" (t "Everything counted so far is deleted. This can't be undone.") "Action" "/settings/statistics/clear" "Button" (t "Clear statistics") "CSRF" .CSRF}}{{end}}
   </div>
