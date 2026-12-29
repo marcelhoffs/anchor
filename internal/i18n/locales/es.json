@@ -772,7 +772,7 @@
  "opened on %s": "abierto el %s",
  "See which bookmarks you use most. Only you can see your statistics.": "Mira qué marcadores usas más. Solo tú puedes ver tus estadísticas.",
  "Keep statistics": "Guardar estadísticas",
- "Anchor notes which bookmark you open and when. Turn this off and nothing is tracked, and Statistics is gone from the menu.": "Anchor anota qué marcador abres y cuándo. Desactívalo y no se registra nada, y Estadísticas desaparece del menú.",
+ "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu.": "Anchor registra qué marcadores abres y cuándo. Si lo desactivas, se deja de registrar y Estadísticas desaparece del menú.",
  "Clear statistics": "Borrar estadísticas",
  "Clear": "Borrar",
  "Deletes everything counted since %s. Your bookmarks stay.": "Elimina todo lo contado desde el %s. Tus marcadores se conservan.",

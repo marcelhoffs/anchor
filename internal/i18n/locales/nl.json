@@ -772,7 +772,7 @@
  "opened on %s": "geopend op %s",
  "See which bookmarks you use most. Only you can see your statistics.": "Bekijk welke bladwijzers je het meest gebruikt. Alleen jij kunt je statistieken zien.",
  "Keep statistics": "Statistieken bijhouden",
- "Anchor notes which bookmark you open and when. Turn this off and nothing is tracked, and Statistics is gone from the menu.": "Anchor noteert welke bladwijzer je opent en wanneer. Zet dit uit en er wordt niets bijgehouden, en Statistieken verdwijnt uit het menu.",
+ "Anchor keeps track of which bookmarks you open and when. If you turn this off, tracking stops and Statistics is removed from the menu.": "Anchor houdt bij welke bladwijzers je opent en wanneer. Als je dit uitzet, stopt het bijhouden en verdwijnt Statistieken uit het menu.",
  "Clear statistics": "Statistieken wissen",
  "Clear": "Wissen",
  "Deletes everything counted since %s. Your bookmarks stay.": "Verwijdert alles wat sinds %s is geteld. Je bladwijzers blijven.",
