@@ -3,7 +3,7 @@
 <div class="edit{{if not .Bookmark}} edit-new{{end}}">
   <div class="edit-head">
     <h1>{{if .Bookmark}}{{t "Edit bookmark"}}{{else}}{{t "Add bookmark"}}{{end}}</h1>
-    {{with .Bookmark}}<a class="edit-site" href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{if .FaviconID}}<img src="/favicons/{{.FaviconID}}" alt="" width="16" height="16">{{else}}{{icon "link" "sm"}}{{end}}<span class="domain">{{.Domain}}</span></a>
+    {{with .Bookmark}}<a class="edit-site" href="{{.URL}}" data-open="{{.ID}}" target="_blank" rel="noopener noreferrer">{{if .FaviconID}}<img src="/favicons/{{.FaviconID}}" alt="" width="16" height="16">{{else}}{{icon "link" "sm"}}{{end}}<span class="domain">{{.Domain}}</span></a>
     {{else}}{{if .Nav.Spaces}}<p class="muted">{{t "Saving to %s. Switch spaces in the top bar to save somewhere else." (strong .TargetName)}}</p>{{end}}{{end}}
   </div>
   <form class="panel fields edit-form" method="post" action="{{if .Bookmark}}/bookmarks/{{.Bookmark.ID}}{{else}}/bookmarks{{end}}">

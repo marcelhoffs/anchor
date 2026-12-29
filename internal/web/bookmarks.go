@@ -149,6 +149,8 @@ func listView(q string, searches []store.SavedSearch) (view string, heading i18n
 		return "archive", i18n.M("Archive")
 	case q == "!untagged":
 		return "untagged", i18n.M("Untagged bookmarks")
+	case q == "!forgotten":
+		return "forgotten", i18n.M("Worth another look")
 	}
 	if p := search.Parse(q); len(p.Tags) == 1 && search.TagQuery(p.Tags[0]) == q {
 		return "#" + p.Tags[0], i18n.Raw(p.Tags[0])

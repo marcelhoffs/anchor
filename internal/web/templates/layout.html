@@ -65,6 +65,7 @@
       <summary class="top-ctl" aria-label="{{t "Account: %s" .User.Username}}"><span class="avatar-sm" aria-hidden="true">{{initial .User.Username}}</span>{{icon "chevron-down" "sm chev"}}</summary>
       <div class="menu">
         <p class="menu-title">{{.User.Username}}</p>
+        {{if eq .Prefs.Statistics "on"}}<a href="/statistics">{{icon "chart" "sm"}}{{t "Statistics"}}</a>{{end}}
         <a href="/settings">{{icon "settings" "sm"}}{{t "Settings"}}</a>
         <a href="/settings/security">{{icon "shield" "sm"}}{{t "Security"}}</a>
         <a href="/spaces">{{icon "space" "sm"}}{{t "Spaces"}}</a>
@@ -83,7 +84,8 @@
 {{/* menus.js shows what's marked data-toast here. Without it they stay in the page. */}}
 <div class="toasts" popover="manual" aria-live="polite"></div>
 <script src="{{asset "menus.js"}}"></script>
-{{block "scripts" .}}{{end}}
+{{if and .User (eq .Prefs.Statistics "on")}}<script src="{{asset "opens.js"}}"></script>
+{{end}}{{block "scripts" .}}{{end}}
 </body>
 </html>
 {{end}}
@@ -102,6 +104,7 @@
   <nav aria-label="{{t "Settings"}}">
     <a class="side-link" href="/settings"{{if eq .Tab "appearance"}} aria-current="page"{{end}}>{{icon "palette" "sm"}}{{t "Appearance"}}</a>
     <a class="side-link" href="/settings/search"{{if eq .Tab "search"}} aria-current="page"{{end}}>{{icon "search" "sm"}}{{t "Search"}}</a>
+    <a class="side-link" href="/settings/statistics"{{if eq .Tab "statistics"}} aria-current="page"{{end}}>{{icon "chart" "sm"}}{{t "Statistics"}}</a>
     <a class="side-link" href="/settings/security"{{if eq .Tab "security"}} aria-current="page"{{end}}>{{icon "shield" "sm"}}{{t "Security"}}</a>
     <a class="side-link" href="/settings/tokens"{{if eq .Tab "tokens"}} aria-current="page"{{end}}>{{icon "key" "sm"}}{{t "API tokens"}}</a>
     <a class="side-link" href="/settings/extension"{{if eq .Tab "extension"}} aria-current="page"{{end}}>{{icon "puzzle" "sm"}}{{t "Browser extension"}}</a>

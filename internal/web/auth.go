@@ -311,13 +311,16 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 }
 
 var settingsNotices = map[string]i18n.Msg{
-	"revoked":     i18n.M("Session revoked."),
-	"appearance":  i18n.M("Settings saved."),
-	"search":      i18n.M("Settings saved."),
-	"totp-off":    i18n.M("Authenticator app removed. Your other sessions were signed out."),
-	"passkey":     i18n.M("Passkey added."),
-	"passkey-off": i18n.M("Passkey removed. Your other sessions were signed out."),
-	"token-off":   i18n.M("Token revoked."),
+	"revoked":          i18n.M("Session revoked."),
+	"appearance":       i18n.M("Settings saved."),
+	"search":           i18n.M("Settings saved."),
+	"statistics-on":    i18n.M("Statistics are on."),
+	"statistics-off":   i18n.M("Statistics are off. Nothing is tracked."),
+	"statistics-clear": i18n.M("Your statistics are cleared."),
+	"totp-off":         i18n.M("Authenticator app removed. Your other sessions were signed out."),
+	"passkey":          i18n.M("Passkey added."),
+	"passkey-off":      i18n.M("Passkey removed. Your other sessions were signed out."),
+	"token-off":        i18n.M("Token revoked."),
 }
 
 // accentLabels names each store.Accents value in the appearance picker.

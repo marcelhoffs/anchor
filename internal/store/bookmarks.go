@@ -434,6 +434,14 @@ func (s *Store) Search(ctx context.Context, sc Scope, q search.Query, sort strin
 	if q.Untagged {
 		where = append(where, "NOT EXISTS (SELECT 1 FROM bookmark_tags bt WHERE bt.bookmark_id = b.id)")
 	}
+	if q.Forgotten {
+		cond, condArgs, _, err := s.forgotten(ctx, sc.userID)
+		if err != nil {
+			return nil, 0, err
+		}
+		where = append(where, cond)
+		args = append(args, condArgs...)
+	}
 	if !q.After.IsZero() {
 		where = append(where, "b.created_at >= ?")
 		args = append(args, unix(q.After))

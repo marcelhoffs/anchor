@@ -31,6 +31,10 @@
   <img src="docs/screenshots/dark.png" width="80%" alt="The bookmarks tagged Homelab, in the dark theme with a green accent">
 </p>
 
+**Statistics**
+- See which bookmarks and tags you use most, when you open them, and which ones you forgot about.
+- Private to each user and kept on your own server, and you can turn them off.
+
 **Spaces**
 - A personal space for your own bookmarks, and shared spaces for your family or team, each with its own bookmarks and tags.
 - Members can edit or only read; the owner manages who's in, and switching spaces is one click in the top bar.

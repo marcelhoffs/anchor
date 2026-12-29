@@ -165,6 +165,20 @@ var months = map[i18n.Lang][12]string{
 	"fr": {"janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."},
 }
 
+// weekdays are the day names, Monday first, and their short forms.
+var weekdays = map[i18n.Lang][7]string{
+	"en": {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"},
+	"nl": {"maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"},
+	"es": {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"},
+	"fr": {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"},
+}
+var shortWeekdays = map[i18n.Lang][7]string{
+	"en": {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"},
+	"nl": {"ma", "di", "wo", "do", "vr", "za", "zo"},
+	"es": {"lun", "mar", "mié", "jue", "vie", "sáb", "dom"},
+	"fr": {"lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."},
+}
+
 // dateText is "2 Jan 2006", or "2 Jan" without the year, in l.
 func dateText(l i18n.Lang, t time.Time, year bool) string {
 	s := fmt.Sprintf("%d %s", t.Day(), months[l][t.Month()-1])

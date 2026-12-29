@@ -68,6 +68,7 @@
               <dt><code>!shared</code></dt><dd>{{t "Shared with a public link"}}</dd>
               <dt><code>!archived</code></dt><dd>{{t "Search the archive instead"}}</dd>
               <dt><code>!untagged</code></dt><dd>{{t "Has no tags"}}</dd>
+              {{if eq .Prefs.Statistics "on"}}<dt><code>!forgotten</code></dt><dd>{{t "Never opened, or not anymore"}}</dd>{{end}}
               <dt><code>after:2026-01-01</code></dt><dd>{{t "Saved on or after a date"}}</dd>
               <dt><code>before:2026-06-01</code></dt><dd>{{t "Saved before a date"}}</dd>
             </dl>
@@ -240,11 +241,11 @@
       <input type="checkbox" class="bm-check" name="id" value="{{.ID}}" form="bulk-form" id="sel-{{.ID}}" aria-label="{{t "Select %s" (display .)}}">
       <label class="bm-icon" for="sel-{{.ID}}"{{template "drag-attrs" dict "ID" .ID "On" true}}>{{template "bm-avatar" .}}</label>
       {{else}}
-      <a class="bm-icon" href="{{.URL}}" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">{{template "bm-avatar" .}}</a>
+      <a class="bm-icon" href="{{.URL}}" data-open="{{.ID}}" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">{{template "bm-avatar" .}}</a>
       {{end}}
       <div class="bm-body">
         <div class="bm-head">
-          <a class="bm-title" href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{display .}}</a>
+          <a class="bm-title" href="{{.URL}}" data-open="{{.ID}}" rel="noopener noreferrer" target="_blank">{{display .}}</a>
           {{if .Tags}}<span class="bm-tags">{{range .Tags}}<a class="tag" href="{{$.Nav.TagURL .}}" data-color="{{index $.TagColors .}}" data-tag-name="{{.}}" data-swap>{{.}}</a>{{end}}</span>{{end}}
         </div>
         {{if ne $.Prefs.Descriptions "hide"}}<p class="bm-desc">{{.Description}}</p>{{end}}
